@@ -1,0 +1,44 @@
+/// 国内の間接部門の、来年度（FY28。2027年4月から2028年3月）の費用の予算。1行が1部門の総額（百万円）。最終レビュー後の金額。科目別の内訳、今年度の予算、直接部門のBU、拠点、海外子会社の予算、承認が済んだかどうかは、持っていない。2027年4月1日にできる新しい組織（タレントマネジメント、AI推進、ブランド・広報、デジタル技術BU）の行は、まだない。新しい組織の金額を聞かれたら、「データにありません」で終わらせず、組織変更で元の組織を調べ、元の組織の金額に「引き継ぐ割合」を掛けて足した金額を答える。答えには、元の組織の名前と、計算の式を書く（例 ○○の○百万円 × 引き継ぐ割合 ○ ＝ ○百万円）。順位や比較は、名前と金額の表で書く。グラフは、「グラフで見せて」と頼まれたときだけ使う。
+entity '来年度の予算'
+	backingTable: next_budget
+	keyProperty: '予算の番号'
+	synonym 'FY28の予算'
+	synonym '次年度の予算'
+	synonym '来期の予算'
+	synonym 'Budget'
+
+	/// 1行に1つの番号
+	property '予算の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: next_budget.budget_id
+
+	/// 予算を持つ部門
+	property '組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: next_budget.org_id
+
+	/// 予算を持つ部門の名前
+	property '組織名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: next_budget.org_name
+
+	/// FY28だけ
+	property '年度'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: next_budget.fiscal_year
+
+	/// 百万円
+	property '予算の金額'
+		dataType: double
+		synonym '金額'
+
+		backingConfiguration
+			valueColumn: next_budget.amount_mil_jpy

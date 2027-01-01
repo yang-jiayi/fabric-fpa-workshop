@@ -1,0 +1,430 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/DataInput/1.0.0/schema.json",
+ "columns": [
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "6086931287162448316",
+    "label": "間接費用_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "間接費用_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "6086931287162448316",
+   "name": "間接費用_実績",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "13484871135346299885",
+    "label": "予算",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "予算"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "13484871135346299885",
+   "name": "予算",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "16224644608677942015",
+    "label": "前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "16224644608677942015",
+   "name": "前回",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "1926109973197295457",
+    "label": "入力の上限",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "入力の上限"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "1926109973197295457",
+   "name": "入力の上限",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "5863275524644108081",
+    "label": "見込み",
+    "measure_type": {
+     "Forecast": {
+      "auto_close_forecast_settings": null,
+      "bound_to_filter_context": true,
+      "closed_period_config": {
+       "method": {
+        "LinkToMeasure": "6086931287162448316"
+       }
+      },
+      "closed_period_till": "2026-11-30T00:00:00.000Z",
+      "disable_write_access": false,
+      "edit_config": {
+       "aggregate_total": null,
+       "allow_input": "ReadAndEdit",
+       "number_column_metadata": {
+        "default_value": null,
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       },
+       "on_change_formula": null
+      },
+      "forecast_allowed_user_permissions": true,
+      "forecast_period": {
+       "end": "2027-03-31T00:00:00.000Z",
+       "end_utc": 1806451200,
+       "start": "2026-04-01T00:00:00.000Z",
+       "start_utc": 1774969200
+      },
+      "forecast_value_display": "Actual",
+      "forecast_version": 1,
+      "open_period_config": {
+       "method": {
+        "DataInput": {
+         "Measure": "16224644608677942015"
+        }
+       }
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "5863275524644108081",
+   "name": "見込み",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "4032036697375618374",
+    "label": "年度見込み",
+    "measure_type": {
+     "VisualColumn": {
+      "Formula": {
+       "formula": "(C_4512897010560567990.M_5863275524644108081 + C_9395905095711012841.M_5863275524644108081)"
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "4032036697375618374",
+   "name": "年度見込み",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "13305310004174015594",
+    "label": "前回との差",
+    "measure_type": {
+     "VisualColumn": {
+      "Formula": {
+       "formula": "ROUND(M_4032036697375618374 - (C_4512897010560567990.M_16224644608677942015 + C_9395905095711012841.M_16224644608677942015), 1) + 0"
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "13305310004174015594",
+   "name": "前回との差",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "3255848625267613376",
+    "label": "年度予算",
+    "measure_type": {
+     "VisualColumn": {
+      "Formula": {
+       "formula": "(C_4512897010560567990.M_13484871135346299885 + C_9395905095711012841.M_13484871135346299885)"
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "3255848625267613376",
+   "name": "年度予算",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "8218431061289761926",
+    "label": "予算との差",
+    "measure_type": {
+     "VisualColumn": {
+      "Formula": {
+       "formula": "ROUND(M_4032036697375618374 - M_3255848625267613376, 1) + 0"
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "8218431061289761926",
+   "name": "予算との差",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Text",
+    "description": "",
+    "id": "4431134985031692266",
+    "label": "増減の理由",
+    "measure_type": {
+     "VisualColumn": {
+      "DataInput": {
+       "allow_input": "ReadAndEdit",
+       "bound_to_filter_context": true,
+       "column_type": {
+        "ShortText": {
+         "allow_entry_on_totals_or_subtotals": false,
+         "default_value": null,
+         "field_validation": "AnyValue",
+         "maximum_length": null,
+         "minimum_length": null,
+         "prevent_null": false,
+         "roll_up_delimiter": ","
+        }
+       },
+       "disable_write_access": false,
+       "id": "",
+       "on_change_formula": "",
+       "title": "増減の理由"
+      }
+     }
+    }
+   },
+   "dataInputType": 1,
+   "description": null,
+   "measureGuid": "4431134985031692266",
+   "name": "増減の理由",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Text",
+    "description": "",
+    "id": "5860441719685336995",
+    "label": "提出状況",
+    "measure_type": {
+     "VisualColumn": {
+      "DataInput": {
+       "allow_input": "ReadAndEdit",
+       "bound_to_filter_context": true,
+       "column_type": {
+        "SingleSelect": {
+         "advanced": null,
+         "allow_entry_on_totals_or_subtotals": true,
+         "allow_user_to_add_new_option": false,
+         "default_value": null,
+         "icon_position": "left",
+         "option_style": "Chip",
+         "options": [
+          {
+           "color": "#E0E0E0",
+           "display_name": "入力中",
+           "icon": "circle-fill",
+           "order": 1,
+           "value": "custom_select_6d9e43e3"
+          },
+          {
+           "color": "#C0ECDD",
+           "display_name": "提出",
+           "icon": "circle-fill",
+           "order": 2,
+           "value": "custom_select_9a9259d1"
+          },
+          {
+           "color": "#FBD9C5",
+           "display_name": "差し戻し",
+           "icon": "circle-fill",
+           "order": 3,
+           "value": "custom_select_fc76b77d"
+          }
+         ],
+         "options_source": {
+          "Static": [
+           {
+            "color": "#E0E0E0",
+            "display_name": "入力中",
+            "icon": "circle-fill",
+            "order": 1,
+            "value": "custom_select_6d9e43e3"
+           },
+           {
+            "color": "#C0ECDD",
+            "display_name": "提出",
+            "icon": "circle-fill",
+            "order": 2,
+            "value": "custom_select_9a9259d1"
+           },
+           {
+            "color": "#FBD9C5",
+            "display_name": "差し戻し",
+            "icon": "circle-fill",
+            "order": 3,
+            "value": "custom_select_fc76b77d"
+           }
+          ]
+         },
+         "prevent_null": null
+        }
+       },
+       "disable_write_access": false,
+       "id": "",
+       "on_change_formula": "IF(THIS == '提出', SETVALUE(M_13318576350865661984, '確認待ち'), '')",
+       "title": "提出状況"
+      }
+     }
+    }
+   },
+   "dataInputType": 2,
+   "description": null,
+   "measureGuid": "5860441719685336995",
+   "name": "提出状況",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Text",
+    "description": "",
+    "id": "13318576350865661984",
+    "label": "確認状況",
+    "measure_type": {
+     "VisualColumn": {
+      "DataInput": {
+       "allow_input": "ReadAndEdit",
+       "bound_to_filter_context": true,
+       "column_type": {
+        "SingleSelect": {
+         "advanced": null,
+         "allow_entry_on_totals_or_subtotals": true,
+         "allow_user_to_add_new_option": false,
+         "default_value": null,
+         "icon_position": "left",
+         "option_style": "Chip",
+         "options": [
+          {
+           "color": "#E0E0E0",
+           "display_name": "確認待ち",
+           "icon": "circle-fill",
+           "order": 1,
+           "value": "custom_select_277a3ca2"
+          },
+          {
+           "color": "#C0ECDD",
+           "display_name": "承認",
+           "icon": "circle-fill",
+           "order": 2,
+           "value": "custom_select_dfebde24"
+          },
+          {
+           "color": "#FBD9C5",
+           "display_name": "差し戻し",
+           "icon": "circle-fill",
+           "order": 3,
+           "value": "custom_select_8e4aaa15"
+          }
+         ],
+         "options_source": {
+          "Static": [
+           {
+            "color": "#E0E0E0",
+            "display_name": "確認待ち",
+            "icon": "circle-fill",
+            "order": 1,
+            "value": "custom_select_277a3ca2"
+           },
+           {
+            "color": "#C0ECDD",
+            "display_name": "承認",
+            "icon": "circle-fill",
+            "order": 2,
+            "value": "custom_select_dfebde24"
+           },
+           {
+            "color": "#FBD9C5",
+            "display_name": "差し戻し",
+            "icon": "circle-fill",
+            "order": 3,
+            "value": "custom_select_8e4aaa15"
+           }
+          ]
+         },
+         "prevent_null": null
+        }
+       },
+       "disable_write_access": false,
+       "id": "",
+       "on_change_formula": "IF(THIS == '差し戻し', SETVALUE(M_5860441719685336995, '差し戻し'), '')",
+       "title": "確認状況"
+      }
+     }
+    }
+   },
+   "dataInputType": 2,
+   "description": null,
+   "measureGuid": "13318576350865661984",
+   "name": "確認状況",
+   "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180"
+  }
+ ]
+}

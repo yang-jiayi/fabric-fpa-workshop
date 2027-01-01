@@ -1,0 +1,30 @@
+table '対応表'
+
+	column 'map_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: map_id
+
+	column '現地の科目コード'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: local_account
+
+	column '現地の科目名'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: local_account_name
+
+	column 'account_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_id
+
+	partition '対応表' = entity
+		mode: directLake
+		source
+			entityName: account_map
+			schemaName: dbo
+			expressionSource: OneLake_sqldb

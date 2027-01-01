@@ -1,0 +1,62 @@
+/// 国内の費用の科目、拠点の項目、子会社の項目
+table '科目'
+	lineageTag: a9454eb4-c7da-5f54-afdf-00a893541e01
+
+	column '科目コード'
+		dataType: string
+		lineageTag: 7ff40c1c-e4f5-5977-a766-774e822c54ff
+		summarizeBy: none
+		sourceColumn: 科目コード
+
+	column '科目'
+		dataType: string
+		lineageTag: ec532b06-476a-5de5-bbb0-7a9c3378667e
+		summarizeBy: none
+		sourceColumn: 科目
+		sortByColumn: '科目の順'
+
+	column '科目の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0bd4d15-845a-5549-9b46-c008b0cfb9d9
+		summarizeBy: none
+		sourceColumn: 科目の順
+
+	column '科目グループ'
+		dataType: string
+		lineageTag: d1d86110-df72-5b76-ac7f-219261aa6d04
+		summarizeBy: none
+		sourceColumn: 科目グループ
+		sortByColumn: 'グループの順'
+
+	column 'グループの順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d98407fe-8e23-5fd4-aa95-c0ce59e14703
+		summarizeBy: none
+		sourceColumn: グループの順
+
+	column '科目の種類'
+		dataType: string
+		lineageTag: 263f1006-a85d-5c37-89bd-99d49a2c72bd
+		summarizeBy: none
+		sourceColumn: 科目の種類
+
+	column '年度の集計'
+		dataType: string
+		isHidden
+		lineageTag: b0257576-e146-5250-8f83-a1dba4badfcb
+		summarizeBy: none
+		sourceColumn: 年度の集計
+
+	partition '科目' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lZbdVuIwEMffhWsvaPmS232GvfP4LrZd1oIruoevhS4LLIq4Z6ko6EFAfZgkTbnyFTZNmhSzDVVugJn5/zqZZDI9OEjlNS0dfFJ7KXw/gouqVz5BTzXyV0vvpzXyDZdLuHrw71ahjXyRP7g+Jj/Que2P7dThXgDSOcif/SKgMFz/CCLDEd6sgdwOHp0h+zrSZT7Cyop1UQqqdnC9F+p0jS4t3qMi6qJS3uUEnbTRVd0ft7hOp8R4j5IoSubNnzfGkCsyjCXZVJRMlFd1QNxckWUUyaakiFxwvw5fXK7IsUpJNhUlK3IB5hOwGsCygTkC5hUwf5NSE4HXbFNGnnKTo5RPEvlujjrwZcBzK1CubFNSohN33UPtMbBW8KWLXJtLWQ8onSpuTtQB/ZzC1RC5D/7MoqIiJcaYlazolEznG6OGSmX89TbMgeSvKT1Kolg12VT82OAK1hWyTUXJR+euVSIRcHlBys51YT/EepREsVK47viTKQkKak7UHYerWW/s8ivpYtVoaaHvFeQO4brLdaxb4j1KorhjvAfbP2qhmkHyQc7McxZczfpnl19FL0T1rd945Qbq325Kf6mINU+MWcXaj1gLBz4P0JceOp3zHFjPxHtUxGJRdLrRBYYLV018/43rWNvEexTEz1TijwxUG3iNKb3eNXaGJVuQ60kfm48EvumXsOMGpMcZ6h6HJDp0FpPNUZ1df1Sos5P1vzmet51ZMHjweI2sU1w9pirWXbItObNsYDj9QQpNJVl2HrcNyYxcEEnmIDBMYPSAWXk7E3OUuTMg+Rn5wDC8g4vK69r2j//gi2cSy3bidV2mnDxLPjEqub6FbQ66aHqzMZcX3j5Ediaz97dD5LeHdPwbRQKyGBhoIlxVZFlKtkQSPcvAagFrAswFHYA3ZBhG7aKFLbY7JPk59G4jk9WpUAk7vW8MSYxP7H6cnJOrl20z2xO2DzlNbFJokILjkboUhZ25V73kCwtf0iTbu8AZOdfSbTSBNDabZNu7wFkZvF1DLaaoO5GH/wA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"科目コード" = _t, #"科目" = _t, #"科目の順" = _t, #"科目グループ" = _t, #"グループの順" = _t, #"科目の種類" = _t, #"年度の集計" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"科目コード", type text}, {"科目", type text}, {"科目の順", Int64.Type}, {"科目グループ", type text}, {"グループの順", Int64.Type}, {"科目の種類", type text}, {"年度の集計", type text}}, "en-US")
+				in
+				    Typed
+

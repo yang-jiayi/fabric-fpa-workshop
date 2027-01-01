@@ -1,0 +1,114 @@
+/// この見込みは、どの組織のものか
+entityRelationship '見込みを持つ組織'
+	fromEntity: '見込み'
+	toEntity: '組織'
+
+	backingConfiguration
+		relationship: r01_estimate_org_id
+
+/// この見込みは、どの科目か
+entityRelationship '見込みの科目'
+	fromEntity: '見込み'
+	toEntity: '科目'
+
+	backingConfiguration
+		relationship: r02_estimate_account_id
+
+/// この数字を登録した子会社
+entityRelationship '登録した子会社'
+	fromEntity: '連結会計の数字'
+	toEntity: '組織'
+
+	backingConfiguration
+		relationship: r03_registered_org_id
+
+/// この数字の科目
+entityRelationship '登録した科目'
+	fromEntity: '連結会計の数字'
+	toEntity: '科目'
+
+	backingConfiguration
+		relationship: r04_registered_account_id
+
+/// この理由は、どの見込みとの差を説明するか
+entityRelationship '理由が説明する見込み'
+	fromEntity: '差の理由'
+	toEntity: '見込み'
+
+	backingConfiguration
+		relationship: r05_diff_reason_estimate_id
+
+/// この理由は、どの連結会計の数字との差を説明するか
+entityRelationship '理由が説明する連結会計の数字'
+	fromEntity: '差の理由'
+	toEntity: '連結会計の数字'
+
+	backingConfiguration
+		relationship: r06_diff_reason_registered_id
+
+/// この理由を記録した人
+entityRelationship '理由を記録した担当者'
+	fromEntity: '差の理由'
+	toEntity: '担当者'
+
+	backingConfiguration
+		relationship: r07_diff_reason_person_id
+
+/// 統合や分割をする前の組織
+entityRelationship '変更前の組織'
+	fromEntity: '組織変更'
+	toEntity: '組織'
+
+	backingConfiguration
+		relationship: r08_org_change_old_org_id
+
+/// 統合や分割をした後の組織
+entityRelationship '変更後の組織'
+	fromEntity: '組織変更'
+	toEntity: '組織'
+
+	backingConfiguration
+		relationship: r09_org_change_new_org_id
+
+/// この予算を持つ部門
+entityRelationship '予算を持つ部門'
+	fromEntity: '来年度の予算'
+	toEntity: '組織'
+
+	backingConfiguration
+		relationship: r10_next_budget_org_id
+
+/// 担当する組織
+entityRelationship '割り当てられた組織'
+	fromEntity: '担当の割り当て'
+	toEntity: '組織'
+
+	backingConfiguration
+		relationship: r11_assignment_org_id
+
+/// 担当する人
+entityRelationship '割り当てられた担当者'
+	fromEntity: '担当の割り当て'
+	toEntity: '担当者'
+
+	backingConfiguration
+		relationship: r12_assignment_person_id
+
+/// この直すものは、どの組織のものか
+entityRelationship '直すものを持つ組織'
+	fromEntity: '組織変更で直すもの'
+	toEntity: '組織'
+
+	backingConfiguration
+		relationship: r13_org_item_org_id
+
+/// この組織が載る帳票
+entityRelationship '組織が載る帳票'
+	fromEntity: '組織'
+	toEntity: '帳票'
+
+	backingConfiguration
+		type: table
+		table: org_report
+		fromRelationship: link_org
+		toRelationship: link_report

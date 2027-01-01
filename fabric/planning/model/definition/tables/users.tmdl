@@ -1,0 +1,32 @@
+/// ロール「担当者」で見える組織。メールアドレスは、配置するときに入れる
+table '利用者'
+	isHidden
+	lineageTag: e773cc8f-3199-5794-9a5d-342e981be590
+
+	column 'メールアドレス'
+		dataType: string
+		lineageTag: 9411daf2-8ac3-58ec-b09c-b6072b1bd3c8
+		summarizeBy: none
+		sourceColumn: メールアドレス
+
+	column '利用者'
+		dataType: string
+		lineageTag: 98eae77e-b1fa-5522-879d-fe1298265db5
+		summarizeBy: none
+		sourceColumn: 利用者
+
+	column '組織コード'
+		dataType: string
+		lineageTag: e2b85eda-4377-556c-a2c1-581b4db4ae23
+		summarizeBy: none
+		sourceColumn: 組織コード
+
+	partition '利用者' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WKknMK8k3dEitSMwtyEnVS87PVdJRetbd+nTv5BcNrYZAjkeggalSrA4xSoNDDAwRSo1wKTWCmGpGpFKgqUYIpca4lBpDTLUgUinQVGOEUhNcSk3AphoaEKkUaKoJQqkpLqWmEFMNiVQKNBUSBUmlumDVaIqfz97yrG/py+YVL6c1QDQCBZ1CoZFRmZ+UiR5tT3Z1PG2aCYyzvNKcHJgiI6yKjKCKYgE=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"メールアドレス" = _t, #"利用者" = _t, #"組織コード" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"メールアドレス", type text}, {"利用者", type text}, {"組織コード", type text}}, "en-US")
+				in
+				    Typed
+

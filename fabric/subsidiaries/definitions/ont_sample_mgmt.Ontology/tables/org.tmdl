@@ -1,0 +1,28 @@
+table org
+
+	column org_id
+		dataType: string
+		sourceColumn: org_id
+
+	column org_name
+		dataType: string
+		sourceColumn: org_name
+
+	column org_type
+		dataType: string
+		sourceColumn: org_type
+
+	column valid_from
+		dataType: dateTime
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: dateTime
+		sourceColumn: valid_to
+
+	partition org = entity
+		mode: directLake
+		source
+			entityName: org
+			schemaName: onto
+			expressionSource: DatabaseQuery

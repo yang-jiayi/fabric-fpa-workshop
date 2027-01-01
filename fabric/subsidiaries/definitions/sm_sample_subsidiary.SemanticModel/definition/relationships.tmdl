@@ -1,0 +1,67 @@
+relationship r01
+	fromColumn: '連結会計のPL'.'org_id'
+	toColumn: '子会社'.'org_id'
+
+relationship r02
+	fromColumn: '連結会計のPL'.'account_id'
+	toColumn: '科目'.'account_id'
+
+relationship r03
+	fromColumn: '連結会計のPL'.'segment_key'
+	toColumn: '事業・BU'.'segment_key'
+
+relationship r04
+	fromColumn: '連結会計のPL'.'month'
+	toColumn: '月'.'年月'
+
+relationship r05
+	fromColumn: 'フィリピン社のPL'.'org_id'
+	toColumn: '子会社'.'org_id'
+
+relationship r06
+	fromColumn: 'フィリピン社のPL'.'map_id'
+	toColumn: '対応表'.'map_id'
+
+relationship r07
+	fromColumn: 'フィリピン社のPL'.'month'
+	toColumn: '月'.'年月'
+
+relationship r08
+	fromColumn: '対応表'.'account_id'
+	toColumn: '科目'.'account_id'
+
+relationship r09
+	fromColumn: '配賦率'.'org_id'
+	toColumn: '子会社'.'org_id'
+
+relationship r10
+	fromColumn: '配賦率'.'allocation_id'
+	toColumn: '事業・BU'.'segment_key'
+
+relationship r11
+	fromColumn: '照合'.'org_id'
+	toColumn: '子会社'.'org_id'
+
+relationship r12
+	fromColumn: '照合'.'account_id'
+	toColumn: '科目'.'account_id'
+
+relationship r13
+	fromColumn: '差の理由'.'reason_id'
+	toColumn: '照合'.'recon_id'
+
+relationship r14
+	fromColumn: '組織変更'.'change_id'
+	toColumn: '組織変更の一覧'.'change_id'
+
+relationship r15
+	fromColumn: 'KPIの調整'.'org_id'
+	toColumn: '子会社'.'org_id'
+
+relationship r16
+	fromColumn: 'KPIの調整'.'month'
+	toColumn: '月'.'年月'
+
+relationship r17
+	fromColumn: '部門別の費用'.'month'
+	toColumn: '月'.'年月'

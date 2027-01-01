@@ -1,0 +1,206 @@
+{
+  "id": "make-table-plan",
+  "chapter": "make-table",
+  "order": 10,
+  "title": "元の表を用意して、Planを作る",
+  "role": "作る人",
+  "questions": [
+    "②",
+    "③"
+  ],
+  "edition": "both",
+  "goal": "「変更の表」の「配賦率」と同じものを、始めから作ります。まず、直した値を入れる表と、Planを用意します。",
+  "before": "SQLデータベースがあり、同じワークスペースにアイテムを作れる",
+  "steps": [
+    {
+      "do": "SQLデータベース `sqldb_sample_workshop` を開き、上の「New Query」を押します。",
+      "short": "問い合わせを開く",
+      "note": "画面で直した値は、SQLデータベースの表に入ります。使う表がもうあるときは、手順3から始めます。",
+      "shot": {
+        "file": "make-table/sq-new.jpg",
+        "alt": "SQLデータベースの画面。上のNew Query",
+        "box": [
+          [
+            236,
+            43,
+            98,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "do": "下の文を貼り付けて、「Run」を押します。",
+      "copy": [
+        "CREATE TABLE dbo.practice_allocation (\n    allocation_id  nvarchar(20) NOT NULL PRIMARY KEY,\n    org_name       nvarchar(50) NOT NULL,\n    segment_name   nvarchar(50) NOT NULL,\n    allocation_pct decimal(5, 1) NOT NULL,\n    basis          nvarchar(50) NULL,\n    sort_no        int NOT NULL\n);\nINSERT INTO dbo.practice_allocation (allocation_id, org_name, segment_name, allocation_pct, sort_no) VALUES\n(N'SB01-G1', N'マレーシア社', N'製造業向け', 52, 1),\n(N'SB01-G2', N'マレーシア社', N'流通・サービス向け', 31, 2),\n(N'SB01-G3', N'マレーシア社', N'保守運用', 17, 3),\n(N'SB02-G1', N'タイ社', N'製造業向け', 55, 4),\n(N'SB02-G2', N'タイ社', N'流通・サービス向け', 28, 5),\n(N'SB02-G3', N'タイ社', N'保守運用', 17, 6);"
+      ],
+      "short": "表を作る",
+      "check": "下に「(6 rows affected)」と出ます。",
+      "note": "表と列の名前は、英字にします。画面に出す名前は、後で日本語にできます。",
+      "shot": {
+        "file": "make-table/sq-run.jpg",
+        "alt": "表を作る文を動かし、6行入ったと出たところ",
+        "box": [
+          [
+            276,
+            135,
+            54,
+            27
+          ],
+          [
+            436,
+            695,
+            108,
+            22
+          ]
+        ],
+        "crop": [
+          262,
+          82,
+          1000,
+          690
+        ]
+      }
+    },
+    {
+      "do": "フォルダー `02_データと処理` で「New item」を押し、「Plan」を探して押します。",
+      "short": "Planを選ぶ",
+      "shot": {
+        "file": "make-table/mt-find.jpg",
+        "alt": "New itemで、Planを探したところ",
+        "box": [
+          [
+            1045,
+            61,
+            181,
+            32
+          ],
+          [
+            1034,
+            114,
+            280,
+            146
+          ]
+        ],
+        "crop": [
+          422,
+          10,
+          938,
+          262
+        ]
+      }
+    },
+    {
+      "do": "名前（例 `practice_change_table`）を入れて、「Create」を押します。",
+      "short": "名前を付ける",
+      "note": "ここで付けられる名前は、英数字、「-」「_」だけです。日本語の名前には、作った後に変えます。フォルダーの一覧で、名前の右の「…」から「Settings」を開き、「Name」を書きかえて、欄の外を押します。「Save」のボタンはありません。",
+      "facilitator": "当日に使う「変更の表」は、スクリプトで、日本語の名前を付けて作ります。",
+      "shot": {
+        "file": "make-table/mt-name.jpg",
+        "alt": "New Planの画面。名前とCreate",
+        "box": [
+          [
+            384,
+            285,
+            528,
+            31
+          ],
+          [
+            771,
+            401,
+            65,
+            32
+          ]
+        ],
+        "crop": [
+          332,
+          172,
+          640,
+          300
+        ]
+      }
+    },
+    {
+      "do": "「Create new sheet」の「PowerTable」を押します。",
+      "short": "PowerTableを選ぶ",
+      "note": "PowerTableは、データベースの表を、画面で直せるシートにするものです。",
+      "shot": {
+        "file": "make-table/mt-empty.jpg",
+        "alt": "空のPlan。PowerTableのボタン",
+        "box": [
+          [
+            834,
+            531,
+            190,
+            150
+          ]
+        ],
+        "crop": [
+          392,
+          392,
+          1000,
+          310
+        ]
+      }
+    },
+    {
+      "do": "名前は変えずに、「Create」を押します。",
+      "short": "シートを作る",
+      "note": "シートの名前は、後の手順で「配賦率」と付けます。ここで同じ名前を付けると、後で付けられません。",
+      "shot": {
+        "file": "make-table/mt-sheet.jpg",
+        "alt": "New PowerTable Sheetの画面。Createのボタン",
+        "box": [
+          [
+            979,
+            543,
+            68,
+            32
+          ]
+        ],
+        "crop": [
+          492,
+          382,
+          860,
+          240
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "title": "元の表の列",
+      "head": [
+        "列",
+        "中身"
+      ],
+      "rows": [
+        [
+          "`allocation_id`",
+          "行の番号。重ならない値"
+        ],
+        [
+          "`org_name`",
+          "子会社"
+        ],
+        [
+          "`segment_name`",
+          "事業"
+        ],
+        [
+          "`allocation_pct`",
+          "配賦率（%）"
+        ],
+        [
+          "`basis`",
+          "共通費の分け方。後で、一覧から選べるようにする"
+        ],
+        [
+          "`sort_no`",
+          "並び順"
+        ]
+      ]
+    }
+  ],
+  "result": "元の表と、空のPlanができました。"
+}

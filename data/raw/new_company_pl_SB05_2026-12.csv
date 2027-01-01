@@ -1,0 +1,14 @@
+org_id,org_name,month,local_account,local_account_name,amount_local
+SB05,フィリピン社,2026-12,4000,Service income,21480
+SB05,フィリピン社,2026-12,4010,Support income,3920
+SB05,フィリピン社,2026-12,4090,Income from affiliates,1150
+SB05,フィリピン社,2026-12,5000,Salaries - delivery,12060
+SB05,フィリピン社,2026-12,5010,Contractors,2870
+SB05,フィリピン社,2026-12,5020,Project travel,540
+SB05,フィリピン社,2026-12,6000,Salaries - admin,2940
+SB05,フィリピン社,2026-12,6010,Rent,1260
+SB05,フィリピン社,2026-12,6020,IT and telecom,760
+SB05,フィリピン社,2026-12,6030,Recruitment and training,690
+SB05,フィリピン社,2026-12,6040,Audit and legal,410
+SB05,フィリピン社,2026-12,6050,Depreciation,380
+SB05,フィリピン社,2026-12,6090,Others,520

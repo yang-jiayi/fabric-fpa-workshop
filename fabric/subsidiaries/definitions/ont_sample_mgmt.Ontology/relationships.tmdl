@@ -1,0 +1,60 @@
+relationship r01_estimate_org_id
+	fromColumn: estimate.org_id
+	toColumn: org.org_id
+
+relationship r02_estimate_account_id
+	fromColumn: estimate.account_id
+	toColumn: account.account_id
+
+relationship r03_registered_org_id
+	fromColumn: registered.org_id
+	toColumn: org.org_id
+
+relationship r04_registered_account_id
+	fromColumn: registered.account_id
+	toColumn: account.account_id
+
+relationship r05_diff_reason_estimate_id
+	fromColumn: diff_reason.estimate_id
+	toColumn: estimate.estimate_id
+
+relationship r06_diff_reason_registered_id
+	fromColumn: diff_reason.registered_id
+	toColumn: registered.registered_id
+
+relationship r07_diff_reason_person_id
+	fromColumn: diff_reason.person_id
+	toColumn: person.person_id
+
+relationship r08_org_change_old_org_id
+	fromColumn: org_change.old_org_id
+	toColumn: org.org_id
+
+relationship r09_org_change_new_org_id
+	isActive: false
+	fromColumn: org_change.new_org_id
+	toColumn: org.org_id
+
+relationship r10_next_budget_org_id
+	fromColumn: next_budget.org_id
+	toColumn: org.org_id
+
+relationship r11_assignment_org_id
+	fromColumn: assignment.org_id
+	toColumn: org.org_id
+
+relationship r12_assignment_person_id
+	fromColumn: assignment.person_id
+	toColumn: person.person_id
+
+relationship r13_org_item_org_id
+	fromColumn: org_item.org_id
+	toColumn: org.org_id
+
+relationship link_org
+	fromColumn: org_report.org_id
+	toColumn: org.org_id
+
+relationship link_report
+	fromColumn: org_report.report_id
+	toColumn: report.report_id

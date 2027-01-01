@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PowerTable/Settings/1.0.0/schema.json",
+  "sourceSettings": [
+    {
+      "name": "SCD",
+      "recordGuid": "da667e50-aaf9-503e-a77d-da2ed6451717",
+      "settings": {
+        "config": {
+          "businessKey": "",
+          "identifierKeys": {
+            "activeFlag": "",
+            "allowEditStartDate": false,
+            "effectiveDate": "",
+            "startDate": "",
+            "endDate": "",
+            "endDateDefaultValue": null
+          },
+          "selectedColumns": []
+        },
+        "enabled": false,
+        "type": 2
+      },
+      "sourceId": "f6bac0d5-4fa7-555a-90bb-95e7dcec622e"
+    },
+    {
+      "name": "COMMENT_SETTINGS",
+      "recordGuid": "98f002db-7de6-5c62-88aa-cfc8b51d2124",
+      "settings": {
+        "displayComment": true,
+        "notification": false,
+        "rowLevelComments": false,
+        "toggleAddonColumns": false
+      },
+      "sourceId": "f6bac0d5-4fa7-555a-90bb-95e7dcec622e"
+    },
+    {
+      "name": "ROW_ADD",
+      "recordGuid": "0260be1e-fb54-5d7a-8a9d-409228f82c91",
+      "settings": {
+        "enabled": false
+      },
+      "sourceId": "f6bac0d5-4fa7-555a-90bb-95e7dcec622e"
+    },
+    {
+      "name": "ROW_UPDATE",
+      "recordGuid": "4341abca-259d-54da-a384-0f8d77ad2fd8",
+      "settings": {
+        "enabled": true
+      },
+      "sourceId": "f6bac0d5-4fa7-555a-90bb-95e7dcec622e",
+      "filters": [
+        {
+          "filter": {},
+          "filterType": 1,
+          "name": "all_users",
+          "recordGuid": "e2f0ce07-2536-57b4-8210-3a7d0ab32189"
+        }
+      ]
+    },
+    {
+      "name": "ROW_DELETE",
+      "recordGuid": "fd86d273-ae29-5250-a0f9-661bb2b20d72",
+      "settings": {
+        "enabled": false
+      },
+      "sourceId": "f6bac0d5-4fa7-555a-90bb-95e7dcec622e"
+    }
+  ]
+}

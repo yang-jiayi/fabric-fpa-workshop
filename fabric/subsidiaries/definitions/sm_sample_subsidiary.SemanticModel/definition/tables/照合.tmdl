@@ -1,0 +1,97 @@
+table '照合'
+
+	measure '見込み' = SUM('照合'[estimate_mil])
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '連結会計' = SUM('照合'[registered_mil])
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '差' = SUM('照合'[diff_mil])
+		formatString: +#,0.0;-#,0.0;0.0
+
+	measure '届いたファイル' = COUNTROWS('取り込みの記録') + 0 & " / 4社"
+
+	measure '照合した行' = COUNTROWS('照合') + 0
+		formatString: 0
+
+	measure '差が1.0以上の行' = COUNTROWS(FILTER('照合', '照合'[差の大きさ] >= 1)) + 0
+		formatString: 0
+
+	measure '理由が未記入の行' = COUNTROWS(FILTER('差の理由', ISBLANK('差の理由'[理由（元）]) || '差の理由'[理由（元）] = "")) + 0
+		formatString: 0
+
+	measure '理由' = ```
+			// 営業利益の差は、同じ会社の科目の差から生まれるので、その理由を出す
+			VAR own = SELECTEDVALUE('差の理由'[理由（元）])
+			VAR same = CALCULATE(CONCATENATEX(DISTINCT('差の理由'[理由（元）]), '差の理由'[理由（元）], "、"), REMOVEFILTERS('科目'))
+			VAR op = SELECTEDVALUE('照合'[account_id]) = "OP"
+			VAR t = IF(op, same, own)
+			RETURN IF(NOT ISBLANK([差]), IF(ISBLANK(t) || t = "", IF(op, "（科目の差による）", "（未記入）"), t))
+			```
+
+	measure '理由の種類' = ```
+			VAR own = SELECTEDVALUE('差の理由'[理由の種類（元）])
+			VAR same = CALCULATE(CONCATENATEX(DISTINCT('差の理由'[理由の種類（元）]), '差の理由'[理由の種類（元）], "、"), REMOVEFILTERS('科目'))
+			VAR t = IF(SELECTEDVALUE('照合'[account_id]) = "OP", same, own)
+			RETURN IF(NOT ISBLANK([差]), t)
+			```
+
+	measure '照合の説明' = ```
+			VAR n = COUNTROWS('取り込みの記録') + 0
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        n = 0, "12月のファイルを待っています。4社のファイルを決まった場所に置くと、ここに差の一覧が出ます。",
+			        n < 4, n & "社のファイルが届きました。残りは" & 4 - n & "社です。",
+			        "4社の" & [照合した行] & "行を比べました。差が100万円以上の" & [差が1.0以上の行] & "行だけを表示しています。"
+			    )
+			```
+
+	column 'recon_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: recon_id
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column 'account_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column 'estimate_mil'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: estimate_mil
+
+	column 'registered_mil'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: registered_mil
+
+	column 'diff_mil'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: diff_mil
+
+	column '差の大きさ'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: diff_size
+
+	partition '照合' = entity
+		mode: directLake
+		source
+			entityName: recon
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

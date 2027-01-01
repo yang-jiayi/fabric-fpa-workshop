@@ -1,0 +1,93 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PlanProperties/1.0.0/schema.json",
+ "properties": {
+  "adhocPresets": [],
+  "almHomeLayout": {
+   "roles": []
+  },
+  "dataStreamerConfig": {
+   "enabled": false
+  },
+  "drillThroughConfig": {},
+  "entityAdditionalProps": {},
+  "favoriteCharts": [],
+  "homeLayout": {
+   "roles": []
+  },
+  "pageGroupingMeta": {
+   "pageGroupMapping": {},
+   "pageGroups": []
+  },
+  "quickMeasureConfig": {
+   "default": {
+    "dataItem": null,
+    "quickMeasureConfig": {
+     "baseMeasure": "",
+     "calculation": "Window",
+     "displayName": "",
+     "partitionBy": [],
+     "sourceTable": "",
+     "windowDirection": "DESC",
+     "windowRankType": null,
+     "windowSize": 2,
+     "windowType": null
+    },
+    "quickMeasureId": ""
+   }
+  },
+  "reportPageTooltipEntities": [],
+  "syncSlicerConfig": [],
+  "syncVisualsState": {},
+  "theme": {
+   "appliedThemes": {
+    "1": {
+     "type": 3
+    }
+   },
+   "defaultNewThemeMigration": true,
+   "migratedfromOldreport": false,
+   "type": 3
+  },
+  "timeIntervalMapping": [
+   {
+    "columnId": "日付[年]",
+    "columnName": "年",
+    "pattern": "$YYYY$",
+    "tableName": "日付",
+    "timeInterval": "Year"
+   },
+   {
+    "columnId": "日付[月]",
+    "columnName": "月",
+    "pattern": "$M$月",
+    "tableName": "日付",
+    "timeInterval": "Month"
+   }
+  ],
+  "workloadLevelFilterAssignments": [],
+  "workloadLevelQueryFilterAssignments": [],
+  "workloadLevelVariables": [],
+  "workloadModeConfig": {
+   "EDIT": {
+    "showBookmarksPane": false,
+    "showCommentsPane": false,
+    "showDataPane": true,
+    "showElementsPane": true,
+    "showFieldsPane": true,
+    "showFilterPane": true,
+    "showLumelAIPane": false,
+    "showPersonalizePane": false,
+    "showVariablesPane": false
+   },
+   "READ": {
+    "showBookmarksPane": false,
+    "showCommentsPane": false,
+    "showDataPane": false,
+    "showFilterPane": true,
+    "showLumelAIPane": false,
+    "showPersonalizePane": false,
+    "showVariablesPane": false
+   }
+  }
+ }
+}

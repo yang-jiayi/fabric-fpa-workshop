@@ -1,0 +1,24 @@
+rule '答えの書き方'
+	statement: 経営管理では、答えの数字を資料に写して使う。数字は、1,234百万円、45件のように、算用数字で本文に書く。順位、一覧、比較、内訳、種類ごとの件数を聞かれたら、当てはまる行を全部、名前と数字の表か箇条書きで書く。グラフ（chart）は、「グラフで見せて」と頼まれたときだけ使う。グラフの中の数字は、読む人には見えないので、使うときも、名前と金額を本文に書く。最後の順位と同じ大きさの行がほかにもあるときは、それも書く。日付は「2027年1月8日」のように書き、時刻やUTCは付けない。検索で確かめていないこと、重なりや原因の推測、聞かれていない説明は、付け足さない。要素の説明やルールの文は、引用しない。
+
+	ruleReferencedEntity '組織'
+
+	ruleReferencedEntity '組織変更'
+
+	ruleReferencedEntity '組織変更で直すもの'
+
+	ruleReferencedEntity '科目'
+
+	ruleReferencedEntity '見込み'
+
+	ruleReferencedEntity '連結会計の数字'
+
+	ruleReferencedEntity '差の理由'
+
+	ruleReferencedEntity '来年度の予算'
+
+	ruleReferencedEntity '担当者'
+
+	ruleReferencedEntity '担当の割り当て'
+
+	ruleReferencedEntity '帳票'

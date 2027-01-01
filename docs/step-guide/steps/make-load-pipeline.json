@@ -1,0 +1,300 @@
+{
+  "id": "make-load-pipeline",
+  "chapter": "make-load",
+  "order": 30,
+  "title": "月を選んで動かせるようにする",
+  "role": "作る人",
+  "questions": [
+    "②"
+  ],
+  "edition": "both",
+  "goal": "ノートブックをパイプラインに入れ、動かすときに月を選べるようにします。",
+  "before": "[ノートブックが動いた](#make-load-notebook)",
+  "steps": [
+    {
+      "do": "フォルダー `02_データと処理` で「New item」を押し、「Pipeline」を探して押します。",
+      "short": "Pipelineを選ぶ",
+      "shot": {
+        "file": "make-load/ml-pfind.jpg",
+        "alt": "New itemで、Pipelineを探したところ",
+        "box": [
+          [
+            1045,
+            61,
+            181,
+            32
+          ],
+          [
+            740,
+            114,
+            280,
+            146
+          ]
+        ],
+        "crop": [
+          422,
+          10,
+          938,
+          262
+        ]
+      }
+    },
+    {
+      "do": "名前を入れて、「Create」を押します。",
+      "copy": [
+        "練習_月次の取り込み"
+      ],
+      "short": "名前を付ける",
+      "shot": {
+        "file": "make-load/ml-pname.jpg",
+        "alt": "New Pipelineの画面。名前とCreate",
+        "box": [
+          [
+            384,
+            285,
+            528,
+            31
+          ],
+          [
+            771,
+            401,
+            65,
+            32
+          ]
+        ],
+        "crop": [
+          332,
+          172,
+          640,
+          300
+        ]
+      }
+    },
+    {
+      "do": "「Pipeline activity」を押します。",
+      "short": "部品を足す",
+      "shot": {
+        "file": "make-load/ml-pnew.jpg",
+        "alt": "空のパイプライン。Pipeline activityのボタン",
+        "box": [
+          [
+            214,
+            399,
+            204,
+            210
+          ]
+        ],
+        "crop": [
+          162,
+          302,
+          1000,
+          312
+        ]
+      }
+    },
+    {
+      "do": "検索の欄に `Notebook` と入れ、下に出た「Notebook」を押します。",
+      "short": "Notebookを足す",
+      "shot": {
+        "file": "make-load/ml-pnb.jpg",
+        "alt": "部品の一覧で、Notebookを探したところ",
+        "box": [
+          [
+            460,
+            408,
+            216,
+            36
+          ],
+          [
+            460,
+            474,
+            216,
+            32
+          ]
+        ],
+        "crop": [
+          162,
+          302,
+          1000,
+          312
+        ]
+      }
+    },
+    {
+      "do": "下の「General」の「Name」を、短い名前に変えます。",
+      "copy": [
+        "load"
+      ],
+      "short": "部品に名前を付ける",
+      "note": "部品の名前は、英数字、「-」「_」、空白だけです。日本語を入れると、赤い字で注意が出ます。",
+      "shot": {
+        "file": "make-load/mn-general.jpg",
+        "alt": "Generalの中のName",
+        "box": [
+          [
+            236,
+            457,
+            264,
+            26
+          ]
+        ],
+        "crop": [
+          0,
+          142,
+          961,
+          425
+        ]
+      }
+    },
+    {
+      "do": "「Settings」を押し、「Notebook」の欄で、作ったノートブックを選びます。",
+      "short": "動かすものを選ぶ",
+      "note": "欄を押した後に、名前の始めの文字を入れると、一覧を絞れます。",
+      "shot": {
+        "file": "make-load/mn-notebooks.jpg",
+        "alt": "SettingsのNotebookの一覧で、練習_取り込みを探したところ",
+        "box": [
+          [
+            88,
+            407,
+            62,
+            32
+          ],
+          [
+            234,
+            535,
+            268,
+            94
+          ]
+        ],
+        "crop": [
+          0,
+          392,
+          961,
+          281
+        ]
+      }
+    },
+    {
+      "do": "上の、何もない所を押します。下の「Parameters」で「New」を押し、名前と、始めに出しておく月を入れます。",
+      "copy": [
+        "month",
+        "2026-12"
+      ],
+      "short": "月の欄を作る",
+      "note": "「Name」に `month`、「Default value」に `2026-12` を入れます。",
+      "shot": {
+        "file": "make-load/mn-param.jpg",
+        "alt": "Parametersに、monthと2026-12を入れたところ",
+        "box": [
+          [
+            24,
+            460,
+            62,
+            30
+          ],
+          [
+            65,
+            534,
+            178,
+            27
+          ],
+          [
+            455,
+            534,
+            178,
+            27
+          ]
+        ],
+        "crop": [
+          0,
+          392,
+          961,
+          281
+        ]
+      }
+    },
+    {
+      "do": "図の中の「load」を押して「Settings」を開き、「Base parameters」の `month` の「Value」を押して、「Add dynamic content」を押します。",
+      "short": "月をつなぐ",
+      "note": "`month` の行は、始めから出ています。見えないときは、下へ動かします。ノートブックで「Parameters」の印を付けたマスの内容です。",
+      "shot": {
+        "file": "make-load/mn-value.jpg",
+        "alt": "Base parametersのmonthの、Add dynamic content",
+        "box": [
+          [
+            385,
+            570,
+            167,
+            27
+          ],
+          [
+            385,
+            599,
+            192,
+            18
+          ]
+        ],
+        "crop": [
+          0,
+          392,
+          961,
+          281
+        ]
+      }
+    },
+    {
+      "do": "下の「Parameters」で「month」を押し、「OK」を押します。",
+      "short": "式を入れる",
+      "check": "上の欄に `@pipeline().parameters.month` と入ります。",
+      "shot": {
+        "file": "make-load/mn-expr.jpg",
+        "alt": "式を作る画面。下のmonthと、OK",
+        "box": [
+          [
+            373,
+            553,
+            549,
+            34
+          ],
+          [
+            353,
+            634,
+            80,
+            25
+          ]
+        ],
+        "crop": [
+          329,
+          0,
+          632,
+          673
+        ]
+      }
+    },
+    {
+      "do": "左上の「Save」（フロッピーディスクの絵）を押します。",
+      "short": "保存する",
+      "check": "右上に「Saving completed」と出ます。",
+      "shot": {
+        "file": "make-load/mn-saved.jpg",
+        "alt": "左上のSaveと、右上のSaving completed",
+        "box": [
+          [
+            15,
+            42,
+            27,
+            28
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          961,
+          300
+        ]
+      }
+    }
+  ],
+  "result": "月を選んで動かせるパイプラインができました。"
+}

@@ -1,0 +1,99 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/DataInput/1.0.0/schema.json",
+ "columns": [
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "11329141667852660541",
+    "label": "売上合計_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "売上合計_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "11329141667852660541",
+   "name": "売上合計_実績",
+   "visualId": "714dc7a1-3e1e-526d-8fbc-3ec95d57b964"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "14730681412346263867",
+    "label": "担当者の見込み",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "担当者の見込み"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "14730681412346263867",
+   "name": "担当者の見込み",
+   "visualId": "714dc7a1-3e1e-526d-8fbc-3ec95d57b964"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "7994988871240575745",
+    "label": "売上（統計の予測）",
+    "measure_type": {
+     "Forecast": {
+      "auto_close_forecast_settings": null,
+      "bound_to_filter_context": true,
+      "closed_period_config": {
+       "method": {
+        "LinkToMeasure": "11329141667852660541"
+       }
+      },
+      "closed_period_till": "2026-12-31T00:00:00.000Z",
+      "disable_write_access": false,
+      "edit_config": {
+       "aggregate_total": null,
+       "allow_input": "ReadAndEdit",
+       "number_column_metadata": {
+        "default_value": null,
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       },
+       "on_change_formula": null
+      },
+      "forecast_allowed_user_permissions": true,
+      "forecast_period": {
+       "end": "2027-03-31T00:00:00.000Z",
+       "end_utc": 1806451200,
+       "start": "2024-04-01T00:00:00.000Z",
+       "start_utc": 1711897200
+      },
+      "forecast_value_display": "Actual",
+      "forecast_version": 1,
+      "open_period_config": {
+       "method": {
+        "DataInput": {
+         "Measure": "8873465385927008797"
+        }
+       }
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "7994988871240575745",
+   "name": "売上（統計の予測）",
+   "visualId": "714dc7a1-3e1e-526d-8fbc-3ec95d57b964"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+/// 数字の入力、承認、確認をする人と、経営管理の責任者の一覧。1行が1人。社員の名簿ではないので、従業員の数や部門の人数には使わない。担当の割り当てがない人もいるので、人を名前や立場で探すときは、担当の割り当てではなく、ここを探す。
+entity '担当者'
+	backingTable: person
+	keyProperty: '担当者の番号'
+	synonym '人'
+	synonym '責任者'
+	synonym 'Person'
+
+	/// 1人に1つの番号
+	property '担当者の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: person.person_id
+
+	/// 架空の名前。姓と名の間に空白がある。例 佐藤 彩。空白なしや、姓だけで聞かれても、同じ人を探す
+	property '名前'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: person.person_name
+
+	/// 例 採用の担当者、採用の部門長、タイ社の経理担当、経営管理担当（間接部門）、経営管理の責任者
+	property '立場'
+		dataType: string
+		synonym '役職'
+		synonym '肩書き'
+
+		backingConfiguration
+			valueColumn: person.title
+
+	/// 所属する組織
+	property '所属コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: person.org_id
+
+	/// 所属する組織の名前
+	property '所属'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: person.org_name

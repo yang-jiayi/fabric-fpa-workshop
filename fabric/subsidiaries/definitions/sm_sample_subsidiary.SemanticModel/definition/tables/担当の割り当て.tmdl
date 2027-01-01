@@ -1,0 +1,45 @@
+table '担当の割り当て'
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column '担当する部門'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: org_name
+
+	column 'person_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: person_id
+
+	column '名前'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: person_name
+
+	column '立場'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: person_title
+
+	column '役割'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: role
+
+	column '見える範囲'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: view_scope
+
+	partition '担当の割り当て' = entity
+		mode: directLake
+		source
+			entityName: assignment
+			schemaName: onto
+			expressionSource: OneLake_lakehouse

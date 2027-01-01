@@ -1,0 +1,49 @@
+/// 1通貨あたりの円。通貨、月、種類ごとに1つ
+table '換算レート'
+	lineageTag: 916870b1-dbf7-56b3-a571-8db07f288c19
+
+	column '通貨'
+		dataType: string
+		lineageTag: c37fd09e-6d7a-5c95-8324-d245483241e7
+		summarizeBy: none
+		sourceColumn: 通貨
+
+	column '月初日'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 3de4680c-b74c-5be0-bf3b-8d0bb91d88bd
+		summarizeBy: none
+		sourceColumn: 月初日
+
+	column '種類'
+		dataType: string
+		lineageTag: 200df8f3-022b-511a-ab8f-30fea348c40c
+		summarizeBy: none
+		sourceColumn: 種類
+		sortByColumn: '種類の順'
+
+	column '種類の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 61a0b036-409f-5e65-8b5b-8894d8deb869
+		summarizeBy: none
+		sourceColumn: 種類の順
+
+	column 'レート'
+		dataType: double
+		formatString: #,0.0000
+		lineageTag: a3a2854e-79ad-5a95-9433-c7f20d75bfdf
+		summarizeBy: none
+		sourceColumn: レート
+
+	partition '換算レート' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("lZhNbtRAEIXvMuvEcle5/7Yoi7AARQghoSjnITdgE8QBENlkA5wnCddgHA2K212vqnoxixl95fe57JmX+Pr68O7zh8PZgWZK5/NyPofjm+e774+/fj79fnj69uX4dv2I0zQvh5szwN8+3/1YPz2RAZGPf27/3n9dqfUVp9iBESvEqS6YNxWiVyFpW4gB863CkhBpK2SskCdmzG8V8hQCIm2Fom2hZsy3CsSItBWqtoWlYH63hQWRpkKY1QtRMd8qZEjaCkFT6L8Rr3yrsDAibQXCCkXDtwZlqgg0BNZbdkBgi6sCr6AtQGMC5BVwb4DHBNgrwJrAx8s3jm5YppgxvhFYprQgsBE4HrEXiIpAIoy3AoxAWyBpAhnjrUBCoC2QxwSyKAA5O7+M5Rd5ARWBtkBVBHLAeLsACJoCSh1IxxXbQLgCYheI+UHLZ4wb+cGbT1o+YbzNTwg0BNQi6AVAEfQCoAhEARoTIK+AewM8JsBeAdYE3l54/kmYp3muc8ETGweDbTRe2I6Mhocy4fCIbo+ke2B+Z1FOf1QLrMMiqxZFGeiWsSDWoVF0jaJM7NdRCmIdHtVYR8YTjpujej2UwnjxOP1mixP7feSMWIdHMK5LwRPdbZoQ6/AgwwMP7DUSZC0NtUYkDVAkogboElmDRjVoQMO/DR7V4AENVjU+vb9wFkuaGU/sPNIcEdt5pI6MhkfEE51HQKzDIxkeFU90HhmxDg+9WlIIeGLvESJiHR7F8Ch4Yu9BAbEOj2p4VDzR7SMg1vYwuiUFZaLzgKzDIxgeGU/Y9wfslt5D/zU9PSIQBzqNglhLw+yWvYbSLZ2G0i29Bo1q0ICGfxs8qsEDGqxqXF1eObqF/j8TEvGNhAY2Bkew46KWTxi38qMzP2n5mG7iY0WgGZ+H4rN89ogz04uSfnp0KeLt2cPjmvl1LL/K+QWBVr5SFFK+2BLS+YsVIeUHLZ8w3uYzAs18Gssnbz558tVG6PNBH/T5oAykfBrLJ2++9/x5LJ+9+Yzyb/4B", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"通貨" = _t, #"月初日" = _t, #"種類" = _t, #"種類の順" = _t, #"レート" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"通貨", type text}, {"月初日", type date}, {"種類", type text}, {"種類の順", Int64.Type}, {"レート", type number}}, "en-US")
+				in
+				    Typed
+

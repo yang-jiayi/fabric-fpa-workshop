@@ -1,0 +1,48 @@
+{
+  "name": "SampleWorkshop",
+  "dataColors": [
+    "#117865",
+    "#8A8886",
+    "#0A5C50",
+    "#2AAC94",
+    "#B3B0AD",
+    "#C0ECDD",
+    "#605E5C",
+    "#E3F7EF"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#242424",
+  "tableAccent": "#117865",
+  "good": "#117865",
+  "neutral": "#8A8886",
+  "bad": "#605E5C",
+  "textClasses": {
+    "label": {
+      "fontFace": "Yu Gothic UI",
+      "color": "#242424"
+    },
+    "title": {
+      "fontFace": "Yu Gothic UI",
+      "color": "#242424"
+    },
+    "header": {
+      "fontFace": "Yu Gothic UI",
+      "color": "#242424"
+    },
+    "callout": {
+      "fontFace": "Yu Gothic UI",
+      "color": "#242424"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "*": [
+          {
+            "fontFamily": "Yu Gothic UI"
+          }
+        ]
+      }
+    }
+  }
+}

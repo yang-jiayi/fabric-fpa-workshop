@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "description": "変更の表で直したKPIから、連結会計システムに登録するファイルを作る。同時に2つは動かない",
+    "activities": [
+      {
+        "name": "登録用のファイル",
+        "description": "直した行だけを選び、Files/ledger_upload に、CSVファイルを1つ作る",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:15:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "{{upload_id}}",
+          "workspaceId": "{{workspace_id}}",
+          "parameters": {
+            "month": {
+              "value": {
+                "value": "@pipeline().parameters.month",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "month": {
+        "type": "string",
+        "defaultValue": "2026-12"
+      }
+    },
+    "concurrency": 1
+  }
+}

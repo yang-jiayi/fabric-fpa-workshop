@@ -1,0 +1,16 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Sheets/CommentSettings/1.0.0/schema.json",
+ "allowComment": true,
+ "commentIndicatorDisplay": {
+  "pixel": 10,
+  "position": "right",
+  "type": "arrow"
+ },
+ "enableCommentsColumn": false,
+ "enableStatusColumn": false,
+ "keepCommentPanelOpen": false,
+ "notification": true,
+ "recordGuid": "2b057100-7d8a-5b0a-ae8a-ffd1e5e6661e",
+ "rollUpComments": false,
+ "showStarredComments": false
+}

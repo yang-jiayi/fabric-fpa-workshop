@@ -1,0 +1,214 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PowerTable/ColumnConfigs/1.0.0/schema.json",
+  "columnConfigs": [
+    {
+      "allowEdit": 0,
+      "columnGuid": "org_name",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "org_name",
+      "columnType": 1,
+      "description": "",
+      "displayName": "子会社",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "125984fd-45df-55cc-99f2-1347d74b46f1",
+      "sourceId": "7d1b31d3-ea10-5c34-ba82-016ea19948d3",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "segment_name",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "segment_name",
+      "columnType": 1,
+      "description": "",
+      "displayName": "事業・BU",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "0c963ff2-469f-5765-8d28-c70e114c0dda",
+      "sourceId": "7d1b31d3-ea10-5c34-ba82-016ea19948d3",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 1,
+      "columnGuid": "allocation_pct",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "decimal"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "allowNegative": false,
+        "negativeValueFormat": "-0",
+        "largeNumberAbbrevation": "",
+        "thousandSeparator": "",
+        "prefix": "",
+        "suffix": "%",
+        "min": "0",
+        "max": "100",
+        "noOfDecimals": "1"
+      },
+      "columnName": "allocation_pct",
+      "columnType": 13,
+      "description": "共通費を分ける割合です。会社ごとに、合計を100%にします",
+      "displayName": "配賦率",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "cf9ce797-7c4d-547f-a0a0-092a0cd0f555",
+      "sourceId": "7d1b31d3-ea10-5c34-ba82-016ea19948d3",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "allocation_id",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": true,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "allocation_id",
+      "columnType": 1,
+      "description": "",
+      "displayName": "番号",
+      "hideColumn": 1,
+      "mandatory": 1,
+      "recordGuid": "d8bf054d-9c23-520e-8bbb-627d63abfa62",
+      "sourceId": "7d1b31d3-ea10-5c34-ba82-016ea19948d3",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "org_id",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "org_id",
+      "columnType": 1,
+      "description": "",
+      "displayName": "会社コード",
+      "hideColumn": 1,
+      "mandatory": 1,
+      "recordGuid": "6e501f2b-df96-52a5-8baf-cdde18010ecf",
+      "sourceId": "7d1b31d3-ea10-5c34-ba82-016ea19948d3",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "segment_id",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "segment_id",
+      "columnType": 1,
+      "description": "",
+      "displayName": "区分コード",
+      "hideColumn": 1,
+      "mandatory": 1,
+      "recordGuid": "9f51d5c4-8ad5-55d8-91c1-566cecc7a215",
+      "sourceId": "7d1b31d3-ea10-5c34-ba82-016ea19948d3",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "sort_no",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "int"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "allowNegative": true,
+        "negativeValueFormat": "-0",
+        "largeNumberAbbrevation": "",
+        "thousandSeparator": "",
+        "prefix": "",
+        "suffix": "",
+        "min": "",
+        "max": ""
+      },
+      "columnName": "sort_no",
+      "columnType": 6,
+      "description": "",
+      "displayName": "並び順",
+      "hideColumn": 1,
+      "mandatory": 1,
+      "recordGuid": "648ffd0d-eb09-5493-8f54-8e6533633b9b",
+      "sourceId": "7d1b31d3-ea10-5c34-ba82-016ea19948d3",
+      "visualColumnType": 1
+    }
+  ]
+}

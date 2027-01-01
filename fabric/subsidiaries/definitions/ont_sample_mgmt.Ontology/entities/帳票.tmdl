@@ -1,0 +1,21 @@
+/// 会議や管理で使う資料の一覧。1行が1つの帳票。どの組織の数字が載るか、載らないかは、帳票の名前を見ても分からない。必ず、関係「組織が載る帳票」（onto.org_report。1行が、1つの帳票と、そこに載る1つの組織）を検索して答える。ある組織が載らない帳票は、帳票の一覧から、その組織が載る帳票を除いて探す。
+entity '帳票'
+	backingTable: report
+	keyProperty: '帳票の番号'
+	synonym 'レポート'
+	synonym '資料'
+	synonym 'Report'
+
+	/// 帳票1つに1つの番号
+	property '帳票の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: report.report_id
+
+	/// 例 部門別コストレポート。答えには、この文字をそのまま写す
+	property '帳票名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: report.report_name

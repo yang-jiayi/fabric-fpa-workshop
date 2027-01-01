@@ -1,0 +1,26 @@
+table '配賦率'
+
+	column 'allocation_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: allocation_id
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column 'allocation_pct'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: allocation_pct
+
+	partition '配賦率' = entity
+		mode: directLake
+		source
+			entityName: sub_allocation
+			schemaName: dbo
+			expressionSource: OneLake_sqldb

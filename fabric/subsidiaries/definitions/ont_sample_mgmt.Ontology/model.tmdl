@@ -1,0 +1,36 @@
+model Model
+
+ref table org
+ref table org_change
+ref table org_item
+ref table account
+ref table estimate
+ref table registered
+ref table diff_reason
+ref table next_budget
+ref table person
+ref table assignment
+ref table report
+ref table org_report
+
+ref entity '組織'
+ref entity '組織変更'
+ref entity '組織変更で直すもの'
+ref entity '科目'
+ref entity '見込み'
+ref entity '連結会計の数字'
+ref entity '差の理由'
+ref entity '来年度の予算'
+ref entity '担当者'
+ref entity '担当の割り当て'
+ref entity '帳票'
+
+ref namespace default
+
+ref rule '差の理由の答え方'
+ref rule '直すものの答え方'
+ref rule '質問の受け取り方'
+ref rule '言葉の読みかえ'
+ref rule '合計と計算'
+ref rule '答えの書き方'
+ref rule 'データにないとき'

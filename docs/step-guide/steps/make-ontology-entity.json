@@ -1,0 +1,330 @@
+{
+  "id": "make-ontology-entity",
+  "chapter": "make-ontology",
+  "order": 10,
+  "title": "要素を作って、表に結び付ける",
+  "role": "作る人",
+  "questions": [
+    "②",
+    "④"
+  ],
+  "edition": "both",
+  "goal": "「組織」「見込み」のような業務の言葉（要素）を作り、データの表と結び付けます。ここでは「組織」を作ります。",
+  "before": "レイクハウスに、組織、見込み、実績、差の理由の表がある",
+  "steps": [
+    {
+      "do": "フォルダー `02_データと処理` で「New item」を押し、「Ontology (preview)」を探して押します。",
+      "short": "Ontologyを選ぶ",
+      "note": "Ontologyは、プレビューの機能です。画面や動きが、変わることがあります。",
+      "shot": {
+        "file": "make-ontology/on-find.jpg",
+        "alt": "New itemで、Ontologyを探したところ",
+        "box": [
+          [
+            1045,
+            61,
+            181,
+            32
+          ],
+          [
+            446,
+            114,
+            280,
+            146
+          ]
+        ],
+        "crop": [
+          422,
+          10,
+          938,
+          262
+        ]
+      }
+    },
+    {
+      "do": "名前を入れて、「Create」を押します。",
+      "copy": [
+        "practice_ontology"
+      ],
+      "short": "名前を付ける",
+      "note": "名前は、英字で始めます。日本語で始めると、赤い字で注意が出ます。",
+      "shot": {
+        "file": "make-ontology/on-name.jpg",
+        "alt": "New Ontologyの画面。名前とCreate",
+        "box": [
+          [
+            384,
+            285,
+            528,
+            31
+          ],
+          [
+            771,
+            401,
+            65,
+            32
+          ]
+        ],
+        "crop": [
+          332,
+          172,
+          640,
+          300
+        ]
+      }
+    },
+    {
+      "do": "上の「Add」を押し、「Entity type」を押します。",
+      "short": "要素を足す",
+      "shot": {
+        "file": "make-ontology/on-add.jpg",
+        "alt": "Addのメニューの、Entity type",
+        "box": [
+          [
+            172,
+            85,
+            72,
+            31
+          ],
+          [
+            170,
+            154,
+            168,
+            31
+          ]
+        ],
+        "crop": [
+          0,
+          42,
+          700,
+          330
+        ]
+      }
+    },
+    {
+      "do": "要素の名前を入れて、「Add」を押します。",
+      "copy": [
+        "組織"
+      ],
+      "short": "要素の名前",
+      "note": "要素の名前は、日本語にできます。その下の「Additional configuration」は、そのままで構いません。",
+      "shot": {
+        "file": "make-ontology/on-entity.jpg",
+        "alt": "Add entity typeの画面。名前とAdd",
+        "box": [
+          [
+            459,
+            265,
+            446,
+            32
+          ],
+          [
+            705,
+            496,
+            96,
+            33
+          ]
+        ],
+        "crop": [
+          412,
+          142,
+          520,
+          420
+        ]
+      }
+    },
+    {
+      "do": "左の「Explorer」で「組織」にマウスを置き、右の「…」を押して、「Bind data」を押します。",
+      "short": "結び付けを始める",
+      "shot": {
+        "file": "make-ontology/on-dots.jpg",
+        "alt": "組織の右の点3つと、メニューのBind data",
+        "box": [
+          [
+            239,
+            253,
+            27,
+            24
+          ],
+          [
+            244,
+            318,
+            134,
+            30
+          ]
+        ],
+        "crop": [
+          0,
+          132,
+          700,
+          300
+        ]
+      }
+    },
+    {
+      "do": "「OneLake catalog」を押します。",
+      "short": "データを探す",
+      "shot": {
+        "file": "make-ontology/on-bind.jpg",
+        "alt": "Add a data sourceの、OneLake catalog",
+        "box": [
+          [
+            847,
+            397,
+            200,
+            153
+          ]
+        ],
+        "crop": [
+          276,
+          132,
+          1000,
+          440
+        ]
+      }
+    },
+    {
+      "do": "右上の検索の欄に `lh_sample_workshop` と入れます。左の「>」を押して、レイクハウス、「Schemas」、「onto」の順に開きます。",
+      "short": "表の場所を開く",
+      "note": "`onto` は、Ontologyのために用意してある、表の置き場所です。自分のデータでは、使う表がある所を開きます。",
+      "shot": {
+        "file": "make-ontology/on-tables.jpg",
+        "alt": "レイクハウスの中の、Schemasとontoを開いたところ",
+        "box": [
+          [
+            98,
+            144,
+            24,
+            26
+          ],
+          [
+            142,
+            235,
+            24,
+            26
+          ],
+          [
+            188,
+            373,
+            120,
+            27
+          ]
+        ],
+        "crop": [
+          0,
+          12,
+          940,
+          620
+        ]
+      }
+    },
+    {
+      "do": "`org` の行を押し、右下の「Select」を押します。",
+      "short": "表を選ぶ",
+      "shot": {
+        "file": "make-ontology/on-org.jpg",
+        "alt": "表の一覧でorgを選んだところ。右下にSelect",
+        "box": [
+          [
+            268,
+            357,
+            420,
+            44
+          ],
+          [
+            1126,
+            642,
+            62,
+            33
+          ]
+        ],
+        "crop": [
+          262,
+          252,
+          1002,
+          440
+        ]
+      }
+    },
+    {
+      "do": "「Properties」を押します。",
+      "short": "項目の画面を開く",
+      "check": "表の列が、項目（Properties）として並びます。",
+      "shot": {
+        "file": "make-ontology/on-source.jpg",
+        "alt": "表がつながったところ。Properties",
+        "box": [
+          [
+            296,
+            255,
+            102,
+            28
+          ]
+        ],
+        "crop": [
+          276,
+          132,
+          900,
+          340
+        ]
+      }
+    },
+    {
+      "do": "「Property name」を、業務で使う言葉に変えます。使わない項目は、右のごみ箱の絵で外します。",
+      "copy": [
+        "組織コード",
+        "組織名",
+        "組織の種類"
+      ],
+      "short": "項目の名前を変える",
+      "note": "名前を入れると「No properties matching」と出ますが、間違いではありません。Tabキーを押して、次に進みます。列の名前が英字でも、質問と答えには、ここで付けた名前が使われます。始めから出ている `valid_from` と `valid_to` は、使わないので外します。",
+      "shot": {
+        "file": "make-ontology/on-propsja.jpg",
+        "alt": "項目の名前を、日本語に変えたところ",
+        "box": [
+          [
+            554,
+            278,
+            198,
+            128
+          ],
+          [
+            1312,
+            278,
+            26,
+            128
+          ]
+        ],
+        "crop": [
+          532,
+          172,
+          832,
+          300
+        ]
+      }
+    },
+    {
+      "do": "左下の「Create」を押します。",
+      "short": "結び付けを終える",
+      "shot": {
+        "file": "make-ontology/on-propsja.jpg",
+        "alt": "左下のCreate",
+        "box": [
+          [
+            297,
+            629,
+            97,
+            33
+          ]
+        ],
+        "crop": [
+          276,
+          392,
+          900,
+          300
+        ]
+      }
+    }
+  ],
+  "result": "要素「組織」が、表 `org` に結び付きました。"
+}

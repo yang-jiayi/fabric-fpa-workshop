@@ -1,0 +1,46 @@
+/// 組織の統合、分割、名称変更のときに、直す必要があるものの一覧。「AとBを統合すると、どこを直す必要がありますか」「Aを分けると、何に影響しますか」「Aの名前が変わると、何を直せばいいですか」「もしAとBを一緒にしたら、どこを直しますか」「Aを2つに分けるとしたら、直すものは何ですか」のような質問は、どれも、データの質問である。必ず先に、ここを、質問に出てきた元の組織（AとB）の名前で検索する。1行が、1つの組織の、1つの直すもの。種類は、来年度の予算、今年度の見込み、担当者、帳票、見える範囲の5つ。組織の形が変わらないこと（雇用、契約、計算のしかたなど）を変えた影響は、ここにはないので、差の理由の「理由」で探す。検索は、次の形にする： SELECT item_type, COUNT(*) AS 数, STRING_AGG(item_name, '、') AS 名前 FROM (SELECT DISTINCT item_type, item_name FROM onto.org_item WHERE org_name IN ('A', 'B')) AS t GROUP BY item_type （AとBは、元の組織の名前。1つだけなら1つにする。改行を入れず、1行で書く）。これで、元の組織を合わせた、種類ごとの数と名前になる。行をそのまま取り出して、あとで自分で数えることは、数や名前をまちがえるので、しない。組織名は条件にだけ使い、SELECTに入れない。答えは、その数と名前をそのまま使い、AとBを合わせた1つの一覧にする。AとBに分けた2つの一覧にするのは、間違いである。種類ごとに次の形で書いて、○を全部埋める。数は、見出しに必ず入れる。来年度の予算：A ○百万円、B ○百万円。今年度の見込み：A ○百万円、B ○百万円。担当者（○人）：名前。帳票（○種類）：名前。見える範囲（○人）：名前。行がない種類は、「登録がありません」と書く。予定に登録がない組み合わせでも、新しい組織の名前や分け方が決まっていなくても、名前が変わるだけでも、元の組織の名前で検索すれば答えられる。新しい組織の行は、まだない。金額の合計や比較を聞かれたときは、ここではなく、来年度の予算と見込みを使う。
+entity '組織変更で直すもの'
+	backingTable: org_item
+	keyProperty: '直すものの番号'
+	synonym '直すもの'
+	synonym '直すところ'
+	synonym '直す場所'
+	synonym '組織変更の影響'
+	synonym '組織変更の影響範囲'
+	synonym 'Reorganization impact'
+
+	/// 1行に1つの番号
+	property '直すものの番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_item.item_id
+
+	/// 元の組織
+	property '組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_item.org_id
+
+	/// 元の組織の名前。検索の条件に使う
+	property '組織名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_item.org_name
+
+	/// 来年度の予算、今年度の見込み、担当者、帳票、見える範囲のどれか
+	property '直すものの種類'
+		dataType: string
+		synonym '種類'
+
+		backingConfiguration
+			valueColumn: org_item.item_type
+
+	/// 担当者と見える範囲は、人の名前。帳票は、帳票の名前（部門別コストレポート、全社の着地見込み、予算と見込みの差の一覧、採用の計画と費用、研修の計画と費用、経営会議の月次資料、事業別PL、BU別PL、見込みと連結会計の差の一覧のどれか）。予算と見込みは、組織の名前と金額（例 ○○ 1,234.0百万円）。答えには、この文字をそのまま写す
+	property '直すもの'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_item.item_name

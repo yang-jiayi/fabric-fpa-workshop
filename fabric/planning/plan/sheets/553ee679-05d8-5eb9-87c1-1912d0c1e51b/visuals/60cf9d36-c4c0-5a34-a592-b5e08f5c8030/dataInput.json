@@ -1,0 +1,679 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/DataInput/1.0.0/schema.json",
+ "columns": [
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "13016219841046664875",
+    "label": "要員数_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "要員数_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "13016219841046664875",
+   "name": "要員数_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "13581147824732112035",
+    "label": "中途採用_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "中途採用_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "13581147824732112035",
+   "name": "中途採用_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "12034716319448607394",
+    "label": "稼働率（％）_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "稼働率（％）_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "12034716319448607394",
+   "name": "稼働率（％）_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "1687892635818418340",
+    "label": "単価_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "単価_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "1687892635818418340",
+   "name": "単価_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "2906167449105899001",
+    "label": "1人あたり人件費_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "1人あたり人件費_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "2906167449105899001",
+   "name": "1人あたり人件費_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "57258110288375392",
+    "label": "売上（自社の要員）_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "売上（自社の要員）_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "57258110288375392",
+   "name": "売上（自社の要員）_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "9382669430272664446",
+    "label": "売上（外注）_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "売上（外注）_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "9382669430272664446",
+   "name": "売上（外注）_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "7016619831701131037",
+    "label": "人件費_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "人件費_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "7016619831701131037",
+   "name": "人件費_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "2356381385389245597",
+    "label": "外注費_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "外注費_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "2356381385389245597",
+   "name": "外注費_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "1140762158783060230",
+    "label": "プロジェクト経費_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "プロジェクト経費_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "1140762158783060230",
+   "name": "プロジェクト経費_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "2758859809574885340",
+    "label": "利益_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "利益_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "2758859809574885340",
+   "name": "利益_実績",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "10538341820244106215",
+    "label": "要員数_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "要員数_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "10538341820244106215",
+   "name": "要員数_前回",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "13184818628894370351",
+    "label": "中途採用_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "中途採用_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "13184818628894370351",
+   "name": "中途採用_前回",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "6925436812666434198",
+    "label": "稼働率（％）_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "稼働率（％）_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "6925436812666434198",
+   "name": "稼働率（％）_前回",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "11133145273189381694",
+    "label": "単価_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "単価_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "11133145273189381694",
+   "name": "単価_前回",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "4639023644575121572",
+    "label": "1人あたり人件費_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "1人あたり人件費_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "4639023644575121572",
+   "name": "1人あたり人件費_前回",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "16324522781798829718",
+    "label": "売上（外注）_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "売上（外注）_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "16324522781798829718",
+   "name": "売上（外注）_前回",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "8261075475042260153",
+    "label": "外注費_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "外注費_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "8261075475042260153",
+   "name": "外注費_前回",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "10128327479233764776",
+    "label": "要員数",
+    "measure_type": {
+     "Forecast": {
+      "auto_close_forecast_settings": null,
+      "bound_to_filter_context": true,
+      "closed_period_config": {
+       "method": {
+        "LinkToMeasure": "13016219841046664875"
+       }
+      },
+      "closed_period_till": "2026-11-30T00:00:00.000Z",
+      "disable_write_access": false,
+      "edit_config": {
+       "aggregate_total": null,
+       "allow_input": "ReadAndEdit",
+       "number_column_metadata": {
+        "default_value": null,
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       },
+       "on_change_formula": null
+      },
+      "forecast_allowed_user_permissions": true,
+      "forecast_period": {
+       "end": "2027-03-31T00:00:00.000Z",
+       "end_utc": 1806451200,
+       "start": "2026-04-01T00:00:00.000Z",
+       "start_utc": 1774969200
+      },
+      "forecast_value_display": "Actual",
+      "forecast_version": 1,
+      "open_period_config": {
+       "method": {
+        "DataInput": {
+         "Measure": "10538341820244106215"
+        }
+       }
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "10128327479233764776",
+   "name": "要員数",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "6376156963695154975",
+    "label": "中途採用",
+    "measure_type": {
+     "Forecast": {
+      "auto_close_forecast_settings": null,
+      "bound_to_filter_context": true,
+      "closed_period_config": {
+       "method": {
+        "LinkToMeasure": "13581147824732112035"
+       }
+      },
+      "closed_period_till": "2026-11-30T00:00:00.000Z",
+      "disable_write_access": false,
+      "edit_config": {
+       "aggregate_total": null,
+       "allow_input": "ReadAndEdit",
+       "number_column_metadata": {
+        "default_value": null,
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       },
+       "on_change_formula": null
+      },
+      "forecast_allowed_user_permissions": true,
+      "forecast_period": {
+       "end": "2027-03-31T00:00:00.000Z",
+       "end_utc": 1806451200,
+       "start": "2026-04-01T00:00:00.000Z",
+       "start_utc": 1774969200
+      },
+      "forecast_value_display": "Actual",
+      "forecast_version": 1,
+      "open_period_config": {
+       "method": {
+        "DataInput": {
+         "Measure": "13184818628894370351"
+        }
+       }
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "6376156963695154975",
+   "name": "中途採用",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "11515830714497581115",
+    "label": "稼働率（％）",
+    "measure_type": {
+     "Forecast": {
+      "auto_close_forecast_settings": null,
+      "bound_to_filter_context": true,
+      "closed_period_config": {
+       "method": {
+        "LinkToMeasure": "12034716319448607394"
+       }
+      },
+      "closed_period_till": "2026-11-30T00:00:00.000Z",
+      "disable_write_access": false,
+      "edit_config": {
+       "aggregate_total": null,
+       "allow_input": "ReadAndEdit",
+       "number_column_metadata": {
+        "default_value": null,
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       },
+       "on_change_formula": null
+      },
+      "forecast_allowed_user_permissions": true,
+      "forecast_period": {
+       "end": "2027-03-31T00:00:00.000Z",
+       "end_utc": 1806451200,
+       "start": "2026-04-01T00:00:00.000Z",
+       "start_utc": 1774969200
+      },
+      "forecast_value_display": "Actual",
+      "forecast_version": 1,
+      "open_period_config": {
+       "method": {
+        "DataInput": {
+         "Measure": "6925436812666434198"
+        }
+       }
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "11515830714497581115",
+   "name": "稼働率（％）",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "8529901978941119388",
+    "label": "単価",
+    "measure_type": {
+     "Formula": {
+      "formula": "IF(M_10128327479233764776.CLOSEDPERIOD, M_1687892635818418340, M_11133145273189381694)"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "8529901978941119388",
+   "name": "単価",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "15348895590713188638",
+    "label": "1人あたり人件費",
+    "measure_type": {
+     "Formula": {
+      "formula": "IF(M_10128327479233764776.CLOSEDPERIOD, M_2906167449105899001, M_4639023644575121572)"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "15348895590713188638",
+   "name": "1人あたり人件費",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "13174330491147376765",
+    "label": "売上（自社の要員）",
+    "measure_type": {
+     "Formula": {
+      "formula": "IF(M_10128327479233764776.CLOSEDPERIOD, M_57258110288375392, ROUND(M_10128327479233764776 * M_11515830714497581115 / 100 * M_8529901978941119388, 0))"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "13174330491147376765",
+   "name": "売上（自社の要員）",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "10938454690835006247",
+    "label": "売上（外注）",
+    "measure_type": {
+     "Formula": {
+      "formula": "IF(M_10128327479233764776.CLOSEDPERIOD, M_9382669430272664446, M_16324522781798829718)"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "10938454690835006247",
+   "name": "売上（外注）",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "11955421632977463453",
+    "label": "人件費",
+    "measure_type": {
+     "Formula": {
+      "formula": "IF(M_10128327479233764776.CLOSEDPERIOD, M_7016619831701131037, ROUND(M_10128327479233764776 * M_15348895590713188638, 0))"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "11955421632977463453",
+   "name": "人件費",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "9227096245107489804",
+    "label": "外注費",
+    "measure_type": {
+     "Formula": {
+      "formula": "IF(M_10128327479233764776.CLOSEDPERIOD, M_2356381385389245597, M_8261075475042260153)"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "9227096245107489804",
+   "name": "外注費",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "10500903422993535484",
+    "label": "プロジェクト経費",
+    "measure_type": {
+     "Formula": {
+      "formula": "IF(M_10128327479233764776.CLOSEDPERIOD, M_1140762158783060230, ROUND(M_13174330491147376765 * 0.016, 0))"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "10500903422993535484",
+   "name": "プロジェクト経費",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "16896905406361491245",
+    "label": "利益",
+    "measure_type": {
+     "Formula": {
+      "formula": "M_13174330491147376765 + M_10938454690835006247 - M_11955421632977463453 - M_9227096245107489804 - M_10500903422993535484"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "16896905406361491245",
+   "name": "利益",
+   "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030"
+  }
+ ]
+}

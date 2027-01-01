@@ -1,0 +1,40 @@
+table assignment
+
+	column assignment_id
+		dataType: string
+		sourceColumn: assignment_id
+
+	column org_id
+		dataType: string
+		sourceColumn: org_id
+
+	column org_name
+		dataType: string
+		sourceColumn: org_name
+
+	column person_id
+		dataType: string
+		sourceColumn: person_id
+
+	column person_name
+		dataType: string
+		sourceColumn: person_name
+
+	column person_title
+		dataType: string
+		sourceColumn: person_title
+
+	column role
+		dataType: string
+		sourceColumn: role
+
+	column view_scope
+		dataType: string
+		sourceColumn: view_scope
+
+	partition assignment = entity
+		mode: directLake
+		source
+			entityName: assignment
+			schemaName: onto
+			expressionSource: DatabaseQuery

@@ -1,0 +1,24 @@
+table account
+
+	column account_id
+		dataType: string
+		sourceColumn: account_id
+
+	column account_name
+		dataType: string
+		sourceColumn: account_name
+
+	column account_group
+		dataType: string
+		sourceColumn: account_group
+
+	column used_by
+		dataType: string
+		sourceColumn: used_by
+
+	partition account = entity
+		mode: directLake
+		source
+			entityName: account
+			schemaName: onto
+			expressionSource: DatabaseQuery

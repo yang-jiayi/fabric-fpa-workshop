@@ -1,0 +1,43 @@
+/// 3つの案の比較に使う、案と項目の組み合わせ
+table '案'
+	lineageTag: a52269a0-2a01-584d-ab74-90bfabea0915
+
+	column '案'
+		dataType: string
+		lineageTag: 2d4f29c1-e648-5323-8392-4ccb3ccbf603
+		summarizeBy: none
+		sourceColumn: 案
+		sortByColumn: '案の順'
+
+	column '案の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b773a59a-46ba-554e-bc50-1b24f4526b3b
+		summarizeBy: none
+		sourceColumn: 案の順
+
+	column '項目'
+		dataType: string
+		lineageTag: 4df31ebb-1093-578d-ba0c-8500a29dafb7
+		summarizeBy: none
+		sourceColumn: 項目
+		sortByColumn: '項目の順'
+
+	column '項目の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 449f6044-2ad0-55a5-825e-3d340d79bb58
+		summarizeBy: none
+		sourceColumn: 項目の順
+
+	partition '案' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("nZHPToNAEIffhXMvtP59lqbvAmwasWovIh7axKBtxRisqdogEH2YYXfhxCu4wIKrbgR6IGEz8+38Zr/hUME3AQls4phKT1Hzj8xN0J+oG2F0QacnWWRm0TiLTvOaqox6f5FBiSQrHV865OqZIXEQcKQvRVTQ5hyLfS/VLDJ1qOX+IAdSEt9tYn+SH/akdcbH4TbZhPl5X37FwiYvLmsBTQd0DcgDwwfjHow1IJO+nXP6QEqn9m2y/CTWmi4+WHxsPtBZkedQniec4PdXHKxAfyT+DIyzclU2g21b/qfITW2Nr30kzzx2+Tx7S5be99Tjop015l39dgKF7hbuxLtbaxOg38aEkkSWCHbyJIANisQAu9kRQzaKKZ65tZiqu52Y+u4uYipIIqYqycXUYFcxFdgspg6ws5g65D9iRl8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"案" = _t, #"案の順" = _t, #"項目" = _t, #"項目の順" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"案", type text}, {"案の順", Int64.Type}, {"項目", type text}, {"項目の順", Int64.Type}}, "en-US")
+				in
+				    Typed
+

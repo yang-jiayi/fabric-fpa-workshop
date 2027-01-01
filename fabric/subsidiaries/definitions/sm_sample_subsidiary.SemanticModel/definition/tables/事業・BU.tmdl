@@ -1,0 +1,38 @@
+table '事業・BU'
+
+	column 'segment_key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: segment_key
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column '事業・BU'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment_name
+		sortByColumn: '並び順'
+
+	column 'base_pct'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: base_pct
+
+	column '並び順'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sort_no
+
+	partition '事業・BU' = entity
+		mode: directLake
+		source
+			entityName: segment
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

@@ -1,0 +1,83 @@
+table 'KPIの調整'
+
+	measure '報告の値' = SUM('KPIの調整'[reported_value])
+		formatString: #,0.0
+
+	measure '調整後の値' = SUM('KPIの調整'[adjusted_value])
+		formatString: #,0.0
+
+	measure '調整の理由' = SELECTEDVALUE('KPIの調整'[調整の理由（元）])
+
+	measure 'KPIの会社の売上' = IF(NOT ISEMPTY('KPIの調整'), [売上])
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '1人あたり売上（調整前）' = DIVIDE([売上], [報告の値])
+		formatString: 0.00
+
+	measure '1人あたり売上（調整後）' = DIVIDE([売上], [調整後の値])
+		formatString: 0.00
+
+	measure 'KPIの説明' = ```
+			VAR n = COUNTROWS(FILTER('KPIの調整', 'KPIの調整'[adjusted_value] <> 'KPIの調整'[reported_value])) + 0
+			VAR noreason = COUNTROWS(FILTER('KPIの調整', 'KPIの調整'[adjusted_value] <> 'KPIの調整'[reported_value] && (ISBLANK('KPIの調整'[調整の理由（元）]) || 'KPIの調整'[調整の理由（元）] = ""))) + 0
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        n = 0, "まだ調整していません。各社が報告した値のまま、1人あたりの売上を計算しています。",
+			        noreason > 0, n & "社の値を調整しました。理由が空の行が" & noreason & "つあります。",
+			        n & "社の値を調整しました。登録用のファイルには、この" & n & "行が出ます。"
+			    )
+			```
+
+	column 'kpi_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: kpi_id
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column 'month'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'KPI'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: kpi_name
+
+	column '数え方'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: definition
+
+	column '調整の理由（元）'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: reason
+
+	column 'reported_value'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: reported_value
+
+	column 'adjusted_value'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: adjusted_value
+
+	partition 'KPIの調整' = entity
+		mode: directLake
+		source
+			entityName: kpi_adjust
+			schemaName: dbo
+			expressionSource: OneLake_sqldb

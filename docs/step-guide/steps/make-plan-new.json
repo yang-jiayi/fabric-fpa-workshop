@@ -1,0 +1,272 @@
+{
+  "id": "make-plan-new",
+  "chapter": "make-plan",
+  "order": 10,
+  "title": "Planを作って、モデルをつなぐ",
+  "role": "作る人",
+  "questions": [
+    "①",
+    "④"
+  ],
+  "edition": "both",
+  "goal": "Excelを配る代わりになる入力の画面「間接部門見込み」を、始めから作ります。スクリプトは使いません。まず、空のシートを、数字の元につなぎます。",
+  "before": "モデル `sm_sample_cost_plan` があり、同じワークスペースにアイテムを作れる。モデルの作り方は、別の資料「環境の構築手順」にあります",
+  "steps": [
+    {
+      "short": "Planを選ぶ",
+      "do": "フォルダーで「New item」を押し、「Plan」を探して押します。",
+      "note": "「plan」で探すと、似た名前がいくつか出ます。名前が「Plan」だけのものを選びます。",
+      "shot": {
+        "file": "make-plan/new-item.jpg",
+        "alt": "New itemで、Planを探したところ",
+        "box": [
+          [
+            1045,
+            57,
+            180,
+            31
+          ],
+          [
+            1035,
+            111,
+            278,
+            143
+          ]
+        ],
+        "crop": [
+          720,
+          0,
+          644,
+          300
+        ],
+        "mask": [
+          [
+            0,
+            300,
+            1364,
+            395
+          ],
+          [
+            0,
+            0,
+            720,
+            300
+          ]
+        ]
+      }
+    },
+    {
+      "short": "名前を付ける",
+      "do": "名前（例：`practice_plan`）を入れて、「Create」を押します。",
+      "note": "ここで付けられる名前は、英数字、「-」「_」だけです。日本語の名前には、作った後に、フォルダーの一覧の「…」から「Settings」を開いて変えます。",
+      "copy": [
+        "practice_plan"
+      ],
+      "shot": {
+        "file": "make-plan/new-name.jpg",
+        "alt": "New Planの画面。名前とCreate",
+        "box": [
+          [
+            384,
+            285,
+            528,
+            31
+          ],
+          [
+            771,
+            401,
+            65,
+            32
+          ]
+        ],
+        "crop": [
+          332,
+          172,
+          640,
+          300
+        ]
+      }
+    },
+    {
+      "short": "Planningを選ぶ",
+      "do": "「Create new sheet」の「Planning」を押します。",
+      "shot": {
+        "file": "make-plan/new-planning.jpg",
+        "alt": "空のPlan。Planningのボタン",
+        "box": [
+          [
+            808,
+            370,
+            184,
+            147
+          ]
+        ]
+      }
+    },
+    {
+      "short": "シートを作る",
+      "do": "「Name」に「間接部門見込み」と入れて、「Create」を押します。",
+      "copy": [
+        "間接部門見込み"
+      ],
+      "note": "シートの名前は、日本語にできます。",
+      "shot": {
+        "file": "make-plan/new-sheet.jpg",
+        "alt": "New Planning Sheetの画面。名前とCreate",
+        "box": [
+          [
+            560,
+            339,
+            244,
+            31
+          ],
+          [
+            741,
+            383,
+            63,
+            31
+          ]
+        ],
+        "crop": [
+          420,
+          230,
+          520,
+          230
+        ]
+      }
+    },
+    {
+      "short": "モデルを足す",
+      "do": "右の「Data」の「Semantic Model」の「Add」を押します。",
+      "note": "モデルは、数字の元の表と、計算式をまとめたものです。",
+      "shot": {
+        "file": "make-plan/new-add.jpg",
+        "alt": "Dataの、Semantic ModelのAdd",
+        "box": [
+          [
+            1175,
+            202,
+            87,
+            24
+          ]
+        ],
+        "crop": [
+          580,
+          84,
+          784,
+          440
+        ]
+      }
+    },
+    {
+      "short": "選ぶ画面を開く",
+      "do": "「Semantic Model」の「Select Semantic Model」を押します。",
+      "shot": {
+        "file": "make-plan/new-select.jpg",
+        "alt": "モデルを選ぶ欄",
+        "box": [
+          [
+            456,
+            259,
+            452,
+            31
+          ]
+        ],
+        "crop": [
+          380,
+          100,
+          600,
+          500
+        ]
+      }
+    },
+    {
+      "short": "モデルを選ぶ",
+      "do": "`sm_sample_cost_plan` を探し、その行を押して選び、「Add」を押します。",
+      "shot": {
+        "file": "make-plan/new-model.jpg",
+        "alt": "モデルの一覧で、sm_sample_cost_planを選んだところ",
+        "box": [
+          [
+            1064,
+            101,
+            180,
+            32
+          ],
+          [
+            76,
+            181,
+            1174,
+            45
+          ],
+          [
+            1138,
+            692,
+            50,
+            31
+          ]
+        ],
+        "mask": [
+          [
+            368,
+            192,
+            82,
+            24
+          ],
+          [
+            1322,
+            5,
+            40,
+            38
+          ]
+        ]
+      }
+    },
+    {
+      "short": "つなぐ",
+      "do": "選んだ名前が入ったことを見て、「Connect」を押します。",
+      "shot": {
+        "file": "make-plan/new-connect.jpg",
+        "alt": "モデルの名前が入り、Connectが押せるようになったところ",
+        "box": [
+          [
+            838,
+            537,
+            74,
+            31
+          ]
+        ],
+        "crop": [
+          380,
+          100,
+          600,
+          500
+        ]
+      }
+    },
+    {
+      "short": "一覧を確かめる",
+      "do": "「Data」に、モデルの表が並んだことを見ます。",
+      "note": "案内が出ているときは、「Got it」を押して閉じます。",
+      "shot": {
+        "file": "make-plan/new-tables.jpg",
+        "alt": "Dataに、数字、日付、科目、組織などの表が並んだところ",
+        "box": [
+          [
+            1135,
+            200,
+            110,
+            162
+          ]
+        ],
+        "crop": [
+          580,
+          84,
+          784,
+          440
+        ]
+      }
+    }
+  ],
+  "result": "数字の元につながった、空のシートができました。"
+}

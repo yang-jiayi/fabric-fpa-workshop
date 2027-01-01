@@ -1,0 +1,38 @@
+table '科目'
+
+	column 'account_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column '科目'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_name
+		sortByColumn: '並び順'
+
+	column '区分'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_group
+		sortByColumn: '区分の順'
+
+	column '並び順'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sort_no
+
+	column '区分の順'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: group_sort
+
+	partition '科目' = entity
+		mode: directLake
+		source
+			entityName: account
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

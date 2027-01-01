@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_recon",
+    "p2_segment",
+    "p3_bu",
+    "p4_new",
+    "p8_kpi",
+    "p5_reason",
+    "p6_change",
+    "p7_oldnew"
+  ],
+  "activePageName": "p1_recon"
+}

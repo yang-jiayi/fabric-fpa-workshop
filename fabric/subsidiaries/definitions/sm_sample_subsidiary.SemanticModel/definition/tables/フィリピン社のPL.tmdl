@@ -1,0 +1,32 @@
+table 'フィリピン社のPL'
+
+	column 'map_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: map_id
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column 'month'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'amount_mil'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: amount_mil
+
+	partition 'フィリピン社のPL' = entity
+		mode: directLake
+		source
+			entityName: new_company_pl
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

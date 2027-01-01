@@ -1,0 +1,25 @@
+model Model
+	culture: ja-JP
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ja-JP
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table '日付'
+ref table '組織'
+ref table '科目'
+ref table 'コスト明細'
+ref table 'コスト計画'
+ref table '拠点の数字'
+ref table '子会社の数字'
+ref table '換算レート'
+ref table '来年度の予算'
+ref table '案'
+ref table '利用者'
+ref table '数字'
+
+ref role '担当者'
+ref role '経営管理'

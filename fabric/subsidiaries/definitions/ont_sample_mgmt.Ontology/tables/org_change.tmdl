@@ -1,0 +1,44 @@
+table org_change
+
+	column org_change_id
+		dataType: string
+		sourceColumn: org_change_id
+
+	column change_id
+		dataType: string
+		sourceColumn: change_id
+
+	column change_type
+		dataType: string
+		sourceColumn: change_type
+
+	column old_org_id
+		dataType: string
+		sourceColumn: old_org_id
+
+	column old_org_name
+		dataType: string
+		sourceColumn: old_org_name
+
+	column new_org_id
+		dataType: string
+		sourceColumn: new_org_id
+
+	column new_org_name
+		dataType: string
+		sourceColumn: new_org_name
+
+	column ratio
+		dataType: double
+		sourceColumn: ratio
+
+	column effective_date
+		dataType: dateTime
+		sourceColumn: effective_date
+
+	partition org_change = entity
+		mode: directLake
+		source
+			entityName: org_change
+			schemaName: onto
+			expressionSource: DatabaseQuery

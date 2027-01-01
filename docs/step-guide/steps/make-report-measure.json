@@ -1,0 +1,146 @@
+{
+  "id": "make-report-measure",
+  "chapter": "make-report",
+  "order": 10,
+  "title": "計算式を足す",
+  "role": "作る人",
+  "questions": [
+    "③"
+  ],
+  "edition": "both",
+  "goal": "「PLに、営業利益率を出してほしい」と言われたときに、元になる計算式をモデルに足します。",
+  "before": "セマンティックモデルと、それを使うレポートがあり、どちらも編集できる",
+  "steps": [
+    {
+      "do": "フォルダー `02_データと処理` で、`練習_子会社` を押します。",
+      "short": "モデルを開く",
+      "note": "写真では、`練習_子会社` という名前の、練習用のモデルを使っています。自分のモデルに読みかえます。計算式は、モデルに置きます。同じモデルを使う帳票は、どれも同じ計算になります。",
+      "facilitator": "`練習_子会社` と `練習_事業別PL` は、`sm_sample_subsidiary` と「照合とPL」のコピーです。モデルの「File」には、コピーを作るボタンがありません。このWorkshopの環境で試すときは、代わりに `sm_sample_subsidiary_copy` と `事業別PLのコピー` を使えます。12月のファイルを取り込んだ後に行い、終わったら[始めの状態に戻します](#reset-s4)。数字は、12月のものになります。",
+      "shot": {
+        "file": "make-report/rx-folder2.jpg",
+        "alt": "フォルダーの一覧で、練習_子会社に枠を付けたところ",
+        "box": [
+          [
+            114,
+            619,
+            88,
+            28
+          ]
+        ]
+      }
+    },
+    {
+      "do": "右上の「Viewing」を押し、「Editing」を選びます。",
+      "short": "編集に切り替える",
+      "shot": {
+        "file": "make-report/rx-view.jpg",
+        "alt": "右上のViewingを押して、Editingが出たところ",
+        "box": [
+          [
+            1180,
+            4,
+            96,
+            26
+          ],
+          [
+            1092,
+            38,
+            264,
+            38
+          ]
+        ],
+        "crop": [
+          932,
+          0,
+          432,
+          170
+        ]
+      }
+    },
+    {
+      "do": "右の「Data」で「連結会計のPL」を右クリックし、「New measure」を押します。",
+      "short": "計算式を足す",
+      "shot": {
+        "file": "make-report/rx-menu.jpg",
+        "alt": "連結会計のPLのメニューの、New measure",
+        "box": [
+          [
+            1089,
+            259,
+            262,
+            24
+          ],
+          [
+            1039,
+            298,
+            180,
+            23
+          ]
+        ],
+        "crop": [
+          802,
+          136,
+          562,
+          440
+        ]
+      }
+    },
+    {
+      "do": "上の欄の文字を消して、計算式を貼り付け、Enterキーを押します。",
+      "copy": [
+        "営業利益率 = DIVIDE([営業利益], [売上])"
+      ],
+      "short": "計算式を入れる",
+      "check": "右の「Data」に「営業利益率」が増えます。",
+      "note": "`DIVIDE` は割り算です。売上が0のときは、エラーではなく、空欄になります。",
+      "shot": {
+        "file": "make-report/rx-formula.jpg",
+        "alt": "上の欄に、営業利益率の計算式を入れたところ",
+        "box": [
+          [
+            4,
+            138,
+            794,
+            29
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          1000,
+          240
+        ]
+      }
+    },
+    {
+      "do": "「Properties」の「Formatting」で「Percentage format」を「Yes」にし、「Decimal places」に `1` を入れます。",
+      "short": "%にする",
+      "note": "「Formatting」が見えないときは、「Properties」を下へ動かします。小数第1位までの%で出るようになります。保存は自動です。",
+      "shot": {
+        "file": "make-report/rx-format.jpg",
+        "alt": "PropertiesのPercentage formatとDecimal places",
+        "box": [
+          [
+            812,
+            440,
+            72,
+            22
+          ],
+          [
+            812,
+            580,
+            252,
+            24
+          ]
+        ],
+        "crop": [
+          798,
+          282,
+          566,
+          330
+        ]
+      }
+    }
+  ],
+  "result": "どの帳票からも使える「営業利益率」ができました。"
+}

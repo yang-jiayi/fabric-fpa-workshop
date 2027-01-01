@@ -1,0 +1,59 @@
+/// 海外子会社の実績。連結会計システムに登録した、2026年12月の金額である。実績、連結会計、実績PLの金額を聞かれたら、見込みではなく、必ずここを使う。1行が、1つの子会社、1つの科目の金額（百万円、期中平均レートで換算）。海外子会社は、マレーシア社、タイ社、インドネシア社、ベトナム社の4社だけ。フィリピン社の数字は、まだない。ほかの月、国内の実績、換算レートの数字は、持っていない。登録のしかたや、その額にした事情は、ここではなく、差の理由の「理由」に書いてある。「○月に決まった額で登録した」の○月は、ここの「月」ではなく、出来事の月である。売上の科目、費用の科目、営業利益の行が混ざっているので、全部の行を足した金額には意味がない。計算も、答えもしない。売上を聞かれたら、科目の「科目の区分」が売上の行だけを足す。直接費、共通費も、その区分の行だけを足す。会社全体のもうけは、営業利益の1行（科目コードOP）をそのまま使う。順位や比較は、名前と金額の表で書く。グラフは、「グラフで見せて」と頼まれたときだけ使う。
+entity '連結会計の数字'
+	backingTable: registered
+	keyProperty: '登録の番号'
+	synonym '連結会計'
+	synonym '実績'
+	synonym '実績PL'
+
+	/// 1行に1つの番号
+	property '登録の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: registered.registered_id
+
+	/// 登録した子会社
+	property '組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: registered.org_id
+
+	/// 登録した子会社の名前
+	property '組織名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: registered.org_name
+
+	/// 2026-12（2026年12月）だけ
+	property '月'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: registered.month
+
+	/// OPは営業利益
+	property '科目コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: registered.account_id
+
+	/// 科目の名前
+	property '科目名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: registered.account_name
+
+	/// 実績の金額。百万円
+	property '登録した金額'
+		dataType: double
+		synonym '金額'
+		synonym '実績の金額'
+		synonym '連結会計の金額'
+
+		backingConfiguration
+			valueColumn: registered.amount_mil_jpy

@@ -1,0 +1,310 @@
+{
+  "id": "make-table-columns",
+  "chapter": "make-table",
+  "order": 30,
+  "title": "列の見え方と、直せる列を決める",
+  "role": "作る人",
+  "questions": [
+    "②",
+    "③"
+  ],
+  "edition": "both",
+  "goal": "「%」を付ける、一覧から選べるようにする、要らない列を隠す、直せる列を決める、の4つを行います。",
+  "before": "[表につないだ](#make-table-connect)",
+  "steps": [
+    {
+      "do": "上の「PowerTable」を押し、「Manage Columns」を押します。",
+      "short": "列の画面を開く",
+      "shot": {
+        "file": "make-table/mt-tab.jpg",
+        "alt": "PowerTableの中の、Manage Columns",
+        "box": [
+          [
+            73,
+            15,
+            76,
+            26
+          ],
+          [
+            577,
+            51,
+            136,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "do": "「Edit Config」を押します。",
+      "short": "設定を開く",
+      "shot": {
+        "file": "make-table/mt-columns.jpg",
+        "alt": "Manage Columnsの画面の、Edit Config",
+        "box": [
+          [
+            972,
+            396,
+            104,
+            28
+          ]
+        ],
+        "crop": [
+          732,
+          274,
+          550,
+          170
+        ]
+      }
+    },
+    {
+      "do": "「allocation_pct」の左の鉛筆を押します。",
+      "short": "配賦率を開く",
+      "shot": {
+        "file": "make-table/mt-edit.jpg",
+        "alt": "列の一覧。allocation_pctの左の鉛筆",
+        "box": [
+          [
+            39,
+            267,
+            28,
+            28
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          1000,
+          390
+        ]
+      }
+    },
+    {
+      "do": "「Minimum」に `0`、「Maximum」に `100`、「Decimal Points」に `1` を入れます。",
+      "short": "範囲と桁を決める",
+      "note": "0から100までの、小数第1位の数字だけを入れられるようになります。",
+      "shot": {
+        "file": "make-table/mt-pct1.jpg",
+        "alt": "最小、最大、小数の桁を入れたところ",
+        "box": [
+          [
+            1267,
+            239,
+            264,
+            30
+          ],
+          [
+            1545,
+            239,
+            266,
+            30
+          ],
+          [
+            1267,
+            400,
+            544,
+            32
+          ]
+        ],
+        "crop": [
+          1242,
+          2,
+          590,
+          460
+        ]
+      }
+    },
+    {
+      "do": "上の「Display」を押し、「Suffix」に `%` を入れて、右下の「Save」を押します。",
+      "copy": [
+        "%"
+      ],
+      "short": "%を付ける",
+      "note": "元の値は `52` のような数字なので、後ろに「%」を付けて見せます。",
+      "shot": {
+        "file": "make-table/mt-pct2.jpg",
+        "alt": "Displayの中のSuffixに、%を入れたところ",
+        "box": [
+          [
+            1348,
+            55,
+            52,
+            34
+          ],
+          [
+            1263,
+            201,
+            266,
+            32
+          ]
+        ],
+        "crop": [
+          1242,
+          2,
+          590,
+          420
+        ]
+      }
+    },
+    {
+      "do": "「basis」の左の鉛筆を押し、「Input Type」で「Single Select」を選びます。",
+      "short": "一覧の列にする",
+      "shot": {
+        "file": "make-table/mt-sel0.jpg",
+        "alt": "Input Typeの一覧の、Single Select",
+        "box": [
+          [
+            1267,
+            128,
+            264,
+            32
+          ],
+          [
+            1296,
+            201,
+            118,
+            30
+          ]
+        ],
+        "crop": [
+          1242,
+          2,
+          590,
+          380
+        ]
+      }
+    },
+    {
+      "do": "「Option」と「Label」に、選ぶ言葉を入れて、右下の「Save」を押します。",
+      "copy": [
+        "売上の割合",
+        "人数の割合",
+        "使った時間の割合"
+      ],
+      "short": "選ぶ言葉を入れる",
+      "note": "「Option」は表に入る値、「Label」は画面に出る言葉です。ここでは、同じ言葉を入れます。始めから入っている「Pending」などは、消して書きかえます。",
+      "shot": {
+        "file": "make-table/mt-sel1.jpg",
+        "alt": "OptionとLabelに、3つの言葉を入れたところ",
+        "box": [
+          [
+            1282,
+            316,
+            422,
+            110
+          ]
+        ],
+        "crop": [
+          1242,
+          2,
+          590,
+          470
+        ]
+      }
+    },
+    {
+      "do": "「allocation_id」と「sort_no」の「Display」の印を外します。",
+      "short": "要らない列を隠す",
+      "check": "右上に「Config updated successfully」と出ます。",
+      "shot": {
+        "file": "make-table/mt-hide.jpg",
+        "alt": "Displayの印を2つ外したところ",
+        "box": [
+          [
+            777,
+            149,
+            26,
+            26
+          ],
+          [
+            777,
+            349,
+            26,
+            26
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          1000,
+          390
+        ]
+      }
+    },
+    {
+      "do": "左上の「Back to Setup」を押し、「Manage Access」を押します。",
+      "short": "直せる範囲を開く",
+      "check": "番号と並び順の列が消え、配賦率に「%」が付いています。",
+      "shot": {
+        "file": "make-table/mt-back.jpg",
+        "alt": "Setupの中の、Manage Access",
+        "box": [
+          [
+            129,
+            51,
+            122,
+            28
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          1000,
+          340
+        ]
+      }
+    },
+    {
+      "do": "「Add」の「No one」を選び、右下の「Save」を押します。",
+      "short": "行の追加を止める",
+      "note": "直すのは決まった行だけなので、行を足せないようにします。",
+      "shot": {
+        "file": "make-table/mt-rows.jpg",
+        "alt": "Row Accessの、Addの中のNo one",
+        "box": [
+          [
+            204,
+            166,
+            76,
+            27
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          1000,
+          600
+        ]
+      }
+    },
+    {
+      "do": "左の「Column Access」を押し、直してよい列だけ「Allow Edits」の印を残して、右下の「Save」を押します。",
+      "short": "直せる列を決める",
+      "check": "「配賦率」と「分け方」だけに、印が残っています。",
+      "shot": {
+        "file": "make-table/mt-cols1.jpg",
+        "alt": "Column Accessで、配賦率と分け方だけに印を残したところ",
+        "box": [
+          [
+            32,
+            131,
+            132,
+            30
+          ],
+          [
+            768,
+            257,
+            26,
+            68
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          1000,
+          390
+        ]
+      }
+    }
+  ],
+  "result": "見せる列、書式、選ぶ言葉、直せる列が決まりました。"
+}

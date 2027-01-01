@@ -1,0 +1,26 @@
+model Model
+	culture: ja-JP
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ja-JP
+	discourageImplicitMeasures
+
+ref table '子会社'
+ref table '科目'
+ref table '事業・BU'
+ref table '月'
+ref table '連結会計のPL'
+ref table 'フィリピン社のPL'
+ref table '照合'
+ref table '取り込みの記録'
+ref table '配賦率'
+ref table '対応表'
+ref table '差の理由'
+ref table '差の理由（完成版）'
+ref table '組織変更の一覧'
+ref table '組織変更'
+ref table '来年度の予算'
+ref table '今年度の見込み'
+ref table '担当の割り当て'
+ref table '帳票と部門'
+ref table '部門別の費用'
+ref table 'KPIの調整'

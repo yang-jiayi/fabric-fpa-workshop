@@ -1,0 +1,36 @@
+table '子会社'
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column '子会社'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: org_name
+		sortByColumn: '並び順'
+
+	column '通貨'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency
+
+	column 'PLの種類'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pl_type
+
+	column '並び順'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sort_no
+
+	partition '子会社' = entity
+		mode: directLake
+		source
+			entityName: subsidiary
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

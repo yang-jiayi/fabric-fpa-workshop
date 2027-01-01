@@ -1,0 +1,607 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/DataInput/1.0.0/schema.json",
+ "columns": [
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "3436151937371311679",
+    "label": "来年度_単価",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "来年度_単価"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "3436151937371311679",
+   "name": "来年度_単価",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "15343702902520481853",
+    "label": "来年度_1人あたり人件費",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "来年度_1人あたり人件費"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "15343702902520481853",
+   "name": "来年度_1人あたり人件費",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "752918487120707832",
+    "label": "来年度_外注の利益",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "来年度_外注の利益"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "752918487120707832",
+   "name": "来年度_外注の利益",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "14680370049668811988",
+    "label": "来年度_要員数_1st",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "来年度_要員数_1st"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "14680370049668811988",
+   "name": "来年度_要員数_1st",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "15613611331520115889",
+    "label": "来年度_稼働率（％）_1st",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "来年度_稼働率（％）_1st"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "15613611331520115889",
+   "name": "来年度_稼働率（％）_1st",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "4688587148919711543",
+    "label": "今年度の着地",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "今年度の着地"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "4688587148919711543",
+   "name": "今年度の着地",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "4795266448720085589",
+    "label": "目標",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "目標"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "4795266448720085589",
+   "name": "目標",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "3514045922660813667",
+    "label": "1st",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "1st"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "3514045922660813667",
+   "name": "1st",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "4293769674116519363",
+    "label": "単価",
+    "measure_type": {
+     "Formula": {
+      "formula": "M_3436151937371311679"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "4293769674116519363",
+   "name": "単価",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "14732217006154865229",
+    "label": "1人あたり人件費",
+    "measure_type": {
+     "Formula": {
+      "formula": "M_15343702902520481853"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "14732217006154865229",
+   "name": "1人あたり人件費",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "12465544025528355225",
+    "label": "要員数（平均）",
+    "measure_type": {
+     "DataInput": {
+      "allow_input": "ReadAndEdit",
+      "bound_to_filter_context": true,
+      "column_type": {
+       "Number": {
+        "default_value": {
+         "Measure": "14680370049668811988"
+        },
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       }
+      },
+      "disable_write_access": false,
+      "id": "",
+      "on_change_formula": "",
+      "title": "要員数（平均）"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "12465544025528355225",
+   "name": "要員数（平均）",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "9258247747845093255",
+    "label": "稼働率（％）",
+    "measure_type": {
+     "DataInput": {
+      "allow_input": "ReadAndEdit",
+      "bound_to_filter_context": true,
+      "column_type": {
+       "Number": {
+        "default_value": {
+         "Measure": "15613611331520115889"
+        },
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       }
+      },
+      "disable_write_access": false,
+      "id": "",
+      "on_change_formula": "",
+      "title": "稼働率（％）"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "9258247747845093255",
+   "name": "稼働率（％）",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "16874701545282669327",
+    "label": "売上",
+    "measure_type": {
+     "Formula": {
+      "formula": "ROUND(M_12465544025528355225 * M_9258247747845093255 / 100 * M_3436151937371311679 * 12, 0)"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "16874701545282669327",
+   "name": "売上",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "6368930869679854294",
+    "label": "人件費",
+    "measure_type": {
+     "Formula": {
+      "formula": "ROUND(M_12465544025528355225 * M_15343702902520481853 * 12, 0)"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "6368930869679854294",
+   "name": "人件費",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "57852485050512188",
+    "label": "外注の利益−経費",
+    "measure_type": {
+     "Formula": {
+      "formula": "M_752918487120707832 - ROUND(M_16874701545282669327 * 0.016, 0)"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "57852485050512188",
+   "name": "外注の利益−経費",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "18289292957697905938",
+    "label": "2nd",
+    "measure_type": {
+     "Formula": {
+      "formula": "M_16874701545282669327 - M_6368930869679854294 + M_57852485050512188"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "18289292957697905938",
+   "name": "2nd",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "2905741166037450247",
+    "label": "Final",
+    "measure_type": {
+     "DataInput": {
+      "allow_input": "ReadAndEdit",
+      "bound_to_filter_context": true,
+      "column_type": {
+       "Number": {
+        "default_value": {
+         "Measure": "18289292957697905938"
+        },
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       }
+      },
+      "disable_write_access": false,
+      "id": "",
+      "on_change_formula": "",
+      "title": "Final"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "2905741166037450247",
+   "name": "Final",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "10214272599691672327",
+    "label": "目標との差",
+    "measure_type": {
+     "Formula": {
+      "formula": "ROUND(M_2905741166037450247 - M_4795266448720085589, 1) + 0"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "10214272599691672327",
+   "name": "目標との差",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Text",
+    "description": "",
+    "id": "14788700917872865065",
+    "label": "計画の根拠",
+    "measure_type": {
+     "VisualColumn": {
+      "DataInput": {
+       "allow_input": "ReadAndEdit",
+       "bound_to_filter_context": true,
+       "column_type": {
+        "ShortText": {
+         "allow_entry_on_totals_or_subtotals": false,
+         "default_value": null,
+         "field_validation": "AnyValue",
+         "maximum_length": null,
+         "minimum_length": null,
+         "prevent_null": false,
+         "roll_up_delimiter": ","
+        }
+       },
+       "disable_write_access": false,
+       "id": "",
+       "on_change_formula": "",
+       "title": "計画の根拠"
+      }
+     }
+    }
+   },
+   "dataInputType": 1,
+   "description": null,
+   "measureGuid": "14788700917872865065",
+   "name": "計画の根拠",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Text",
+    "description": "",
+    "id": "2227371377220268526",
+    "label": "提出状況",
+    "measure_type": {
+     "VisualColumn": {
+      "DataInput": {
+       "allow_input": "ReadAndEdit",
+       "bound_to_filter_context": true,
+       "column_type": {
+        "SingleSelect": {
+         "advanced": null,
+         "allow_entry_on_totals_or_subtotals": false,
+         "allow_user_to_add_new_option": false,
+         "default_value": null,
+         "icon_position": "left",
+         "option_style": "Chip",
+         "options": [
+          {
+           "color": "#E0E0E0",
+           "display_name": "入力中",
+           "icon": "circle-fill",
+           "order": 1,
+           "value": "custom_select_6d9e43e3"
+          },
+          {
+           "color": "#C0ECDD",
+           "display_name": "提出",
+           "icon": "circle-fill",
+           "order": 2,
+           "value": "custom_select_9a9259d1"
+          },
+          {
+           "color": "#FBD9C5",
+           "display_name": "差し戻し",
+           "icon": "circle-fill",
+           "order": 3,
+           "value": "custom_select_fc76b77d"
+          }
+         ],
+         "options_source": {
+          "Static": [
+           {
+            "color": "#E0E0E0",
+            "display_name": "入力中",
+            "icon": "circle-fill",
+            "order": 1,
+            "value": "custom_select_6d9e43e3"
+           },
+           {
+            "color": "#C0ECDD",
+            "display_name": "提出",
+            "icon": "circle-fill",
+            "order": 2,
+            "value": "custom_select_9a9259d1"
+           },
+           {
+            "color": "#FBD9C5",
+            "display_name": "差し戻し",
+            "icon": "circle-fill",
+            "order": 3,
+            "value": "custom_select_fc76b77d"
+           }
+          ]
+         },
+         "prevent_null": null
+        }
+       },
+       "disable_write_access": false,
+       "id": "",
+       "on_change_formula": "IF(THIS == '提出', SETVALUE(M_16545724620708925087, '確認待ち'), '')",
+       "title": "提出状況"
+      }
+     }
+    }
+   },
+   "dataInputType": 2,
+   "description": null,
+   "measureGuid": "2227371377220268526",
+   "name": "提出状況",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Text",
+    "description": "",
+    "id": "16545724620708925087",
+    "label": "確認状況",
+    "measure_type": {
+     "VisualColumn": {
+      "DataInput": {
+       "allow_input": "ReadAndEdit",
+       "bound_to_filter_context": true,
+       "column_type": {
+        "SingleSelect": {
+         "advanced": null,
+         "allow_entry_on_totals_or_subtotals": false,
+         "allow_user_to_add_new_option": false,
+         "default_value": null,
+         "icon_position": "left",
+         "option_style": "Chip",
+         "options": [
+          {
+           "color": "#E0E0E0",
+           "display_name": "確認待ち",
+           "icon": "circle-fill",
+           "order": 1,
+           "value": "custom_select_277a3ca2"
+          },
+          {
+           "color": "#C0ECDD",
+           "display_name": "承認",
+           "icon": "circle-fill",
+           "order": 2,
+           "value": "custom_select_dfebde24"
+          },
+          {
+           "color": "#FBD9C5",
+           "display_name": "差し戻し",
+           "icon": "circle-fill",
+           "order": 3,
+           "value": "custom_select_8e4aaa15"
+          }
+         ],
+         "options_source": {
+          "Static": [
+           {
+            "color": "#E0E0E0",
+            "display_name": "確認待ち",
+            "icon": "circle-fill",
+            "order": 1,
+            "value": "custom_select_277a3ca2"
+           },
+           {
+            "color": "#C0ECDD",
+            "display_name": "承認",
+            "icon": "circle-fill",
+            "order": 2,
+            "value": "custom_select_dfebde24"
+           },
+           {
+            "color": "#FBD9C5",
+            "display_name": "差し戻し",
+            "icon": "circle-fill",
+            "order": 3,
+            "value": "custom_select_8e4aaa15"
+           }
+          ]
+         },
+         "prevent_null": null
+        }
+       },
+       "disable_write_access": false,
+       "id": "",
+       "on_change_formula": "IF(THIS == '差し戻し', SETVALUE(M_2227371377220268526, '差し戻し'), '')",
+       "title": "確認状況"
+      }
+     }
+    }
+   },
+   "dataInputType": 2,
+   "description": null,
+   "measureGuid": "16545724620708925087",
+   "name": "確認状況",
+   "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9"
+  }
+ ]
+}

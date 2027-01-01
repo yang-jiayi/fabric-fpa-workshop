@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "description": "連結会計のファイルを取り込み、見込みと比べて、画面のデータを最新にする。同時に2つは動かない",
+    "activities": [
+      {
+        "name": "取り込みと照合",
+        "description": "ファイルを読む、円に換算する、見込みと比べる、差の理由の行を用意する、画面のデータを最新にする",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:15:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "{{load_id}}",
+          "workspaceId": "{{workspace_id}}",
+          "parameters": {
+            "month": {
+              "value": {
+                "value": "@pipeline().parameters.month",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "month": {
+        "type": "string",
+        "defaultValue": "2026-12"
+      }
+    },
+    "concurrency": 1
+  }
+}

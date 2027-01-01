@@ -1,0 +1,14 @@
+org_id,local_account,local_account_name,account_id_at_start,account_id_answer,account_name_answer
+SB05,4000,Service income,S01,S01,コンサルティング売上
+SB05,4010,Support income,S02,S02,保守運用売上
+SB05,4090,Income from affiliates,,S04,グループ内売上
+SB05,5000,Salaries - delivery,S10,S10,人件費（コンサルタント）
+SB05,5010,Contractors,,S11,外注費
+SB05,5020,Project travel,S12,S12,プロジェクト旅費
+SB05,6000,Salaries - admin,S30,S30,人件費（管理）
+SB05,6010,Rent,S31,S31,事務所賃料
+SB05,6020,IT and telecom,S32,S32,IT・通信費
+SB05,6030,Recruitment and training,,S33,採用・研修費
+SB05,6040,Audit and legal,S35,S35,支払報酬
+SB05,6050,Depreciation,S36,S36,減価償却費
+SB05,6090,Others,S37,S37,その他経費

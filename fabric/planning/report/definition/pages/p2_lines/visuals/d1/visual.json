@@ -1,0 +1,492 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+ "name": "d1",
+ "position": {
+  "x": 24,
+  "y": 188,
+  "z": 8,
+  "height": 688,
+  "width": 1552,
+  "tabOrder": 8
+ },
+ "visual": {
+  "visualType": "tableEx",
+  "drillFilterOtherVisuals": true,
+  "query": {
+   "queryState": {
+    "Values": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "コスト明細"
+          }
+         },
+         "Property": "日付"
+        }
+       },
+       "queryRef": "コスト明細.日付",
+       "nativeQueryRef": "日付",
+       "displayName": "転記日"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "コスト明細"
+          }
+         },
+         "Property": "伝票番号"
+        }
+       },
+       "queryRef": "コスト明細.伝票番号",
+       "nativeQueryRef": "伝票番号",
+       "displayName": "伝票番号"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "組織"
+          }
+         },
+         "Property": "組織"
+        }
+       },
+       "queryRef": "組織.組織",
+       "nativeQueryRef": "組織",
+       "displayName": "部門"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "科目"
+          }
+         },
+         "Property": "科目"
+        }
+       },
+       "queryRef": "科目.科目",
+       "nativeQueryRef": "科目",
+       "displayName": "科目"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "コスト明細"
+          }
+         },
+         "Property": "取引先"
+        }
+       },
+       "queryRef": "コスト明細.取引先",
+       "nativeQueryRef": "取引先",
+       "displayName": "取引先"
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "コスト明細"
+          }
+         },
+         "Property": "摘要"
+        }
+       },
+       "queryRef": "コスト明細.摘要",
+       "nativeQueryRef": "摘要",
+       "displayName": "摘要"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "数字"
+          }
+         },
+         "Property": "費用の実績（円）"
+        }
+       },
+       "queryRef": "数字.費用の実績（円）",
+       "nativeQueryRef": "費用の実績（円）",
+       "displayName": "金額（円）"
+      }
+     ]
+    }
+   },
+   "sortDefinition": {
+    "sort": [
+     {
+      "field": {
+       "Column": {
+        "Expression": {
+         "SourceRef": {
+          "Entity": "コスト明細"
+         }
+        },
+        "Property": "日付"
+       }
+      },
+      "direction": "Descending"
+     }
+    ],
+    "isDefaultSort": false
+   }
+  },
+  "objects": {
+   "columnHeaders": [
+    {
+     "properties": {
+      "backColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#E3F7EF'"
+          }
+         }
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "11D"
+        }
+       }
+      },
+      "wordWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "values": [
+    {
+     "properties": {
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "11D"
+        }
+       }
+      },
+      "fontColorPrimary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "backColorPrimary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FFFFFF'"
+          }
+         }
+        }
+       }
+      },
+      "fontColorSecondary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "backColorSecondary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FFFFFF'"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "grid": [
+    {
+     "properties": {
+      "gridHorizontal": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "gridHorizontalColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#E6E6E6'"
+          }
+         }
+        }
+       }
+      },
+      "gridVertical": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "rowPadding": {
+       "expr": {
+        "Literal": {
+         "Value": "4D"
+        }
+       }
+      },
+      "outlineColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#117865'"
+          }
+         }
+        }
+       }
+      },
+      "textSize": {
+       "expr": {
+        "Literal": {
+         "Value": "11D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "total": [
+    {
+     "properties": {
+      "totals": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      },
+      "backColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#C0ECDD'"
+          }
+         }
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "color": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FFFFFF'"
+          }
+         }
+        }
+       }
+      },
+      "transparency": {
+       "expr": {
+        "Literal": {
+         "Value": "0D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "color": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#D1D1D1'"
+          }
+         }
+        }
+       }
+      },
+      "radius": {
+       "expr": {
+        "Literal": {
+         "Value": "6D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'明細の一覧'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "12D"
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

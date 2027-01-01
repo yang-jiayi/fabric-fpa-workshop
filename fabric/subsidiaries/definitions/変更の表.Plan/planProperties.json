@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PlanProperties/1.0.0/schema.json",
+  "properties": {
+    "dataStreamerConfig": {
+      "enabled": false
+    },
+    "workloadLevelFilterAssignments": [],
+    "workloadLevelVariables": [],
+    "workloadModeConfig": {
+      "EDIT": {
+        "showFilterPane": false,
+        "showDataPane": false,
+        "showBookmarksPane": false,
+        "showPersonalizePane": false,
+        "showCommentsPane": false,
+        "showVariablesPane": false,
+        "showLumelAIPane": false,
+        "showFieldsPane": false,
+        "showElementsPane": false
+      },
+      "READ": {
+        "showFilterPane": false,
+        "showDataPane": false,
+        "showBookmarksPane": false,
+        "showPersonalizePane": false,
+        "showCommentsPane": false,
+        "showVariablesPane": false,
+        "showLumelAIPane": false
+      }
+    }
+  }
+}

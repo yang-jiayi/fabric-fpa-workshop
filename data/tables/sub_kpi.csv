@@ -1,0 +1,5 @@
+org_id,org_name,month,employees,of_which_part_time,contractors,fte_reported,fte_definition,fte_standard,sales_mil_jpy,sales_per_fte_reported,sales_per_fte_standard
+SB01,マレーシア社,2026-12,148,12,9,148.0,月末の在籍人数,142.0,284.3,1.92,2.0
+SB02,タイ社,2026-12,171,8,14,167.0,所定労働時間で換算,167.0,234.0,1.4,1.4
+SB03,インドネシア社,2026-12,203,6,47,250.0,月末の在籍人数（外注を含む）,200.0,185.4,0.74,0.93
+SB04,ベトナム社,2026-12,236,22,18,225.0,所定労働時間で換算,225.0,154.1,0.68,0.68

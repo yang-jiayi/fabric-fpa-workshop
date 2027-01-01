@@ -1,0 +1,136 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Definition/1.0.0/schema.json",
+ "cube": {
+  "partitionRefIds": []
+ },
+ "sheets": [
+  {
+   "displayName": "間接部門見込み",
+   "isHidden": false,
+   "recordGuid": "5ec4da3b-afcb-5ef3-ac55-5bed306a9c19",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "9e1b1036-cadb-511c-8ebb-1f8158eeb180",
+     "visualType": "PLANNING"
+    }
+   ]
+  },
+  {
+   "displayName": "月次見込み",
+   "isHidden": false,
+   "recordGuid": "553ee679-05d8-5eb9-87c1-1912d0c1e51b",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "60cf9d36-c4c0-5a34-a592-b5e08f5c8030",
+     "visualType": "PLANNING"
+    }
+   ]
+  },
+  {
+   "displayName": "全社の着地見込み",
+   "isHidden": false,
+   "recordGuid": "46426d61-8af3-54f7-abe8-bb0624004b08",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "6d11581e-a1e8-5d97-a930-d5520f781645",
+     "visualType": "PLANNING"
+    }
+   ]
+  },
+  {
+   "displayName": "関西支社の3つの案",
+   "isHidden": false,
+   "recordGuid": "5ab5178c-ed3e-59d5-8be3-59c0eaa479f3",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "07875059-61a0-52c1-926f-c387c7a580b3",
+     "visualType": "PLANNING"
+    }
+   ]
+  },
+  {
+   "displayName": "直接部門見込み",
+   "isHidden": false,
+   "recordGuid": "7279bc46-b50e-5409-82b6-1daf37f7eac5",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "6ffd489d-fe8a-5453-a66b-35e673ea77e3",
+     "visualType": "PLANNING"
+    }
+   ]
+  },
+  {
+   "displayName": "子会社見込み",
+   "isHidden": false,
+   "recordGuid": "5c0e8d30-4a6b-5e29-a4bc-b32bf4016714",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1",
+     "visualType": "PLANNING"
+    }
+   ]
+  },
+  {
+   "displayName": "換算レート",
+   "isHidden": false,
+   "recordGuid": "027e236e-7bc3-5c42-8695-8836c006642b",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "1b80c571-8f5b-5f1c-8377-d6ff610e48fc",
+     "visualType": "PLANNING"
+    }
+   ]
+  },
+  {
+   "displayName": "統計予測",
+   "isHidden": false,
+   "recordGuid": "6b6a31c9-d05f-5733-8389-6214ba791adc",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "714dc7a1-3e1e-526d-8fbc-3ec95d57b964",
+     "visualType": "PLANNING"
+    }
+   ]
+  },
+  {
+   "displayName": "年次予算",
+   "isHidden": false,
+   "recordGuid": "dba9b411-6a93-58b6-821f-fabd4d0cf21b",
+   "sheetType": "PLANNING",
+   "workloadItemEntityVisuals": [
+    {
+     "isEmbedded": false,
+     "visualId": "0bf07a0c-b2a1-5653-9c48-31df0755fca9",
+     "visualType": "PLANNING"
+    }
+   ]
+  }
+ ],
+ "semanticModelReference": {
+  "directLakeMode": false,
+  "directQueryMode": false,
+  "recordGuid": "4354bc29-7ab1-5327-89ee-84df4e6e19d3",
+  "semanticModelId": "〈セマンティックモデルのID〉",
+  "semanticModelName": "sm_sample_cost_plan",
+  "semanticModelWorkspaceId": "〈ワークスペースのID〉",
+  "semanticModelWorkspaceName": "〈ワークスペースの名前〉",
+  "sourceType": "WORKLOAD"
+ },
+ "workloadItemName": "計画シート"
+}

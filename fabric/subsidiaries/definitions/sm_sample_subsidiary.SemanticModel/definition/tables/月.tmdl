@@ -1,0 +1,42 @@
+table '月'
+
+	column '年月'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+		sortByColumn: '並び順'
+
+	column '月'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: '年度の中の順'
+
+	column '年度'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column '四半期'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fiscal_quarter
+
+	column '年度の中の順'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: fiscal_period
+
+	column '並び順'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sort_no
+
+	partition '月' = entity
+		mode: directLake
+		source
+			entityName: month
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

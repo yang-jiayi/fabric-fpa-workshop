@@ -1,0 +1,68 @@
+table '差の理由（完成版）'
+
+	column 'reason_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: reason_id
+
+	column '子会社'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: org_name
+
+	column '科目'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: account_name
+
+	column '月'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month
+
+	column '見込み'
+		dataType: double
+		formatString: #,0.0;-#,0.0;0.0
+		summarizeBy: none
+		sourceColumn: estimate_mil_jpy
+
+	column '連結会計'
+		dataType: double
+		formatString: #,0.0;-#,0.0;0.0
+		summarizeBy: none
+		sourceColumn: registered_mil_jpy
+
+	column '差'
+		dataType: double
+		formatString: #,0.0;-#,0.0;0.0
+		summarizeBy: none
+		sourceColumn: diff_mil_jpy
+
+	column '理由'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason
+
+	column '理由の種類'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason_type
+
+	column '記録した人'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: recorded_by
+
+	column '記録した日'
+		dataType: dateTime
+		formatString: yyyy/m/d
+		summarizeBy: none
+		sourceColumn: recorded_on
+
+	partition '差の理由（完成版）' = entity
+		mode: directLake
+		source
+			entityName: diff_reason
+			schemaName: onto
+			expressionSource: OneLake_lakehouse

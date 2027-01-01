@@ -1,0 +1,85 @@
+/// 会社の組織の一覧。1行が1つの組織。ここにある組織の統合、分割、名前の変更で、どこを直すか、という質問は、Ontologyの構造や、データの直し方の質問ではなく、データの質問である。必ず先に、その組織の名前で「組織変更で直すもの」を検索し、見つかった金額、人数、名前で答える。国内の管理部門（間接部門）は、経営企画、経営管理、財務経理、人事、採用、人材開発、法務・コンプライアンス、社内IT、情報セキュリティ、総務・ファシリティ、マーケティング・広報、調達・パートナー管理。国内のBU（直接部門）は、製造BU、流通・消費財BU、金融BU、公共・社会基盤BU、エネルギー・化学BU、ERP・業務改革BU、データ・AI BU、クラウド・基盤BU、経営戦略BU、新事業・サステナビリティBU。拠点は、東京本社、関西支社、中部支社、九州支社、北海道支社。海外子会社は、マレーシア社、タイ社、インドネシア社、ベトナム社、フィリピン社（フィリピン社は、2027年1月1日から）。2027年4月1日の組織変更で、新しく、タレントマネジメント、AI推進、ブランド・広報、デジタル技術BUができる。新しい部門に、どの部門が入るか、どの部門から分かれるかは、ここではなく、組織変更の元の組織名で調べる。人事、採用、総務のように、仕事の種類にも見える言葉も、ここでは部門の名前である。質問の呼び方が一覧の名前と違うときは、ルール「言葉の読みかえ」で、どの組織かを決めてから探す。社員の人数は、持っていない。
+entity '組織'
+	backingTable: org
+	keyProperty: '組織コード'
+	synonym '部門'
+	synonym '部署'
+	synonym '拠点'
+	synonym '支社'
+	synonym '子会社'
+	synonym '会社'
+	synonym 'Organization'
+	synonym '経営企画'
+	synonym '経営管理'
+	synonym '財務経理'
+	synonym '人事'
+	synonym '採用'
+	synonym '人材開発'
+	synonym '法務・コンプライアンス'
+	synonym '社内IT'
+	synonym '情報セキュリティ'
+	synonym '総務・ファシリティ'
+	synonym 'マーケティング・広報'
+	synonym '調達・パートナー管理'
+	synonym '製造BU'
+	synonym '流通・消費財BU'
+	synonym '金融BU'
+	synonym '公共・社会基盤BU'
+	synonym 'エネルギー・化学BU'
+	synonym 'ERP・業務改革BU'
+	synonym 'データ・AI BU'
+	synonym 'クラウド・基盤BU'
+	synonym '経営戦略BU'
+	synonym '新事業・サステナビリティBU'
+	synonym '東京本社'
+	synonym '関西支社'
+	synonym '中部支社'
+	synonym '九州支社'
+	synonym '北海道支社'
+	synonym 'マレーシア社'
+	synonym 'タイ社'
+	synonym 'インドネシア社'
+	synonym 'ベトナム社'
+	synonym 'フィリピン社'
+	synonym 'タレントマネジメント'
+	synonym 'AI推進'
+	synonym 'ブランド・広報'
+	synonym 'デジタル技術BU'
+
+	/// 組織の番号。例 HQ05、SB02
+	property '組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org.org_id
+
+	/// 例 採用、人材開発、タイ社。「・」や空白が入る名前がある（法務・コンプライアンス、データ・AI BU）。「・」や空白なしで聞かれても、同じ組織とみなす
+	property '組織名'
+		dataType: string
+		synonym '部門名'
+		synonym '部署名'
+		synonym '会社名'
+
+		backingConfiguration
+			valueColumn: org.org_name
+
+	/// 間接（国内の管理部門）、直接（国内のBU）、拠点、子会社のどれか
+	property '組織の種類'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org.org_type
+
+	/// この日から使う
+	property '有効な期間の始め'
+		dataType: dateTime
+
+		backingConfiguration
+			valueColumn: org.valid_from
+
+	/// この日まで使う。9999年12月31日は、期限なし
+	property '有効な期間の終わり'
+		dataType: dateTime
+
+		backingConfiguration
+			valueColumn: org.valid_to

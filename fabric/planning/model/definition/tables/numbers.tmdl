@@ -1,0 +1,1094 @@
+/// 画面で使う数字
+table '数字'
+	lineageTag: b26f58e4-f8f5-5709-85f6-9d01836b3413
+
+	/// コスト明細の合計
+	measure '費用の実績' =
+			DIVIDE ( SUM ( 'コスト明細'[金額（円）] ), 1000000 )
+		formatString: #,0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 93ec5642-b6f6-5c22-8b43-9e0adb67d5d5
+
+	measure '費用の予算' =
+			DIVIDE ( CALCULATE ( SUM ( 'コスト計画'[金額（円）] ), 'コスト計画'[版] = "予算" ), 1000000 )
+		formatString: #,0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 25ad8d68-ed95-56c4-a036-9dc4844c4b0d
+
+	/// 4〜11月は実績、12〜3月は前回の見込み
+	measure '費用の前回の見込み' =
+			CALCULATE ( [費用の実績], KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 11, 30 ) ) )
+			    + DIVIDE ( CALCULATE ( SUM ( 'コスト計画'[金額（円）] ), 'コスト計画'[版] = "前回" ), 1000000 )
+		formatString: #,0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: a25869a6-b7e0-554b-b628-4831336e9396
+
+	/// 入力した後の答え合わせに使う
+	measure '費用の今回の見込み' =
+			CALCULATE ( [費用の実績], KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 11, 30 ) ) )
+			    + DIVIDE ( CALCULATE ( SUM ( 'コスト計画'[金額（円）] ), 'コスト計画'[版] = "今回" ), 1000000 )
+		formatString: #,0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 5fb52244-c830-5211-bf26-85287e4d4266
+
+	/// 実績と同じ期間の予算。レポートの比較に使う
+	measure '費用の予算（実績のある月）' =
+			VAR closedTo = CALCULATE ( MAX ( 'コスト明細'[日付] ), REMOVEFILTERS () )
+			RETURN
+			    CALCULATE ( [費用の予算], KEEPFILTERS ( '日付'[日付] <= closedTo ) )
+		formatString: #,0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: b66262b7-035e-5cbb-a0c3-4e9795a55dd4
+
+	measure '費用の実績（円）' =
+			SUM ( 'コスト明細'[金額（円）] )
+		formatString: #,0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 2c6280c8-85dd-5889-964c-613bd3f61023
+
+	/// 月の予算の8倍。千円単位の入力の間違いを止める
+	measure '入力の上限' =
+			8 * [費用の予算]
+		formatString: #,0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 463bb1cd-c9ef-5037-ae81-09d31b7fcf57
+
+	measure '費用の差（実績−予算）' =
+			IF ( NOT ISBLANK ( [費用の実績] ), [費用の実績] - [費用の予算（実績のある月）] )
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: de73915f-1565-5f97-9e72-7efb7f88da26
+
+	measure '費用の差の割合' =
+			DIVIDE ( [費用の差（実績−予算）], [費用の予算（実績のある月）] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 4fe474ca-5a29-5dd1-bca2-f78f1aa04651
+
+	measure '費用の前年の実績' =
+			CALCULATE ( [費用の実績], DATEADD ( '日付'[日付], -1, YEAR ) )
+		formatString: #,0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 6f9cc0f3-9bb2-5bc4-857b-94fd8ee7d1ad
+
+	measure '明細の件数' =
+			COUNTROWS ( 'コスト明細' )
+		formatString: #,0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 8e373bb1-54ee-53b4-adea-46dd71cc46b2
+
+	measure '拠点の実績' =
+			VAR r = CALCULATETABLE ( '拠点の数字', '拠点の数字'[版] = "実績" )
+			VAR total = SUMX ( r, '拠点の数字'[値] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISEMPTY ( r ), BLANK (),
+			        SELECTEDVALUE ( '科目'[科目] ) = "要員数", DIVIDE ( total, COUNTROWS ( SUMMARIZE ( r, '日付'[年月] ) ) ),
+			        SELECTEDVALUE ( '科目'[年度の集計] ) = "平均", AVERAGEX ( r, '拠点の数字'[値] ),
+			        total
+			    )
+		formatString: #,0.0##
+		displayFolder: 2 拠点の項目
+		lineageTag: 38801158-ee05-500e-b969-294fd32c3070
+
+	measure '拠点の予算' =
+			VAR r = CALCULATETABLE ( '拠点の数字', '拠点の数字'[版] = "予算" )
+			VAR total = SUMX ( r, '拠点の数字'[値] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISEMPTY ( r ), BLANK (),
+			        SELECTEDVALUE ( '科目'[科目] ) = "要員数", DIVIDE ( total, COUNTROWS ( SUMMARIZE ( r, '日付'[年月] ) ) ),
+			        SELECTEDVALUE ( '科目'[年度の集計] ) = "平均", AVERAGEX ( r, '拠点の数字'[値] ),
+			        total
+			    )
+		formatString: #,0.0##
+		displayFolder: 2 拠点の項目
+		lineageTag: 9a839a3e-3cc8-5c41-9c52-a021e630345f
+
+	measure '拠点の前回の見込み' =
+			VAR r = CALCULATETABLE ( '拠点の数字', '拠点の数字'[版] = "前回" )
+			VAR total = SUMX ( r, '拠点の数字'[値] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISEMPTY ( r ), BLANK (),
+			        SELECTEDVALUE ( '科目'[科目] ) = "要員数", DIVIDE ( total, COUNTROWS ( SUMMARIZE ( r, '日付'[年月] ) ) ),
+			        SELECTEDVALUE ( '科目'[年度の集計] ) = "平均", AVERAGEX ( r, '拠点の数字'[値] ),
+			        total
+			    )
+		formatString: #,0.0##
+		displayFolder: 2 拠点の項目
+		lineageTag: 69504248-73a7-5e73-9178-4953ff8b2ac9
+
+	measure '拠点の今回の見込み' =
+			VAR r = CALCULATETABLE ( '拠点の数字', '拠点の数字'[版] = "今回" )
+			VAR total = SUMX ( r, '拠点の数字'[値] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISEMPTY ( r ), BLANK (),
+			        SELECTEDVALUE ( '科目'[科目] ) = "要員数", DIVIDE ( total, COUNTROWS ( SUMMARIZE ( r, '日付'[年月] ) ) ),
+			        SELECTEDVALUE ( '科目'[年度の集計] ) = "平均", AVERAGEX ( r, '拠点の数字'[値] ),
+			        total
+			    )
+		formatString: #,0.0##
+		displayFolder: 2 拠点の項目
+		lineageTag: 39ce1236-ac44-5b58-a44d-1270c96c2ee6
+
+	measure '拠点の案1' =
+			VAR r = CALCULATETABLE ( '拠点の数字', '拠点の数字'[版] = "案1" )
+			VAR total = SUMX ( r, '拠点の数字'[値] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISEMPTY ( r ), BLANK (),
+			        SELECTEDVALUE ( '科目'[科目] ) = "要員数", DIVIDE ( total, COUNTROWS ( SUMMARIZE ( r, '日付'[年月] ) ) ),
+			        SELECTEDVALUE ( '科目'[年度の集計] ) = "平均", AVERAGEX ( r, '拠点の数字'[値] ),
+			        total
+			    )
+		formatString: #,0.0##
+		displayFolder: 2 拠点の項目
+		lineageTag: c0f13593-1f57-5412-8888-084921f1f192
+
+	measure '拠点の案2' =
+			VAR r = CALCULATETABLE ( '拠点の数字', '拠点の数字'[版] = "案2" )
+			VAR total = SUMX ( r, '拠点の数字'[値] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISEMPTY ( r ), BLANK (),
+			        SELECTEDVALUE ( '科目'[科目] ) = "要員数", DIVIDE ( total, COUNTROWS ( SUMMARIZE ( r, '日付'[年月] ) ) ),
+			        SELECTEDVALUE ( '科目'[年度の集計] ) = "平均", AVERAGEX ( r, '拠点の数字'[値] ),
+			        total
+			    )
+		formatString: #,0.0##
+		displayFolder: 2 拠点の項目
+		lineageTag: d8fe33a5-2c3e-5672-98bb-67cdb9b12e9f
+
+	measure '間接費用_実績' =
+			CALCULATE ( [費用の実績], KEEPFILTERS ( '組織'[区分] = "間接" ) )
+		formatString: #,0.0
+		displayFolder: 8 計画シート用（部門の費用）
+		lineageTag: 0300904a-a8de-5843-8abe-85a538e7fa9f
+
+	measure '間接費用_前回' =
+			CALCULATE ( [費用の前回の見込み], KEEPFILTERS ( '組織'[区分] = "間接" ) )
+		formatString: #,0.0
+		displayFolder: 8 計画シート用（部門の費用）
+		lineageTag: 5ab8f3d1-f522-5f37-8b14-363260e86795
+
+	measure '間接費用_今回' =
+			CALCULATE ( [費用の今回の見込み], KEEPFILTERS ( '組織'[区分] = "間接" ) )
+		formatString: #,0.0
+		displayFolder: 8 計画シート用（部門の費用）
+		lineageTag: 0b4dab4b-b5fd-5d45-b47e-ac44ca8550dd
+
+	measure '直接費用_実績' =
+			CALCULATE ( [費用の実績], KEEPFILTERS ( '組織'[区分] = "直接" ) )
+		formatString: #,0.0
+		displayFolder: 8 計画シート用（部門の費用）
+		lineageTag: e114438e-f55a-5436-be59-0c1d30db5dcf
+
+	measure '直接費用_前回' =
+			CALCULATE ( [費用の前回の見込み], KEEPFILTERS ( '組織'[区分] = "直接" ) )
+		formatString: #,0.0
+		displayFolder: 8 計画シート用（部門の費用）
+		lineageTag: 1696f44c-de1f-5226-bbc7-fbdab3aa4c5f
+
+	measure '直接費用_今回' =
+			CALCULATE ( [費用の今回の見込み], KEEPFILTERS ( '組織'[区分] = "直接" ) )
+		formatString: #,0.0
+		displayFolder: 8 計画シート用（部門の費用）
+		lineageTag: 46dc7bd1-e873-58be-a8be-81631a1ab0ab
+
+	measure '間接費用_最後' =
+			CALCULATE ( [費用の見込み（案2を反映）], KEEPFILTERS ( '組織'[区分] = "間接" ) )
+		formatString: #,0.0
+		displayFolder: 8 計画シート用（部門の費用）
+		lineageTag: 2bbd95e9-a177-5ed3-a820-a60426385dab
+
+	/// 全社の着地見込みで、締めた月に使う。子会社の12月は、最終見込みを使う（連結会計の実績は、セッション4で照合する）
+	measure '利益の実績（締めに使う）' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T11" )
+			    - [費用の実績]
+			    + CALCULATE ( [円換算の利益（実績）], KEEPFILTERS ( '日付'[日付] <= DATE ( 2026, 11, 30 ) ) )
+			    + CALCULATE ( [円換算の利益（今回）], KEEPFILTERS ( '日付'[日付] > DATE ( 2026, 11, 30 ) ) )
+		formatString: #,0.0
+		displayFolder: 4 全社の利益（百万円）
+		lineageTag: 05f1c464-07c1-508d-850e-5b2c56dd1ca3
+
+	/// 12月の締めと、拠点の入力が終わった後の見込み。答え合わせに使う
+	measure '利益の今回の見込み' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T11", KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 12, 31 ) ) )
+			    + CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T11" )
+			    - CALCULATE ( [費用の実績], KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 12, 31 ) ) )
+			    - CALCULATE ( DIVIDE ( SUM ( 'コスト計画'[金額（円）] ), 1000000 ), 'コスト計画'[版] = "今回", KEEPFILTERS ( '日付'[日付] > DATE ( 2026, 12, 31 ) ) )
+			    + CALCULATE ( [円換算の利益（実績）], KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 11, 30 ) ) )
+			    + [円換算の利益（今回）]
+		formatString: #,0.0
+		displayFolder: 4 全社の利益（百万円）
+		lineageTag: 3eb834a5-40b1-5589-a603-08621c2348f8
+
+	/// 関西支社の3つの案。金額はFY27の着地（百万円）。4〜12月は実績
+	measure '案の値' =
+			VAR v = SWITCH ( SELECTEDVALUE ( '案'[案] ), "基準案", "今回", "案1", "案1", "案2", "案2" )
+			VAR rowsDone = CALCULATETABLE ( '拠点の数字', '組織'[組織コード] = "ST02", '拠点の数字'[版] = "実績", '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 12, 31 ) )
+			VAR rowsBase = CALCULATETABLE ( '拠点の数字', '組織'[組織コード] = "ST02", '拠点の数字'[版] = "今回" )
+			VAR rowsCase = CALCULATETABLE ( '拠点の数字', '組織'[組織コード] = "ST02", '拠点の数字'[版] = v )
+			VAR fee = 3.1 * ( SUMX ( FILTER ( rowsBase, '拠点の数字'[科目コード] = "T02" ), '拠点の数字'[値] ) - SUMX ( FILTER ( rowsCase, '拠点の数字'[科目コード] = "T02" ), '拠点の数字'[値] ) )
+			RETURN
+			    IF (
+			        NOT ISEMPTY ( rowsCase ),
+			        SWITCH (
+			            SELECTEDVALUE ( '案'[項目] ),
+			            "1月の稼働率（％）", 100 * SUMX ( FILTER ( rowsCase, '拠点の数字'[科目コード] = "T03" && '拠点の数字'[月初日] = DATE ( 2027, 1, 1 ) ), '拠点の数字'[値] ),
+			            "3月の要員数（人）", SUMX ( FILTER ( rowsCase, '拠点の数字'[科目コード] = "T01" && '拠点の数字'[月初日] = DATE ( 2027, 3, 1 ) ), '拠点の数字'[値] ),
+			            "1〜3月の中途採用（人）", SUMX ( FILTER ( rowsCase, '拠点の数字'[科目コード] = "T02" ), '拠点の数字'[値] ) + 0,
+			            "売上", SUMX ( FILTER ( UNION ( rowsDone, rowsCase ), '拠点の数字'[科目コード] IN { "T06", "T07" } ), '拠点の数字'[値] ),
+			            "人件費", SUMX ( FILTER ( UNION ( rowsDone, rowsCase ), '拠点の数字'[科目コード] = "T08" ), '拠点の数字'[値] ),
+			            "外注費、プロジェクト経費", SUMX ( FILTER ( UNION ( rowsDone, rowsCase ), '拠点の数字'[科目コード] IN { "T09", "T10" } ), '拠点の数字'[値] ),
+			            "関西支社の利益", SUMX ( FILTER ( UNION ( rowsDone, rowsCase ), '拠点の数字'[科目コード] = "T11" ), '拠点の数字'[値] ),
+			            "今年度に減る採用費（採用部門）", fee,
+			            "全社の営業利益", IF ( COUNTROWS ( ALL ( '組織' ) ) = 32, CALCULATE ( [利益の今回の見込み], '日付'[年度] = "FY27" ) + SUMX ( FILTER ( rowsCase, '拠点の数字'[科目コード] = "T11" ), '拠点の数字'[値] ) - SUMX ( FILTER ( rowsBase, '拠点の数字'[科目コード] = "T11" ), '拠点の数字'[値] ) + fee )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 9 計画シート用（3つの案）
+		lineageTag: b474e67d-6859-55ad-b448-7652e68a4986
+
+	measure '要員数_実績' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T01" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 43858f67-1ebb-581c-bfe7-3c63eb73c76f
+
+	measure '要員数_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T01" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: a2c4ba3c-e234-5fe9-868c-7c368933d4a7
+
+	measure '要員数_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T01" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: a0ad950f-1f3c-5414-9236-bb1f51c260b2
+
+	measure '要員数_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T01" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 21db81c9-73e5-5c7a-8c78-6d5d5e41a9f5
+
+	measure '要員数_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T01" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 740f7a19-4dd2-5d1c-97a0-0547455bb645
+
+	measure '要員数_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T01" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 990c23cb-5e1f-557f-919e-1097061b0b77
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '要員数_最後' =
+			VAR x = [要員数_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [要員数_今回], x )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: ce21d78d-11d4-5e78-a570-c2e60876f1ba
+
+	measure '中途採用_実績' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T02" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: fd9b0cfe-6e22-532f-9913-0956c6b29978
+
+	measure '中途採用_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T02" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: b591d4f1-a3d9-5948-83b5-42846b916b36
+
+	measure '中途採用_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T02" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: d6439df3-1c50-5137-ad82-c9b49f6d2800
+
+	measure '中途採用_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T02" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: e96adbd8-d1d8-5b09-bcad-ea4de8b9e7c9
+
+	measure '中途採用_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T02" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: ad04c504-44bb-5777-840d-f957ba70dbf4
+
+	measure '中途採用_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T02" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 812c028f-2521-5f18-a126-4acbfed2c40a
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '中途採用_最後' =
+			VAR x = [中途採用_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [中途採用_今回], x )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: d7591b30-8ac8-5492-a4b5-6120886c7d40
+
+	measure '稼働率（％）_実績' =
+			100 * CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T03" )
+		formatString: #,0.0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: de55454b-7249-5cea-ba19-45037dcf3a84
+
+	measure '稼働率（％）_予算' =
+			100 * CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T03" )
+		formatString: #,0.0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: fa0d7ce7-07ee-5c02-910c-aa290cf004cb
+
+	measure '稼働率（％）_前回' =
+			100 * CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T03" )
+		formatString: #,0.0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 64243310-e560-5e90-b248-877e4a7de0e2
+
+	measure '稼働率（％）_今回' =
+			100 * CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T03" )
+		formatString: #,0.0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: a573a960-d32a-579e-8530-a0daf9b0d765
+
+	measure '稼働率（％）_案1' =
+			100 * CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T03" )
+		formatString: #,0.0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 3d37102d-ae76-5f4f-b247-4ad3eb09ac65
+
+	measure '稼働率（％）_案2' =
+			100 * CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T03" )
+		formatString: #,0.0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: fc5b86ab-e79a-543b-ae25-6170406724f0
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '稼働率（％）_最後' =
+			VAR x = [稼働率（％）_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [稼働率（％）_今回], x )
+		formatString: #,0.0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: fececd86-5af0-5b6c-888c-332f08753ce5
+
+	measure '単価_実績' =
+			DIVIDE ( CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T06" ), CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T01" ) * CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T03" ) )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 544f13d4-19bf-588c-a5ab-216ed465a3dd
+
+	measure '単価_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T04" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 244dcc8e-c966-561a-a266-81487da25694
+
+	measure '単価_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T04" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 0cedadf0-92f3-530e-b037-1014f24f0b0c
+
+	measure '単価_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T04" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: ee8c902d-9302-5680-8a1f-c34ce95fd919
+
+	measure '単価_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T04" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: fb5f3ccd-e13e-58c1-a1d1-128aac4088c0
+
+	measure '単価_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T04" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 7d83b726-fbe8-5f57-b82a-ffd95df4c5fc
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '単価_最後' =
+			VAR x = [単価_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [単価_今回], x )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 23e6a4ee-7f01-52ae-96ff-49b8e234c8ba
+
+	measure '1人あたり人件費_実績' =
+			DIVIDE ( CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T08" ), CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T01" ) )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 9265754e-d204-54f1-a286-877bc06a63a2
+
+	measure '1人あたり人件費_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T05" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 4d2078c4-0894-53ee-8bb3-4f46f225dd9f
+
+	measure '1人あたり人件費_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T05" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 15710e93-2bc1-52fe-8cd6-f86459d9f62d
+
+	measure '1人あたり人件費_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T05" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 7b30ea32-b161-5172-8e90-9c4a1fd0b72f
+
+	measure '1人あたり人件費_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T05" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 1bf6650b-ae3e-503c-a7b9-0d39a77f82ed
+
+	measure '1人あたり人件費_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T05" )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 3dfff755-800c-5a2d-a749-f38d5feb741e
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '1人あたり人件費_最後' =
+			VAR x = [1人あたり人件費_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [1人あたり人件費_今回], x )
+		formatString: #,0.000
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: ec7011a9-6795-51d9-91a6-27b528226674
+
+	measure '売上（自社の要員）_実績' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T06" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 8a75cb72-f29c-55b5-81ac-f050e45c73f1
+
+	measure '売上（自社の要員）_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T06" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 622e7f36-4cdd-5349-92ba-362d87b32a92
+
+	measure '売上（自社の要員）_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T06" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: a98924c8-586a-5f27-bd8b-80d37cc4588e
+
+	measure '売上（自社の要員）_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T06" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: f3c258dd-30e5-5597-a3b2-98c4585bb854
+
+	measure '売上（自社の要員）_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T06" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 208cc671-8b6c-562b-9d5e-763bd2996337
+
+	measure '売上（自社の要員）_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T06" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: f1f2db70-8c00-51f2-8dfd-521d3d0678ce
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '売上（自社の要員）_最後' =
+			VAR x = [売上（自社の要員）_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [売上（自社の要員）_今回], x )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: f12b9591-f43a-5c38-869a-49a844fe3932
+
+	measure '売上（外注）_実績' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T07" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: a2480133-a1c1-53c5-893d-d4a906466989
+
+	measure '売上（外注）_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T07" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 9428c348-d97c-593a-8aa5-6fc9bdf7cac6
+
+	measure '売上（外注）_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T07" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: d1a3d039-0537-5179-bf5f-048cc3e9401e
+
+	measure '売上（外注）_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T07" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: c2575a3e-8e1b-5b64-a8ab-df6fa9af295d
+
+	measure '売上（外注）_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T07" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: c03e66f3-a5fc-5d09-ae87-bd86cf1da6e1
+
+	measure '売上（外注）_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T07" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 2c217eb9-4f1b-56ad-bca6-3e0c8b12036f
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '売上（外注）_最後' =
+			VAR x = [売上（外注）_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [売上（外注）_今回], x )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 2924530c-a9b7-5764-a3d9-0cf14bb37eeb
+
+	measure '人件費_実績' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T08" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: d3a2aa13-0b80-504f-b0d3-b0ae917b6550
+
+	measure '人件費_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T08" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: c3abdafd-4c9f-5b78-897d-41df9520723e
+
+	measure '人件費_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T08" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: f79774fb-9a5e-5f8b-85f2-8f1670da5c64
+
+	measure '人件費_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T08" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 12b1494e-5add-5d38-a721-3217d6d5f941
+
+	measure '人件費_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T08" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: c86d498c-c6b6-579c-888f-6e1205676989
+
+	measure '人件費_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T08" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 24a68a31-6262-5054-b81c-3328cc4b2d57
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '人件費_最後' =
+			VAR x = [人件費_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [人件費_今回], x )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 0a7d0b47-b040-52b6-8528-9aca50d311d4
+
+	measure '外注費_実績' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T09" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: ed63b9d2-1e98-5ded-bd72-0d13b91ccc62
+
+	measure '外注費_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T09" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 7b36b23c-ecf6-5946-aa45-6e2580415ed1
+
+	measure '外注費_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T09" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 7181c352-c664-5b48-837f-191b7af2075a
+
+	measure '外注費_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T09" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 1bec5f9f-880b-53fa-9b10-fd663be625f4
+
+	measure '外注費_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T09" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 3f6f8469-e591-539c-897c-bfd162a3893b
+
+	measure '外注費_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T09" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 2172ccac-fcdb-5b63-a519-87d7d4792036
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '外注費_最後' =
+			VAR x = [外注費_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [外注費_今回], x )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 38fb4772-54b7-5a5a-b170-401445fb1603
+
+	measure 'プロジェクト経費_実績' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T10" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 9507a49c-a10d-5205-973d-47ad7c1eaaf4
+
+	measure 'プロジェクト経費_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T10" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: d924f2ff-c8b5-5a27-b5ed-29ada2976f37
+
+	measure 'プロジェクト経費_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T10" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 759e194b-6aac-5e1d-aad9-32dc0c131251
+
+	measure 'プロジェクト経費_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T10" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 0c337afa-6655-5ff7-83f5-357a6193e6ed
+
+	measure 'プロジェクト経費_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T10" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: a1ffb26b-8331-57b7-a0e5-79d57a5e732b
+
+	measure 'プロジェクト経費_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T10" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 8f9f20b4-9b05-5049-9a7f-4aa9c9ab6d6c
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure 'プロジェクト経費_最後' =
+			VAR x = [プロジェクト経費_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [プロジェクト経費_今回], x )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: da21ebae-f945-5aeb-9b77-e517b2de058b
+
+	measure '利益_実績' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T11" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: b8da81bc-2073-5d05-874f-69c15b979adb
+
+	measure '利益_予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T11" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 56034ebc-d434-5247-88d9-a226c8695065
+
+	measure '利益_前回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T11" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: b22e58f9-fd48-55a4-8a13-3604e555df4d
+
+	measure '利益_今回' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "今回", '科目'[科目コード] = "T11" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: a2d28552-8b51-5d41-b387-629400a89f6f
+
+	measure '利益_案1' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案1", '科目'[科目コード] = "T11" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 37df77ae-74a6-5e47-bf71-742013142e90
+
+	measure '利益_案2' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "案2", '科目'[科目コード] = "T11" )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: eaa97c7b-fe7e-5b91-b6a0-751aee2c9fc3
+
+	/// 拠点の入力と案2を反映した後の値。「セッション3の終わり」の状態に使う
+	measure '利益_最後' =
+			VAR x = [利益_案2]
+			RETURN
+			    IF ( ISBLANK ( x ), [利益_今回], x )
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 3a3f3417-734f-5504-81ad-663bf8c0eca4
+
+	measure '売上合計_実績' =
+			[売上（自社の要員）_実績] + [売上（外注）_実績]
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 3297c198-be22-5614-8ef2-8cc90b85d3cd
+
+	measure '売上合計_予算' =
+			[売上（自社の要員）_予算] + [売上（外注）_予算]
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 6c5e498d-c1de-556f-8acc-7cad8c433da2
+
+	measure '売上合計_前回' =
+			[売上（自社の要員）_前回] + [売上（外注）_前回]
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 31757673-f3f7-537a-9c18-9c17b4730eaf
+
+	measure '売上合計_今回' =
+			[売上（自社の要員）_今回] + [売上（外注）_今回]
+		formatString: #,0
+		displayFolder: 6 計画シート用（拠点の項目別）
+		lineageTag: 5f1a9a42-9707-5fc1-bc86-25ebd62ef259
+
+	/// 関西支社の採用を4月以降に延ばしたときの費用。採用費は1名につき310万円
+	measure '費用の見込み（案2を反映）' =
+			[費用の今回の見込み]
+			    - IF (
+			        "HQ05" IN VALUES ( '組織'[組織コード] ) && "採用費" IN VALUES ( '科目'[科目グループ] ),
+			        3.1 * CALCULATE ( [中途採用_今回] - [中途採用_案2], REMOVEFILTERS ( '組織' ), REMOVEFILTERS ( '科目' ), '組織'[組織コード] = "ST02" )
+			    )
+		formatString: #,0.0
+		displayFolder: 1 部門の費用（百万円）
+		lineageTag: 560dc187-13bc-5c01-a46d-5b6368d75f4c
+
+	measure '現地_売上_実績' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "実績", '科目'[科目コード] = "B01" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: a95b0d6d-10ca-53d1-a33c-f7983dc14265
+
+	measure '現地_売上_前回' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "前回", '科目'[科目コード] = "B01" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: 33046540-b830-513a-93b0-4032f8a49697
+
+	measure '現地_売上_今回' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "今回", '科目'[科目コード] = "B01" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: 49ca4968-fdbf-5a32-ad1c-be5f74db7811
+
+	measure '現地_直接費_実績' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "実績", '科目'[科目コード] = "B02" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: c0dfdf11-fc0e-563f-886c-915eb7a1e79a
+
+	measure '現地_直接費_前回' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "前回", '科目'[科目コード] = "B02" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: f9a56101-e832-5c31-9112-d81aa4a101dc
+
+	measure '現地_直接費_今回' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "今回", '科目'[科目コード] = "B02" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: e378f941-e23a-5596-afe9-3d8ec46e8ff8
+
+	measure '現地_共通費_実績' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "実績", '科目'[科目コード] = "B03" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: 03967124-b3b2-53b7-929c-83d089c658d5
+
+	measure '現地_共通費_前回' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "前回", '科目'[科目コード] = "B03" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: 3daf088e-f130-5e64-ae9a-1d6d713ecf1f
+
+	measure '現地_共通費_今回' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "今回", '科目'[科目コード] = "B03" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: edb6ccff-0719-5504-902e-fa26c071baa8
+
+	measure '現地_利益_実績' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "実績", '科目'[科目コード] = "B04" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: c4130933-8016-5db6-b626-237ca33e894d
+
+	measure '現地_利益_前回' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "前回", '科目'[科目コード] = "B04" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: ca371290-da13-5606-8bd1-921846fc4047
+
+	measure '現地_利益_今回' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "今回", '科目'[科目コード] = "B04" )
+		formatString: #,0
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: 4bbc5939-567b-5f9f-b6a6-1b14cdb76ea9
+
+	/// その子会社の通貨の、その月のレート
+	measure '換算レート（期中平均）' =
+			VAR cur = SELECTEDVALUE ( '組織'[通貨] )
+			RETURN
+			    CALCULATE ( AVERAGE ( '換算レート'[レート] ), '換算レート'[通貨] = cur, '換算レート'[種類] = "期中平均" )
+		formatString: #,0.0000
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: 02dccded-d109-52cc-bf73-e6e45c08c3a6
+
+	/// その子会社の通貨の、その月のレート
+	measure '換算レート（月末）' =
+			VAR cur = SELECTEDVALUE ( '組織'[通貨] )
+			RETURN
+			    CALCULATE ( AVERAGE ( '換算レート'[レート] ), '換算レート'[通貨] = cur, '換算レート'[種類] = "月末" )
+		formatString: #,0.0000
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: 54222d4d-a26e-5e74-ae00-deff82a288a7
+
+	/// その子会社の通貨の、その月のレート
+	measure '換算レート（予算）' =
+			VAR cur = SELECTEDVALUE ( '組織'[通貨] )
+			RETURN
+			    CALCULATE ( AVERAGE ( '換算レート'[レート] ), '換算レート'[通貨] = cur, '換算レート'[種類] = "予算" )
+		formatString: #,0.0000
+		displayFolder: 7 計画シート用（子会社の項目別）
+		lineageTag: 71686d67-5040-5507-b2d5-f44dab06a10c
+
+	measure '子会社の実績' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "実績" )
+		formatString: #,0
+		displayFolder: 3 海外子会社（現地通貨）
+		lineageTag: 7687beff-77c3-5228-a1a6-5db2c074fa58
+
+	measure '子会社の予算' =
+			CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "予算" )
+		formatString: #,0
+		displayFolder: 3 海外子会社（現地通貨）
+		lineageTag: 9705470f-54a7-5c2c-b74f-1b8069dfba0f
+
+	/// 4〜11月は実績、12〜3月は前回の見込み
+	measure '子会社の前回の見込み' =
+			CALCULATE ( [子会社の実績], KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 11, 30 ) ) )
+			    + CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "前回" )
+		formatString: #,0
+		displayFolder: 3 海外子会社（現地通貨）
+		lineageTag: 2f93dd4f-58c6-5b2e-a882-2369401d499c
+
+	/// 12月の最終見込みと、1〜3月の見直しを入れた見込み
+	measure '子会社の今回の見込み' =
+			CALCULATE ( [子会社の実績], KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 11, 30 ) ) )
+			    + CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "今回" )
+		formatString: #,0
+		displayFolder: 3 海外子会社（現地通貨）
+		lineageTag: 575ecd49-9e08-5f5d-80b0-ab251bd2b7b9
+
+	/// 1通貨あたりの円
+	measure 'レート（円）' =
+			IF ( HASONEVALUE ( '換算レート'[種類] ), AVERAGE ( '換算レート'[レート] ) )
+		formatString: #,0.0000
+		displayFolder: 3 海外子会社（現地通貨）
+		lineageTag: 51368634-9def-55b3-bdc7-fe0235a9b2e8
+
+	/// 現地通貨の金額の単位。千の場合は1,000、百万の場合は1,000,000
+	measure '金額の単位' =
+			MAX ( '組織'[通貨の単位] )
+		formatString: #,0
+		displayFolder: 3 海外子会社（現地通貨）
+		lineageTag: eb77d3d2-ae1c-52b9-a9e5-92eebaa3ab89
+
+	measure '円換算の利益（実績）' =
+			SUMX (
+			    SUMMARIZE ( CALCULATETABLE ( '子会社の数字', '子会社の数字'[版] = "実績", '科目'[科目コード] = "B04" ), '組織'[組織コード], '組織'[通貨], '組織'[通貨の単位], '日付'[年月], '日付'[年度] ),
+			    VAR cur = '組織'[通貨]
+			    RETURN
+			        CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "実績", '科目'[科目コード] = "B04" ) * '組織'[通貨の単位] / 1000000
+			            * CALCULATE ( AVERAGE ( '換算レート'[レート] ), '換算レート'[通貨] = cur, '換算レート'[種類] = "期中平均" )
+			)
+		formatString: #,0.0
+		displayFolder: 4 全社の利益（百万円）
+		lineageTag: c4b9e5de-660a-5d01-94e9-3f66146e15e4
+
+	measure '円換算の利益（予算）' =
+			SUMX (
+			    SUMMARIZE ( CALCULATETABLE ( '子会社の数字', '子会社の数字'[版] = "予算", '科目'[科目コード] = "B04" ), '組織'[組織コード], '組織'[通貨], '組織'[通貨の単位], '日付'[年月], '日付'[年度] ),
+			    VAR cur = '組織'[通貨]
+			    RETURN
+			        CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "予算", '科目'[科目コード] = "B04" ) * '組織'[通貨の単位] / 1000000
+			            * CALCULATE ( AVERAGE ( '換算レート'[レート] ), '換算レート'[通貨] = cur, '換算レート'[種類] = "予算" )
+			)
+		formatString: #,0.0
+		displayFolder: 4 全社の利益（百万円）
+		lineageTag: aae39bce-74aa-5b93-8544-a9296950f740
+
+	measure '円換算の利益（前回）' =
+			SUMX (
+			    SUMMARIZE ( CALCULATETABLE ( '子会社の数字', '子会社の数字'[版] = "前回", '科目'[科目コード] = "B04" ), '組織'[組織コード], '組織'[通貨], '組織'[通貨の単位], '日付'[年月], '日付'[年度] ),
+			    VAR cur = '組織'[通貨]
+			    RETURN
+			        CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "前回", '科目'[科目コード] = "B04" ) * '組織'[通貨の単位] / 1000000
+			            * CALCULATE ( AVERAGE ( '換算レート'[レート] ), '換算レート'[通貨] = cur, '換算レート'[種類] = "期中平均" )
+			)
+		formatString: #,0.0
+		displayFolder: 4 全社の利益（百万円）
+		lineageTag: d7d226f9-6f27-590f-a60e-36d977e4b110
+
+	measure '円換算の利益（今回）' =
+			SUMX (
+			    SUMMARIZE ( CALCULATETABLE ( '子会社の数字', '子会社の数字'[版] = "今回", '科目'[科目コード] = "B04" ), '組織'[組織コード], '組織'[通貨], '組織'[通貨の単位], '日付'[年月], '日付'[年度] ),
+			    VAR cur = '組織'[通貨]
+			    RETURN
+			        CALCULATE ( SUM ( '子会社の数字'[値] ), '子会社の数字'[版] = "今回", '科目'[科目コード] = "B04" ) * '組織'[通貨の単位] / 1000000
+			            * CALCULATE ( AVERAGE ( '換算レート'[レート] ), '換算レート'[通貨] = cur, '換算レート'[種類] = "期中平均" )
+			)
+		formatString: #,0.0
+		displayFolder: 4 全社の利益（百万円）
+		lineageTag: ac7ce8d9-0bee-5693-a551-32da737d3c32
+
+	/// 拠点と子会社は利益、間接部門と直接部門は費用をマイナスにして集める
+	measure '利益の予算' =
+			CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "予算", '科目'[科目コード] = "T11" )
+			    - [費用の予算]
+			    + [円換算の利益（予算）]
+		formatString: #,0.0
+		displayFolder: 4 全社の利益（百万円）
+		lineageTag: f93fad82-b0b9-5c65-98ed-48339420e2a9
+
+	/// 4〜11月は実績、12〜3月は前回の見込み
+	measure '利益の前回の見込み' =
+			CALCULATE ( CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "実績", '科目'[科目コード] = "T11" ), KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 11, 30 ) ) )
+			    + CALCULATE ( SUM ( '拠点の数字'[値] ), '拠点の数字'[版] = "前回", '科目'[科目コード] = "T11" )
+			    - [費用の前回の見込み]
+			    + CALCULATE ( [円換算の利益（実績）], KEEPFILTERS ( '日付'[日付] >= DATE ( 2026, 4, 1 ) && '日付'[日付] <= DATE ( 2026, 11, 30 ) ) )
+			    + [円換算の利益（前回）]
+		formatString: #,0.0
+		displayFolder: 4 全社の利益（百万円）
+		lineageTag: 76ae72cf-2574-5ee6-8e93-34c478a398d0
+
+	/// FY27の拠点の利益。12月の締めと、拠点の入力が終わった後の見込み
+	measure '来年度_今年度の着地' =
+			CALCULATE ( SUM ( '来年度の予算'[利益] ), '来年度の予算'[版] = "今年度の着地" )
+		formatString: #,0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 8d4cceef-83c6-5b0f-a744-32391aa52363
+
+	measure '来年度_目標' =
+			CALCULATE ( SUM ( '来年度の予算'[目標] ), '来年度の予算'[版] = "1st" )
+		formatString: #,0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 0b5ab234-55d6-5ed4-80cd-9d4d50f06f1e
+
+	/// 1st Reviewの利益
+	measure '来年度_1st' =
+			CALCULATE ( SUM ( '来年度の予算'[利益] ), '来年度の予算'[版] = "1st" )
+		formatString: #,0.0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: da2b6ea6-d0b4-5360-8bf2-5a8f420168e1
+
+	/// 入力カードのとおりに入れた後の利益。答え合わせに使う
+	measure '来年度_2nd' =
+			CALCULATE ( SUM ( '来年度の予算'[利益] ), '来年度の予算'[版] = "2nd" )
+		formatString: #,0.0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 35eee904-fe22-5c3a-bf65-4c84dd891a33
+
+	/// 北海道支社を変えずに、合計を目標に合わせた後の利益。答え合わせに使う
+	measure '来年度_Final' =
+			CALCULATE ( SUM ( '来年度の予算'[利益] ), '来年度の予算'[版] = "Final" )
+		formatString: #,0.0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 16150287-bc73-574f-9a0c-32e877e51e69
+
+	measure '来年度_要員数_1st' =
+			CALCULATE ( SUM ( '来年度の予算'[要員数] ), '来年度の予算'[版] = "1st" )
+		formatString: #,0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: fa31b9b7-6287-5d6b-b231-36db80272914
+
+	measure '来年度_稼働率（％）_1st' =
+			100 * CALCULATE ( SUM ( '来年度の予算'[稼働率] ), '来年度の予算'[版] = "1st" )
+		formatString: #,0.0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 67cd4061-0871-5bdc-8964-e9a28ea29c21
+
+	measure '来年度_要員数_2nd' =
+			CALCULATE ( SUM ( '来年度の予算'[要員数] ), '来年度の予算'[版] = "2nd" )
+		formatString: #,0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 03e596e2-f128-5421-95cd-35cb4a6a8e15
+
+	measure '来年度_稼働率（％）_2nd' =
+			100 * CALCULATE ( SUM ( '来年度の予算'[稼働率] ), '来年度の予算'[版] = "2nd" )
+		formatString: #,0.0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 38e3947b-0479-59ec-9cd3-1f4f96a8870e
+
+	/// FY27の2%増
+	measure '来年度_単価' =
+			CALCULATE ( SUM ( '来年度の予算'[単価] ), '来年度の予算'[版] = "1st" )
+		formatString: #,0.000
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 50238605-506e-5fa2-a487-97560fd1bb5e
+
+	/// FY27の3%増
+	measure '来年度_1人あたり人件費' =
+			CALCULATE ( SUM ( '来年度の予算'[1人あたり人件費] ), '来年度の予算'[版] = "1st" )
+		formatString: #,0.000
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 90518575-2e97-5e2c-bad2-2d96fbf3bb81
+
+	/// 外注の売上から、外注費を引いた額
+	measure '来年度_外注の利益' =
+			CALCULATE ( SUM ( '来年度の予算'[外注の利益] ), '来年度の予算'[版] = "1st" )
+		formatString: #,0
+		displayFolder: 5 来年度の予算（百万円）
+		lineageTag: 7f7c876c-f5e1-5b28-8c15-7ccefc381da3
+
+	column 'メモ'
+		dataType: string
+		isHidden
+		lineageTag: ebe58c3b-2955-5a6a-9927-d2960fa4ac54
+		summarizeBy: none
+		sourceColumn: メモ
+
+	partition '数字' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("AU4Asf9bWyLjgZPjga7ooajjgavjga/jgIHnlLvpnaLjgafkvb/jgYbmlbDlrZfvvIjjg6Hjgrjjg6Pjg7zvvInjgaDjgZHjgpLnva7jgY8iXV0=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"メモ" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"メモ", type text}}, "en-US")
+				in
+				    Typed
+

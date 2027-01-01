@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Definition/1.0.0/schema.json",
+  "cube": {
+    "partitionRefIds": []
+  },
+  "sheets": [
+    {
+      "displayName": "差の理由",
+      "isHidden": false,
+      "recordGuid": "7411f2b3-0522-5708-acf5-986094f8dd0a",
+      "sheetType": "POWERTABLE",
+      "workloadItemEntityVisuals": [
+        {
+          "isEmbedded": false,
+          "visualId": "f983696c-a0ef-523c-95c4-59e16aa02e4e",
+          "visualType": "POWERTABLE"
+        }
+      ]
+    },
+    {
+      "displayName": "配賦率",
+      "isHidden": false,
+      "recordGuid": "99185cc2-eb3b-5bb1-8e9a-534799c04139",
+      "sheetType": "POWERTABLE",
+      "workloadItemEntityVisuals": [
+        {
+          "isEmbedded": false,
+          "visualId": "70281ce5-d759-5507-9b6e-1fcbf8c21076",
+          "visualType": "POWERTABLE"
+        }
+      ]
+    },
+    {
+      "displayName": "対応表",
+      "isHidden": false,
+      "recordGuid": "bc68bb7f-08aa-596c-a515-148159817e6f",
+      "sheetType": "POWERTABLE",
+      "workloadItemEntityVisuals": [
+        {
+          "isEmbedded": false,
+          "visualId": "3199d618-5fab-542a-bda4-691fc12be7e4",
+          "visualType": "POWERTABLE"
+        }
+      ]
+    },
+    {
+      "displayName": "KPIの調整",
+      "isHidden": false,
+      "recordGuid": "a44fba03-08b4-5674-b61c-f32eb5c321ff",
+      "sheetType": "POWERTABLE",
+      "workloadItemEntityVisuals": [
+        {
+          "isEmbedded": false,
+          "visualId": "cff19e86-8b3e-5c39-b509-dc44af99266c",
+          "visualType": "POWERTABLE"
+        }
+      ]
+    },
+    {
+      "displayName": "部門の対応表",
+      "isHidden": true,
+      "recordGuid": "f09f7fba-131f-56eb-a67f-9e92c5a51019",
+      "sheetType": "POWERTABLE",
+      "workloadItemEntityVisuals": [
+        {
+          "isEmbedded": false,
+          "visualId": "e25176ab-dc52-5611-94b4-c65e34526bdf",
+          "visualType": "POWERTABLE"
+        }
+      ]
+    }
+  ],
+  "workloadItemName": "変更の表"
+}

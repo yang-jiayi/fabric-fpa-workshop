@@ -1,0 +1,59 @@
+relationship cd497ae9-b035-5570-a1e3-79d115953811
+	fromColumn: 'コスト明細'.'日付'
+	toColumn: '日付'.'日付'
+
+relationship 29f4b705-d2d7-5e50-b9b7-557ff2d5fdfd
+	fromColumn: 'コスト明細'.'組織コード'
+	toColumn: '組織'.'組織コード'
+
+relationship 85723ddb-4792-520a-befa-af4b7bdcfc84
+	fromColumn: 'コスト明細'.'科目コード'
+	toColumn: '科目'.'科目コード'
+
+relationship f7f63d08-996b-5853-ab79-fed500bce129
+	fromColumn: 'コスト計画'.'月初日'
+	toColumn: '日付'.'日付'
+
+relationship 68326000-c33f-5610-b9af-d696439e5569
+	fromColumn: 'コスト計画'.'組織コード'
+	toColumn: '組織'.'組織コード'
+
+relationship dff2e682-932b-5795-9723-3c487af225bd
+	fromColumn: 'コスト計画'.'科目コード'
+	toColumn: '科目'.'科目コード'
+
+relationship cd3c2636-30c7-56b1-8ca9-178c6d328a52
+	fromColumn: '拠点の数字'.'月初日'
+	toColumn: '日付'.'日付'
+
+relationship e317caee-b353-5d6e-ada5-594727da9d1d
+	fromColumn: '拠点の数字'.'組織コード'
+	toColumn: '組織'.'組織コード'
+
+relationship e5c08c08-a999-5b17-a942-cb85acdba595
+	fromColumn: '拠点の数字'.'科目コード'
+	toColumn: '科目'.'科目コード'
+
+relationship d744a3fe-97bb-5cda-bf8f-b0c49fdf8c2e
+	fromColumn: '子会社の数字'.'月初日'
+	toColumn: '日付'.'日付'
+
+relationship 1b179ef4-2afc-5319-9ae3-6722935ced09
+	fromColumn: '子会社の数字'.'組織コード'
+	toColumn: '組織'.'組織コード'
+
+relationship de95b05f-be3f-5d3b-90d8-03cd93564dd2
+	fromColumn: '子会社の数字'.'科目コード'
+	toColumn: '科目'.'科目コード'
+
+relationship 81c60bbc-f5a5-542e-9553-83dbe7501e75
+	fromColumn: '来年度の予算'.'月初日'
+	toColumn: '日付'.'日付'
+
+relationship 61801a77-5a6b-5af8-8164-24c8f8190d0e
+	fromColumn: '来年度の予算'.'組織コード'
+	toColumn: '組織'.'組織コード'
+
+relationship 400d9866-8451-54d3-875b-91d9cf546551
+	fromColumn: '換算レート'.'月初日'
+	toColumn: '日付'.'日付'

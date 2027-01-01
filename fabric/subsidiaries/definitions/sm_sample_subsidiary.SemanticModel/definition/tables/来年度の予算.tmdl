@@ -1,0 +1,30 @@
+table '来年度の予算'
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column '予算の部門'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: org_name
+
+	column '年度'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+	column 'budget_mil'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: amount_mil_jpy
+
+	partition '来年度の予算' = entity
+		mode: directLake
+		source
+			entityName: next_budget
+			schemaName: onto
+			expressionSource: OneLake_lakehouse

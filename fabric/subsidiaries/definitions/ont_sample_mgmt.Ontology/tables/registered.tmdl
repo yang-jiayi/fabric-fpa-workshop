@@ -1,0 +1,36 @@
+table registered
+
+	column registered_id
+		dataType: string
+		sourceColumn: registered_id
+
+	column org_id
+		dataType: string
+		sourceColumn: org_id
+
+	column org_name
+		dataType: string
+		sourceColumn: org_name
+
+	column month
+		dataType: string
+		sourceColumn: month
+
+	column account_id
+		dataType: string
+		sourceColumn: account_id
+
+	column account_name
+		dataType: string
+		sourceColumn: account_name
+
+	column amount_mil_jpy
+		dataType: double
+		sourceColumn: amount_mil_jpy
+
+	partition registered = entity
+		mode: directLake
+		source
+			entityName: registered
+			schemaName: onto
+			expressionSource: DatabaseQuery

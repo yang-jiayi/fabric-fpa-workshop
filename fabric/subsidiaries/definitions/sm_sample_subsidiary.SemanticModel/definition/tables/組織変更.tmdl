@@ -1,0 +1,71 @@
+table '組織変更'
+
+	measure '来年度の予算（百万円）' = CALCULATE(SUM('来年度の予算'[budget_mil]), TREATAS(VALUES('組織変更'[old_org_id]), '来年度の予算'[org_id]))
+		formatString: #,0
+
+	measure '今年度の見込み（百万円）' = CALCULATE(SUM('今年度の見込み'[forecast_mil]), '今年度の見込み'[期間] = "FY27", TREATAS(VALUES('組織変更'[old_org_id]), '今年度の見込み'[org_id]))
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '入力する人と承認する人' = CALCULATE(DISTINCTCOUNT('担当の割り当て'[person_id]), KEEPFILTERS('担当の割り当て'[役割] IN { "入力", "承認" }), TREATAS(VALUES('組織変更'[old_org_id]), '担当の割り当て'[org_id]))
+		formatString: 0
+
+	measure '帳票の数' = CALCULATE(DISTINCTCOUNT('帳票と部門'[report_id]), TREATAS(VALUES('組織変更'[old_org_id]), '帳票と部門'[org_id]))
+		formatString: 0
+
+	measure '見える範囲を直す人' = CALCULATE(DISTINCTCOUNT('担当の割り当て'[person_id]), KEEPFILTERS('担当の割り当て'[見える範囲] = "自部門だけ"), TREATAS(VALUES('組織変更'[old_org_id]), '担当の割り当て'[org_id]))
+		formatString: 0
+
+	measure '費用（変更前の組織）' = CALCULATE(SUM('部門別の費用'[amount_mil]), TREATAS(VALUES('組織変更'[old_org_id]), '部門別の費用'[org_id]))
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '費用（変更後の組織）' = SUMX('組織変更', '組織変更'[割合] * CALCULATE(SUM('部門別の費用'[amount_mil]), TREATAS({ '組織変更'[old_org_id] }, '部門別の費用'[org_id])))
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure 'いつから変わるか' = SELECTEDVALUE('組織変更の一覧'[いつから])
+
+	column 'org_change_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_change_id
+
+	column 'change_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: change_id
+
+	column 'old_org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: old_org_id
+
+	column '元の部門'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: old_org_name
+
+	column 'new_org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: new_org_id
+
+	column '新しい部門'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: new_org_name
+
+	column '割合'
+		dataType: double
+		formatString: 0%
+		summarizeBy: none
+		sourceColumn: ratio
+
+	partition '組織変更' = entity
+		mode: directLake
+		source
+			entityName: org_change
+			schemaName: onto
+			expressionSource: OneLake_lakehouse

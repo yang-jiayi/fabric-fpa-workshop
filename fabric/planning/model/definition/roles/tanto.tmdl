@@ -1,0 +1,7 @@
+/// 自分の部門と拠点だけが見える
+role '担当者'
+	modelPermission: read
+
+	tablePermission '組織' = '組織'[組織コード] IN CALCULATETABLE ( VALUES ( '利用者'[組織コード] ), '利用者'[メールアドレス] = USERPRINCIPALNAME () )
+
+	tablePermission '利用者' = '利用者'[メールアドレス] = USERPRINCIPALNAME ()

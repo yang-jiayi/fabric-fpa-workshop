@@ -1,0 +1,89 @@
+/// 間接部門、直接部門、拠点、子会社を1つの表にまとめたもの
+table '組織'
+	lineageTag: b075ec10-133f-5052-9c5a-6c572899e005
+
+	column '組織コード'
+		dataType: string
+		lineageTag: 18f236f6-0ab2-5180-ae15-8759efdd009f
+		summarizeBy: none
+		sourceColumn: 組織コード
+
+	column '組織'
+		dataType: string
+		lineageTag: 17bb733c-9895-51da-b9c6-bbb75a54a717
+		summarizeBy: none
+		sourceColumn: 組織
+		sortByColumn: '組織の順'
+
+	column '組織の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20d4c03d-2fe4-5c50-a349-a1599cbe717b
+		summarizeBy: none
+		sourceColumn: 組織の順
+
+	column '区分'
+		dataType: string
+		lineageTag: 23d9a63f-95fc-5f44-9cd0-ee664d922632
+		summarizeBy: none
+		sourceColumn: 区分
+
+	column '会社'
+		dataType: string
+		lineageTag: eee76da7-7126-5ae6-a5ee-c7a7101dbe4c
+		summarizeBy: none
+		sourceColumn: 会社
+		sortByColumn: '会社の順'
+
+	column '会社の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: def9b267-c41a-5298-9fc2-f3975460041a
+		summarizeBy: none
+		sourceColumn: 会社の順
+
+	column '利益の区分'
+		dataType: string
+		lineageTag: d4fee1af-3969-55f5-83b6-579adbfe528f
+		summarizeBy: none
+		sourceColumn: 利益の区分
+		sortByColumn: '利益の区分の順'
+
+	column '利益の区分の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c5e8fa5f-b342-5860-9cb4-d2a3ad823449
+		summarizeBy: none
+		sourceColumn: 利益の区分の順
+
+	column '種類'
+		dataType: string
+		lineageTag: fa43b9a5-0b19-5d10-bb94-9bf8d6bec25d
+		summarizeBy: none
+		sourceColumn: 種類
+
+	column '通貨'
+		dataType: string
+		lineageTag: a7fa205e-d74e-5eb1-a941-7c456b0f8cbe
+		summarizeBy: none
+		sourceColumn: 通貨
+
+	column '通貨の単位'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c6834ea-3d93-510d-99f2-80485dd33829
+		summarizeBy: none
+		sourceColumn: 通貨の単位
+
+	partition '組織' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rZbbTttAEIZfpeKaC9sJOVw2ohJUapVSqIQQ70K8CgQCFJRgCjQ0gQQBTTg2pDjQPMx67fgtOjO2U0N6OVIieWe9/ze76/1nl5YmZj5p+sTkhNfdVNaD81Twqn1o6hT0rYq73YIHtfXNea5gfBT1xblvrcjC1fCu71XPIW7A3/3ehg54eJ9fpNeXJwlhjBDeVcPbWSWEwYpIQGN411DlAwBFiAQrIgkNx7Ydu0ziSVbxKezbbgQv6tTkE08Fmbu1Hd8qewc2IVKsiDT23e/B+kvRl+a9FPDbl+JCmk1pnmDTfCRumpWbwU+r+UetFmfnST7DKp/FPlFU9VtpwrQ6UrSkuJRiVZqnhMty4nQNZ9P7Gq6i2JNmQ5q9F0R6h4+I46Q4luJJmrcBhfbqBhJQtoCJE5TVD3TsG14O/EKVprmLdFGSYgMe/jmEzugQuQWytOHps79Szy2QPLqDd/TrP/JBdFweR9DgV9KE7Rb8lUOYj/tQggHgRSEmyYYhO1vbHR5vhdJTbNKYpCq2VRG+gT6cJ+fpUP2wvaNmSEqxkTBnaZ5LsSXFT2le0d731aalOmchLM0Gw7TfzeVxV1odOFVu9dGvXYSYDBsmTYdojQ7RAGBvZ9+EjCwbI0Prdk2OeibFOi5abIcMjY2UHVVrt3Tm7bVCgM4FIAdzrRsopLArVC66UBzQfNABKiO7C8EGD/jzPFmAW7t17DaYBHzlJI8vu+W6R+XphXwQBWFVuvCONl5Ex8UDtzoZtgZu9ToSTzKJY5LO7w5MNSY+xSROF5vHmuodx8RTTOKYpNrcd7s9v1CJ6adZ9HPaqIC16fj14LIRIfDIqM4OeFkQgRxU04pHjPFonJt8JfBhcY6KvqZFdINO5QAuORE0yw2dn8m9giYI2qQr1joaaXzWCY07gdnpaNaxHJK07AdR2a5HdJ2b/uXj9Didighej07JLOAacR8lYHAnkJ/Jj9Z/+S8=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"組織コード" = _t, #"組織" = _t, #"組織の順" = _t, #"区分" = _t, #"会社" = _t, #"会社の順" = _t, #"利益の区分" = _t, #"利益の区分の順" = _t, #"種類" = _t, #"通貨" = _t, #"通貨の単位" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"組織コード", type text}, {"組織", type text}, {"組織の順", Int64.Type}, {"区分", type text}, {"会社", type text}, {"会社の順", Int64.Type}, {"利益の区分", type text}, {"利益の区分の順", Int64.Type}, {"種類", type text}, {"通貨", type text}, {"通貨の単位", Int64.Type}}, "en-US")
+				in
+				    Typed
+

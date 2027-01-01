@@ -1,0 +1,26 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PowerTable/Source/1.0.0/schema.json",
+  "source": {
+    "connectionId": "{{connection_id}}",
+    "creationMode": 2,
+    "dbHost": "{{sql_host}}",
+    "dbName": "{{sql_database}}",
+    "fileImportType": null,
+    "meta": {
+      "connectionName": "sample_workshop_sql",
+      "databaseId": "{{sqldb_id}}",
+      "dbDisplayName": "sqldb_sample_workshop",
+      "workspaceId": "{{workspace_id}}",
+      "workspaceName": "〈ワークスペースの名前〉"
+    },
+    "recordGuid": "f6bac0d5-4fa7-555a-90bb-95e7dcec622e",
+    "schemaName": "dbo",
+    "sqlTargetArtifact": {
+      "artifactId": "{{sqldb_id}}",
+      "artifactType": "SQLDbNative",
+      "workspaceId": "{{workspace_id}}"
+    },
+    "tableName": "diff_reason",
+    "tableType": 1
+  }
+}

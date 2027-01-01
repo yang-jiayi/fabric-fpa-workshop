@@ -1,0 +1,74 @@
+/// 組織の統合、分割、名称変更の予定。予定は、2027年4月1日の変更だけで、すべてここに登録してある。1行が、元の組織1つと新しい組織1つの組み合わせなので、1つの変更が2行になることがある。変更の件数は、種類ごとに数えるときも、行の数ではなく、「変更のまとまり」を重ねずに数える。新しい組織が、どの組織からできるかも、ここで探す。ここに出てこない組織は、変更の対象ではない。どこを直すか、何に影響するかを聞かれたら、ここの行だけで答えず、元の組織の名前で「組織変更で直すもの」を検索して答える。変更の理由や、費用がいくら減るか、増えるかは、持っていない。引き継ぐ割合は、元の組織の金額を、新しい組織に割り振る割合で、費用の増減を表すものではない。
+entity '組織変更'
+	backingTable: org_change
+	keyProperty: '組織変更の番号'
+	synonym '統合'
+	synonym '分割'
+	synonym '名称変更'
+	synonym '組織再編'
+	synonym '合併'
+	synonym 'Reorganization'
+
+	/// 1行に1つの番号
+	property '組織変更の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_change.org_change_id
+
+	/// 同じ変更には同じ番号が付く。例 CH01は、採用と人材開発の統合
+	property '変更のまとまり'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_change.change_id
+
+	/// 統合、分割、名称変更のどれか。種類ごとの件数は、行の数ではなく、変更のまとまりを重ねずに数える
+	property '変更の種類'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_change.change_type
+
+	/// 変更前の組織
+	property '元の組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_change.old_org_id
+
+	/// 変更前の組織の名前
+	property '元の組織名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_change.old_org_name
+
+	/// 変更後の組織
+	property '新しい組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_change.new_org_id
+
+	/// 変更後の組織の名前。元の組織名と同じ行は、分割のあとも同じ名前で残る部門である。新しくできる部門を聞かれたら、この行は入れない
+	property '新しい組織名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: org_change.new_org_name
+
+	/// 元の組織の数字のうち、新しい組織に引き継ぐ割合。1は全部
+	property '引き継ぐ割合'
+		dataType: double
+
+		backingConfiguration
+			valueColumn: org_change.ratio
+
+	/// 組織が変わる日
+	property '変更する日'
+		dataType: dateTime
+		synonym '適用日'
+
+		backingConfiguration
+			valueColumn: org_change.effective_date

@@ -1,0 +1,5 @@
+expression DatabaseQuery =
+		let
+		    database = Sql.Database("{{endpoint_server}}", "{{endpoint_id}}")
+		in
+		    database

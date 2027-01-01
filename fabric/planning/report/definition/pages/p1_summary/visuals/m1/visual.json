@@ -1,0 +1,606 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+ "name": "m1",
+ "position": {
+  "x": 24,
+  "y": 288,
+  "z": 10,
+  "height": 588,
+  "width": 840,
+  "tabOrder": 10
+ },
+ "visual": {
+  "visualType": "pivotTable",
+  "drillFilterOtherVisuals": true,
+  "query": {
+   "queryState": {
+    "Rows": {
+     "projections": [
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "組織"
+          }
+         },
+         "Property": "組織"
+        }
+       },
+       "queryRef": "組織.組織",
+       "nativeQueryRef": "組織",
+       "displayName": "部門",
+       "active": true
+      },
+      {
+       "field": {
+        "Column": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "科目"
+          }
+         },
+         "Property": "科目グループ"
+        }
+       },
+       "queryRef": "科目.科目グループ",
+       "nativeQueryRef": "科目グループ",
+       "displayName": "科目",
+       "active": false
+      }
+     ]
+    },
+    "Values": {
+     "projections": [
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "数字"
+          }
+         },
+         "Property": "費用の実績"
+        }
+       },
+       "queryRef": "数字.費用の実績",
+       "nativeQueryRef": "費用の実績",
+       "displayName": "実績"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "数字"
+          }
+         },
+         "Property": "費用の予算（実績のある月）"
+        }
+       },
+       "queryRef": "数字.費用の予算（実績のある月）",
+       "nativeQueryRef": "費用の予算（実績のある月）",
+       "displayName": "予算"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "数字"
+          }
+         },
+         "Property": "費用の差（実績−予算）"
+        }
+       },
+       "queryRef": "数字.費用の差（実績−予算）",
+       "nativeQueryRef": "費用の差（実績−予算）",
+       "displayName": "差"
+      },
+      {
+       "field": {
+        "Measure": {
+         "Expression": {
+          "SourceRef": {
+           "Entity": "数字"
+          }
+         },
+         "Property": "費用の差の割合"
+        }
+       },
+       "queryRef": "数字.費用の差の割合",
+       "nativeQueryRef": "費用の差の割合",
+       "displayName": "差の割合"
+      }
+     ]
+    }
+   }
+  },
+  "objects": {
+   "columnHeaders": [
+    {
+     "properties": {
+      "backColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#E3F7EF'"
+          }
+         }
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "11D"
+        }
+       }
+      },
+      "wordWrap": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "values": [
+    {
+     "properties": {
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "11D"
+        }
+       }
+      },
+      "fontColorPrimary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "backColorPrimary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FFFFFF'"
+          }
+         }
+        }
+       }
+      },
+      "fontColorSecondary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "backColorSecondary": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FFFFFF'"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "grid": [
+    {
+     "properties": {
+      "gridHorizontal": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "gridHorizontalColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#E6E6E6'"
+          }
+         }
+        }
+       }
+      },
+      "gridVertical": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      },
+      "rowPadding": {
+       "expr": {
+        "Literal": {
+         "Value": "4D"
+        }
+       }
+      },
+      "outlineColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#117865'"
+          }
+         }
+        }
+       }
+      },
+      "textSize": {
+       "expr": {
+        "Literal": {
+         "Value": "11D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "total": [
+    {
+     "properties": {
+      "totals": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      },
+      "backColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#C0ECDD'"
+          }
+         }
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "rowHeaders": [
+    {
+     "properties": {
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "11D"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "backColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FFFFFF'"
+          }
+         }
+        }
+       }
+      },
+      "showExpandCollapseButtons": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "subTotals": [
+    {
+     "properties": {
+      "rowSubtotals": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "columnSubtotals": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "columnWidth": [
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "230D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "組織.組織"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "135D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "数字.費用の実績"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "135D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "数字.費用の予算（実績のある月）"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "135D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "数字.費用の差（実績−予算）"
+     }
+    },
+    {
+     "properties": {
+      "value": {
+       "expr": {
+        "Literal": {
+         "Value": "135D"
+        }
+       }
+      }
+     },
+     "selector": {
+      "metadata": "数字.費用の差の割合"
+     }
+    }
+   ]
+  },
+  "visualContainerObjects": {
+   "background": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "color": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#FFFFFF'"
+          }
+         }
+        }
+       }
+      },
+      "transparency": {
+       "expr": {
+        "Literal": {
+         "Value": "0D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "border": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "color": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#D1D1D1'"
+          }
+         }
+        }
+       }
+      },
+      "radius": {
+       "expr": {
+        "Literal": {
+         "Value": "6D"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "visualHeader": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "false"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "title": [
+    {
+     "properties": {
+      "show": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "text": {
+       "expr": {
+        "Literal": {
+         "Value": "'部門と科目ごとの比較（＋を押すと、科目が開きます）'"
+        }
+       }
+      },
+      "fontSize": {
+       "expr": {
+        "Literal": {
+         "Value": "12D"
+        }
+       }
+      },
+      "bold": {
+       "expr": {
+        "Literal": {
+         "Value": "true"
+        }
+       }
+      },
+      "fontColor": {
+       "solid": {
+        "color": {
+         "expr": {
+          "Literal": {
+           "Value": "'#242424'"
+          }
+         }
+        }
+       }
+      },
+      "fontFamily": {
+       "expr": {
+        "Literal": {
+         "Value": "'''Yu Gothic UI'', ''Segoe UI'', sans-serif'"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,4 @@
+__pycache__/
+data/pages/
+docs/step-guide/addresses.json
+.venv/

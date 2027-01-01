@@ -1,0 +1,36 @@
+table '組織変更の一覧'
+
+	column 'change_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: change_id
+
+	column '組織変更'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: change_label
+		sortByColumn: '並び順'
+
+	column '種類'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: change_type
+
+	column 'いつから'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: effective_label
+
+	column '並び順'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: sort_no
+
+	partition '組織変更の一覧' = entity
+		mode: directLake
+		source
+			entityName: org_change
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

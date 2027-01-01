@@ -1,0 +1,77 @@
+/// FY25〜FY28。年度は4月に始まり、終わる年で呼ぶ（FY27は2026年4月〜2027年3月）
+table '日付'
+	lineageTag: 397216de-f3b8-50da-86a4-8b4b6a2932a4
+	dataCategory: Time
+
+	column '日付'
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: dfd243ee-eb1f-5e0f-aa44-e4f43699b620
+		summarizeBy: none
+		sourceColumn: 日付
+
+	column '年度'
+		dataType: string
+		lineageTag: 0c64ea13-f7aa-52cc-8823-fa7fd2b1b238
+		summarizeBy: none
+		sourceColumn: 年度
+
+	column '四半期'
+		dataType: string
+		lineageTag: fa84d387-e43b-56da-b38d-6b5fdd6253e3
+		summarizeBy: none
+		sourceColumn: 四半期
+
+	column '月'
+		dataType: string
+		lineageTag: 3eef4eb5-9180-5554-8e73-1469bc989ff1
+		summarizeBy: none
+		sourceColumn: 月
+		sortByColumn: '月の順'
+
+	column '月の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4a29d13-f4e0-5deb-be10-b7b4f95e414b
+		summarizeBy: none
+		sourceColumn: 月の順
+
+	column '年'
+		dataType: string
+		lineageTag: b0f4b37d-8088-5ffa-9975-e0a7e7dfcccf
+		summarizeBy: none
+		sourceColumn: 年
+
+	column '年月'
+		dataType: string
+		lineageTag: 0cc138ff-32f7-5227-ba51-fccb09a7b52f
+		summarizeBy: none
+		sourceColumn: 年月
+		sortByColumn: '年月の順'
+
+	column '年月の順'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1790dd67-7e93-5ea7-819d-1a91b5e32398
+		summarizeBy: none
+		sourceColumn: 年月の順
+
+	column 'SAPの年度'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e8e0113-2802-5fe5-a87e-d9db60f537d7
+		summarizeBy: none
+		sourceColumn: SAPの年度
+
+	partition '日付' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"日付" = _t, #"年度" = _t, #"四半期" = _t, #"月" = _t, #"月の順" = _t, #"年" = _t, #"年月" = _t, #"年月の順" = _t, #"SAPの年度" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"日付", type date}, {"年度", type text}, {"四半期", type text}, {"月", type text}, {"月の順", Int64.Type}, {"年", type text}, {"年月", type text}, {"年月の順", Int64.Type}, {"SAPの年度", Int64.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,33 @@
+table '取り込みの記録'
+
+	column 'ファイル名'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: file_name
+
+	column '届いた会社'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: org_name
+
+	column '行数'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: row_count
+
+	column '届いた時刻'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: arrived_at
+
+	column '取り込んだ時刻'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+	partition '取り込みの記録' = entity
+		mode: directLake
+		source
+			entityName: load_log
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

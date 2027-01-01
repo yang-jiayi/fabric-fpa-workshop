@@ -1,0 +1,26 @@
+table '差の理由'
+
+	column 'reason_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: reason_id
+
+	column '理由（元）'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: reason
+
+	column '理由の種類（元）'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: reason_type
+
+	partition '差の理由' = entity
+		mode: directLake
+		source
+			entityName: diff_reason
+			schemaName: dbo
+			expressionSource: OneLake_sqldb

@@ -1,0 +1,25 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/DataInput/1.0.0/schema.json",
+ "columns": [
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "14646944313303163401",
+    "label": "FY27の着地",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "FY27の着地"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "14646944313303163401",
+   "name": "FY27の着地",
+   "visualId": "07875059-61a0-52c1-926f-c387c7a580b3"
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+  "id": "make-table-connect",
+  "chapter": "make-table",
+  "order": 20,
+  "title": "データベースにつないで、表を選ぶ",
+  "role": "作る人",
+  "questions": [
+    "②",
+    "③"
+  ],
+  "edition": "both",
+  "goal": "Planを、SQLデータベースの表につなぎます。つないだ表が、1枚のシートになります。",
+  "before": "[空のPlanを作った](#make-table-plan)",
+  "steps": [
+    {
+      "do": "「Create a New App」を押します。",
+      "short": "つなぎ始める",
+      "shot": {
+        "file": "make-table/mt-app.jpg",
+        "alt": "PowerTableの始めの画面。Create a New App",
+        "box": [
+          [
+            1015,
+            471,
+            245,
+            211
+          ]
+        ]
+      }
+    },
+    {
+      "do": "「Select a Connection」を押して、SQLデータベースにつなぐ接続を選びます。",
+      "short": "接続を選ぶ",
+      "note": "別の接続が、始めから選ばれていることがあります。名前を、必ず確かめてください。接続がないときは、「Create Connection」で作ります。",
+      "shot": {
+        "file": "make-table/mt-conn.jpg",
+        "alt": "Select Fabric SQL Connectionの画面。接続の欄",
+        "box": [
+          [
+            742,
+            478,
+            359,
+            32
+          ]
+        ],
+        "crop": [
+          702,
+          302,
+          440,
+          410
+        ]
+      },
+      "facilitator": "このWorkshopの環境では、`sample_workshop_sql` を選びます。一覧では、名前の後ろに、作った人の名前が付きます。"
+    },
+    {
+      "do": "「Database Name」を押し、`sqldb_sample_workshop` を選んで、「Add」を押します。",
+      "short": "データベースを選ぶ",
+      "shot": {
+        "file": "make-table/mt-db.jpg",
+        "alt": "データベースの一覧で、sqldb_sample_workshopを選んだところ",
+        "box": [
+          [
+            314,
+            266,
+            1110,
+            45
+          ],
+          [
+            1374,
+            820,
+            54,
+            36
+          ]
+        ],
+        "crop": [
+          244,
+          76,
+          1200,
+          800
+        ]
+      }
+    },
+    {
+      "do": "2つの名前が合っていることを見て、「Connect」を押します。",
+      "short": "つなぐ",
+      "shot": {
+        "file": "make-table/mt-conn.jpg",
+        "alt": "接続とデータベースを選び、Connectが押せるようになったところ",
+        "box": [
+          [
+            1028,
+            652,
+            78,
+            34
+          ]
+        ],
+        "crop": [
+          702,
+          302,
+          440,
+          410
+        ]
+      }
+    },
+    {
+      "do": "「Existing Table」のまま「Table Name」を押し、`practice_allocation` に印を付けて、一覧の外を押します。",
+      "short": "表を選ぶ",
+      "check": "下に、選んだ表が1行で出ます。",
+      "shot": {
+        "file": "make-table/mt-list.jpg",
+        "alt": "Table Nameの一覧で、practice_allocationに印を付けたところ",
+        "box": [
+          [
+            684,
+            196,
+            337,
+            32
+          ],
+          [
+            684,
+            298,
+            334,
+            36
+          ]
+        ],
+        "crop": [
+          322,
+          32,
+          1000,
+          340
+        ]
+      },
+      "note": "表が多いときは、一覧の上の欄に `practice` と入れて絞ります。"
+    },
+    {
+      "do": "「New Sheet Name」に「配賦率」と入れます。",
+      "copy": [
+        "配賦率"
+      ],
+      "short": "シートの名前",
+      "note": "元の表の名前が、始めから入っています。消してから入れます。",
+      "shot": {
+        "file": "make-table/mt-picked.jpg",
+        "alt": "New Sheet Nameに、配賦率と入れたところ",
+        "box": [
+          [
+            404,
+            343,
+            676,
+            34
+          ]
+        ],
+        "crop": [
+          322,
+          252,
+          1000,
+          150
+        ]
+      }
+    },
+    {
+      "do": "右下の「Next」を押します。",
+      "short": "次へ進む",
+      "shot": {
+        "file": "make-table/mt-picked.jpg",
+        "alt": "右下のNext",
+        "box": [
+          [
+            1727,
+            887,
+            56,
+            36
+          ]
+        ],
+        "crop": [
+          932,
+          812,
+          880,
+          140
+        ]
+      }
+    },
+    {
+      "do": "「Display Name」に、画面に出す名前を入れます。",
+      "short": "列の名前を付ける",
+      "note": "「Display Name」が見えないときは、表を右に動かします。始めから入っている名前は、消してから入れます。`allocation_id` と `sort_no` は、後で隠すので、そのままで構いません。",
+      "shot": {
+        "file": "make-table/mt-names.jpg",
+        "alt": "Display Nameを日本語にしたところ",
+        "box": [
+          [
+            1614,
+            194,
+            90,
+            184
+          ]
+        ],
+        "crop": [
+          832,
+          12,
+          970,
+          400
+        ]
+      }
+    },
+    {
+      "do": "右下の「Finish」を押します。",
+      "short": "設定を終える",
+      "shot": {
+        "file": "make-table/mt-names.jpg",
+        "alt": "右下のFinish",
+        "box": [
+          [
+            1719,
+            887,
+            64,
+            36
+          ]
+        ],
+        "crop": [
+          932,
+          812,
+          880,
+          140
+        ]
+      }
+    },
+    {
+      "do": "「Created successfully」と出たら、「Done」を押します。",
+      "short": "終わりを確かめる",
+      "check": "6行の表が出ます。",
+      "shot": {
+        "file": "make-table/mt-done1.jpg",
+        "alt": "取り込みが終わり、Doneが押せるようになったところ",
+        "box": [
+          [
+            1086,
+            580,
+            62,
+            34
+          ]
+        ],
+        "crop": [
+          592,
+          342,
+          640,
+          300
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "title": "「Display Name」に入れる名前",
+      "head": [
+        "列",
+        "画面に出す名前"
+      ],
+      "rows": [
+        [
+          "`org_name`",
+          "子会社"
+        ],
+        [
+          "`segment_name`",
+          "事業"
+        ],
+        [
+          "`allocation_pct`",
+          "配賦率"
+        ],
+        [
+          "`basis`",
+          "分け方"
+        ]
+      ]
+    }
+  ],
+  "result": "データベースの表が、画面で直せるシートになりました。"
+}

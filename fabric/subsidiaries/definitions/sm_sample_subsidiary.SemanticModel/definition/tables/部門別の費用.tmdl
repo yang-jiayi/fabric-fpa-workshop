@@ -1,0 +1,26 @@
+table '部門別の費用'
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column 'month'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'amount_mil'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: amount_mil
+
+	partition '部門別の費用' = entity
+		mode: directLake
+		source
+			entityName: dept_cost
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

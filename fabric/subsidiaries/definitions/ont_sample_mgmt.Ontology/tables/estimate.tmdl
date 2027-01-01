@@ -1,0 +1,36 @@
+table estimate
+
+	column estimate_id
+		dataType: string
+		sourceColumn: estimate_id
+
+	column org_id
+		dataType: string
+		sourceColumn: org_id
+
+	column org_name
+		dataType: string
+		sourceColumn: org_name
+
+	column period
+		dataType: string
+		sourceColumn: period
+
+	column account_id
+		dataType: string
+		sourceColumn: account_id
+
+	column account_name
+		dataType: string
+		sourceColumn: account_name
+
+	column amount_mil_jpy
+		dataType: double
+		sourceColumn: amount_mil_jpy
+
+	partition estimate = entity
+		mode: directLake
+		source
+			entityName: estimate
+			schemaName: onto
+			expressionSource: DatabaseQuery

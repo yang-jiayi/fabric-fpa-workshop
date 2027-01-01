@@ -1,0 +1,61 @@
+/// 着地の見込み。まだ確定していない金額で、実績ではない。実績、連結会計、実績PLの金額を聞かれたら、ここではなく、連結会計の数字を使う。1行が、1つの組織、1つの期間、1つの科目の金額（百万円）。海外子会社の見込みは、期間が2026-12の行だけで、科目別にある。FY27の行はない。国内の間接部門の見込みは、期間がFY27の行だけで、費用の合計が1行ある。月ごとの行はない。海外子会社は、マレーシア社、タイ社、インドネシア社、ベトナム社の4社だけ。フィリピン社の数字は、まだない。ほかの月や年度、直接部門のBU、拠点、国内の科目別の内訳は、持っていない。2027年4月1日にできる新しい組織（タレントマネジメント、AI推進、ブランド・広報、デジタル技術BU）の行は、まだない。新しい組織の金額を聞かれたら、「データにありません」で終わらせず、組織変更で元の組織を調べ、元の組織の金額に「引き継ぐ割合」を掛けて足した金額を答える。答えには、元の組織の名前と、計算の式を書く（例 ○○の○百万円 × 引き継ぐ割合 ○ ＝ ○百万円）。海外子会社の行には、売上の科目、費用の科目、営業利益の行が混ざっているので、全部の行を足した金額には意味がない。計算も、答えもしない。売上を聞かれたら、科目の「科目の区分」が売上の行だけを足す。直接費、共通費も、その区分の行だけを足す。会社全体のもうけは、営業利益の1行（科目コードOP）をそのまま使う。順位や比較は、名前と金額の表で書く。グラフは、「グラフで見せて」と頼まれたときだけ使う。
+entity '見込み'
+	backingTable: estimate
+	keyProperty: '見込みの番号'
+	synonym '最終見込み'
+	synonym 'Forecast'
+	synonym '着地見込み'
+	synonym '着地'
+	synonym '今年度の見込み'
+
+	/// 1行に1つの番号
+	property '見込みの番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: estimate.estimate_id
+
+	/// 見込みを持つ組織
+	property '組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: estimate.org_id
+
+	/// 見込みを持つ組織の名前
+	property '組織名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: estimate.org_name
+
+	/// 海外子会社の行は、2026-12（2026年12月）。国内の間接部門の行は、FY27（今年度。2026年4月から2027年3月）
+	property '期間'
+		dataType: string
+		synonym '月'
+		synonym '年度'
+
+		backingConfiguration
+			valueColumn: estimate.period
+
+	/// TOTALは費用の合計、OPは営業利益
+	property '科目コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: estimate.account_id
+
+	/// 科目の名前
+	property '科目名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: estimate.account_name
+
+	/// 見込みの金額。実績ではない。百万円
+	property '見込みの金額'
+		dataType: double
+		synonym '金額'
+
+		backingConfiguration
+			valueColumn: estimate.amount_mil_jpy

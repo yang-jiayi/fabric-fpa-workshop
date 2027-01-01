@@ -1,0 +1,3 @@
+/// すべての部門と拠点が見える
+role '経営管理'
+	modelPermission: read

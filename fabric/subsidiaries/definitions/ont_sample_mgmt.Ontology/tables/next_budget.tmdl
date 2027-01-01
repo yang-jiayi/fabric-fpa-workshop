@@ -1,0 +1,28 @@
+table next_budget
+
+	column budget_id
+		dataType: string
+		sourceColumn: budget_id
+
+	column org_id
+		dataType: string
+		sourceColumn: org_id
+
+	column org_name
+		dataType: string
+		sourceColumn: org_name
+
+	column fiscal_year
+		dataType: string
+		sourceColumn: fiscal_year
+
+	column amount_mil_jpy
+		dataType: double
+		sourceColumn: amount_mil_jpy
+
+	partition next_budget = entity
+		mode: directLake
+		source
+			entityName: next_budget
+			schemaName: onto
+			expressionSource: DatabaseQuery

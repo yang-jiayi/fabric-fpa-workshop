@@ -1,0 +1,7 @@
+# どのPCで取り出しても、改行をLFにそろえる
+* text=auto eol=lf
+
+# スクリプトで作った大きいHTML。差分と、言語の集計に入れない
+docs/build-guide/index.html linguist-generated
+docs/step-guide/workshop-step-guide.html linguist-generated
+docs/step-guide/workshop-step-guide-facilitator.html linguist-generated

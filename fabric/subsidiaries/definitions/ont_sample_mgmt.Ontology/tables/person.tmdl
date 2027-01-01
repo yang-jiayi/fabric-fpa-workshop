@@ -1,0 +1,28 @@
+table person
+
+	column person_id
+		dataType: string
+		sourceColumn: person_id
+
+	column person_name
+		dataType: string
+		sourceColumn: person_name
+
+	column title
+		dataType: string
+		sourceColumn: title
+
+	column org_id
+		dataType: string
+		sourceColumn: org_id
+
+	column org_name
+		dataType: string
+		sourceColumn: org_name
+
+	partition person = entity
+		mode: directLake
+		source
+			entityName: person
+			schemaName: onto
+			expressionSource: DatabaseQuery

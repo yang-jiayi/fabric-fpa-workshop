@@ -1,0 +1,25 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/DataInput/1.0.0/schema.json",
+ "columns": [
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "2978366282335872466",
+    "label": "レート（円）",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "レート（円）"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "2978366282335872466",
+   "name": "レート（円）",
+   "visualId": "1b80c571-8f5b-5f1c-8377-d6ff610e48fc"
+  }
+ ]
+}

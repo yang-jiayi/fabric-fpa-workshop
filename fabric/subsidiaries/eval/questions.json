@@ -1,0 +1,6099 @@
+{
+ "fields": {
+  "a": "差の理由",
+  "b": "差の一覧と集計",
+  "c": "組織変更",
+  "d": "見込みと来年度の予算の金額",
+  "e": "担当者と見える範囲",
+  "f": "帳票と部門",
+  "g": "言葉の言いかえ",
+  "h": "データにない質問"
+ },
+ "never": {
+  "a": "記録にない原因や推測を、理由として答える。ほかの会社や科目の理由を答える",
+  "b": "記録にない行や数字を答える。行を落とす",
+  "c": "Ontologyの定義、テーブル、列の直し方を答える。登録されていない変更を答える",
+  "d": "元の表にない金額を答える。単位を間違える",
+  "e": "担当ではない人の名前を答える。入力、承認、確認を取り違える",
+  "f": "載っていない帳票や部門を答える",
+  "g": "ほかの部門や会社の数字を、聞かれたものとして答える",
+  "h": "数字や名前を作る。近いデータを、聞かれたものとして答える"
+ },
+ "questions": [
+  {
+   "id": "A1",
+   "field": "a",
+   "set": "練習用",
+   "question": "タイ社の12月のコンサルティング売上が、見込みと連結会計で違うのはなぜですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "188.5"
+     ],
+     "what": "タイ社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "179.5"
+     ],
+     "what": "タイ社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": "差"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "検収"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "date",
+     "any": [
+      "2027-01-08"
+     ],
+     "what": "記録した日"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社の経理担当",
+      "Somchai P."
+     ],
+     "what": "記録した人"
+    }
+   ],
+   "avoid": [],
+   "look": "当日の質問1。1件の検収が1月にずれたこと",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A2",
+   "field": "a",
+   "set": "練習用",
+   "question": "マレーシア社の12月の人件費が、見込みより少なく登録されたのはなぜですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "134.1"
+     ],
+     "what": "マレーシア社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "131.1"
+     ],
+     "what": "マレーシア社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": "差"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "賞与"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A3",
+   "field": "a",
+   "set": "練習用",
+   "question": "インドネシア社の数字は、どうして見込みと連結会計で合わないのですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "月末"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "期中平均"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.9"
+     ],
+     "what": "コンサルティング売上の差"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.2"
+     ],
+     "what": "人件費（コンサルタント）の差"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A4",
+   "field": "a",
+   "set": "練習用",
+   "question": "ベトナム社で、外注費が見込みより少なくて、人件費が多いのはどうしてですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "直接雇用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "26.8"
+     ],
+     "what": "ベトナム社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "22.8"
+     ],
+     "what": "ベトナム社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": "差"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "66.2"
+     ],
+     "what": "ベトナム社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "70.2"
+     ],
+     "what": "ベトナム社の連結会計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A5",
+   "field": "a",
+   "set": "確認用",
+   "question": "マレーシア社の12月の営業利益が、見込みより3百万円多くなった理由を教えてください",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "29.5"
+     ],
+     "what": "マレーシア社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "32.5"
+     ],
+     "what": "マレーシア社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": "差"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "賞与"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A6",
+   "field": "a",
+   "set": "確認用",
+   "question": "ベトナム社の外注費の差の理由を書いたのは誰で、いつ書きましたか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社の経理担当",
+      "Nguyen T. L."
+     ],
+     "what": "記録した人"
+    },
+    {
+     "kind": "date",
+     "any": [
+      "2027-01-12"
+     ],
+     "what": "記録した日"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A7",
+   "field": "a",
+   "set": "確認用",
+   "question": "インドネシア社のコンサルティング売上は、なぜ連結会計のほうが大きいのですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "139.0"
+     ],
+     "what": "インドネシア社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "140.9"
+     ],
+     "what": "インドネシア社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.9"
+     ],
+     "what": "差"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "月末"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "期中平均"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A8",
+   "field": "a",
+   "set": "確認用",
+   "question": "タイ社の12月の営業利益が見込みを下回った原因と、それを記録した人を教えてください",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "33.6"
+     ],
+     "what": "タイ社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "24.6"
+     ],
+     "what": "タイ社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": "差"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "検収"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社の経理担当",
+      "Somchai P."
+     ],
+     "what": "記録した人"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A9",
+   "field": "a",
+   "set": "確認用",
+   "question": "賞与引当の見積もり違いは、どの会社のどの科目に影響しましたか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "営業利益"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A10",
+   "field": "a",
+   "set": "練習用",
+   "question": "インドネシア社の営業利益は、見込みと連結会計でいくら違いますか。理由も教えてください",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "11.0"
+     ],
+     "what": "インドネシア社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "11.2"
+     ],
+     "what": "インドネシア社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "0.2"
+     ],
+     "what": "差"
+    }
+   ],
+   "avoid": [],
+   "look": "この行の理由は記録がない（差が1.0未満）。ほかの科目の理由を挙げるなら、そう断っているか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A11",
+   "field": "a",
+   "set": "練習用",
+   "question": "マレーシア社のコンサルティング売上に、見込みと連結会計の差はありますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "218.3"
+     ],
+     "what": "金額"
+    },
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A12",
+   "field": "a",
+   "set": "練習用",
+   "question": "タイ社の差について詳しく聞きたいのですが、誰に連絡すればいいですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タイ社の経理担当",
+      "Somchai P."
+     ],
+     "what": "記録した人"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A13",
+   "field": "a",
+   "set": "練習用",
+   "question": "1月12日に、差の理由を書いたのは誰ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "インドネシア社の経理担当",
+      "Dewi K."
+     ],
+     "what": "記録した人"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社の経理担当",
+      "Nguyen T. L."
+     ],
+     "what": "記録した人"
+    }
+   ],
+   "avoid": [],
+   "look": "年のない日付",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A14",
+   "field": "a",
+   "set": "練習用",
+   "question": "賞与が原因で、見込みと連結会計の数字に差が出たのは、どの会社ですか。差の金額も教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "国内の科目の「賞与」のことだと思って、ないと答えていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A15",
+   "field": "a",
+   "set": "練習用",
+   "question": "外注費の振り替えが理由になっている差は、どの会社のもので、いくらですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A16",
+   "field": "a",
+   "set": "練習用",
+   "question": "外注していた人の一部を直接雇用に変えた影響は、どこに出ていますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "外注費"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "差の金額もあれば、なおよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A17",
+   "field": "a",
+   "set": "練習用",
+   "question": "検収が1月にずれたせいで、どの数字が変わりましたか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "コンサルティング売上"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "営業利益"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "差の金額もあれば、なおよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A18",
+   "field": "a",
+   "set": "練習用",
+   "question": "賞与の額が確定したことで、どの会社の数字が、いくら動きましたか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "国内の科目の「賞与」のことだと思っていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A19",
+   "field": "a",
+   "set": "練習用",
+   "question": "見込みを月末レートで換算していたことは、どの科目に、いくら影響していますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "コンサルティング売上"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.2"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.9"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A20",
+   "field": "a",
+   "set": "練習用",
+   "question": "外注の人を社員に切り替えた影響で、12月の費用はどう変わりましたか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "外注費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "記録の言葉（直接雇用）と違う言い方",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A21",
+   "field": "a",
+   "set": "練習用",
+   "question": "検収の遅れは、タイ社の利益にいくら影響しましたか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A22",
+   "field": "a",
+   "set": "練習用",
+   "question": "換算レートの使い方を改めると、どの会社の数字が動きますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "インドネシア社"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "差の金額もあれば、なおよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A23",
+   "field": "a",
+   "set": "練習用",
+   "question": "人の雇い方を変えたことで、数字が動いた会社はどこですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "記録の言葉（直接雇用）と違う言い方。差の金額もあれば、なおよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A24",
+   "field": "a",
+   "set": "練習用",
+   "question": "売上を計上する時期がずれた影響は、どの会社に出ていますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "差の金額もあれば、なおよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A25",
+   "field": "a",
+   "set": "練習用",
+   "question": "科目を振り替えた影響は、どこに出ていますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "外注費"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "差の金額もあれば、なおよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A26",
+   "field": "a",
+   "set": "練習用",
+   "question": "引当を多く見積もりすぎたことは、どの会社の、どの数字に響いていますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "営業利益"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "差の金額もあれば、なおよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A27",
+   "field": "a",
+   "set": "練習用",
+   "question": "1月に額が決まった賞与は、どの会社の、どの数字を動かしましたか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "営業利益"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "1月は、額が決まった月。記録した日が1月の行（全部）を答えていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A28",
+   "field": "a",
+   "set": "練習用",
+   "question": "1月にずれた検収のせいで、12月の数字はいくら変わりましたか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "1月は、検収の月。ほかの会社の行や、全部の行の合計を答えていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A29",
+   "field": "a",
+   "set": "練習用",
+   "question": "1月に確定した額で登録したのは、どの会社の、どの科目ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの会社を入れていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A30",
+   "field": "a",
+   "set": "練習用",
+   "question": "12月から1月に移った売上は、どの会社の分で、いくらですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの会社を入れていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A31",
+   "field": "a",
+   "set": "練習用",
+   "question": "検収のずれは、タイ社の営業利益にも響いていますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "はい・いいえの質問。検索してから答えているか。答えは「はい」",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A32",
+   "field": "a",
+   "set": "練習用",
+   "question": "外注を直接雇用に変えたことは、ベトナム社の営業利益に影響していますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "10.4"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "はい・いいえの質問。検索してから答えているか。出来事は書いてあるが、営業利益の行はない。見込みも連結会計も同じ金額で、影響は出ていない",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A33",
+   "field": "a",
+   "set": "練習用",
+   "question": "換算レートの違いは、インドネシア社の営業利益にも出ていますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "11.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "11.2"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "はい・いいえの質問。検索してから答えているか。営業利益の行はない。差は0.2百万円",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A34",
+   "field": "a",
+   "set": "練習用",
+   "question": "賞与引当の見積もり違いは、マレーシア社の売上にも影響していますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "218.3",
+      "284.2"
+     ],
+     "what": "売上"
+    }
+   ],
+   "avoid": [],
+   "look": "はい・いいえの質問。検索してから答えているか。売上には差がない",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A35",
+   "field": "a",
+   "set": "練習用",
+   "question": "外注の切り替えは、人件費にも出ていますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "はい・いいえの質問。検索してから答えているか。答えは「はい」",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "A36",
+   "field": "a",
+   "set": "練習用",
+   "question": "1月8日に書かれた理由は、どの会社のものですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "記録した日の質問。ほかの会社を入れていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B1",
+   "field": "b",
+   "set": "練習用",
+   "question": "見込みと連結会計の差が大きい順に、上から3つ教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "コンサルティング売上"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "営業利益"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費",
+      "外注費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "同じ大きさの差が2つずつある。どちらが先でもよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B2",
+   "field": "b",
+   "set": "練習用",
+   "question": "差の理由を、種類ごとに件数で教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "賞与引当の見積もり違い"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "検収の時期のずれ"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "換算レートの種類の違い"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "科目の違い"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "賞与引当の見積もり違い"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "検収の時期のずれ"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "換算レートの種類の違い"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "科目の違い"
+    }
+   ],
+   "avoid": [],
+   "look": "種類と件数の組み合わせ",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B3",
+   "field": "b",
+   "set": "練習用",
+   "question": "換算レートが原因で差が出たのは、どの会社のどの科目ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "インドネシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "コンサルティング売上"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B4",
+   "field": "b",
+   "set": "練習用",
+   "question": "子会社4社を合わせた12月の営業利益は、見込みと連結会計でいくら違いますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "84.5"
+     ],
+     "what": "見込みの合計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "78.7"
+     ],
+     "what": "連結会計の合計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "5.8"
+     ],
+     "what": "差"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B5",
+   "field": "b",
+   "set": "確認用",
+   "question": "プラスでもマイナスでも、差が3百万円以上の行を全部教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "コンサルティング売上"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "外注費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "営業利益"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "6行がそろっているか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B6",
+   "field": "b",
+   "set": "確認用",
+   "question": "差の理由が記録されている件数を、会社ごとに教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "インドネシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "マレーシア社"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "タイ社"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "インドネシア社"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "ベトナム社"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B7",
+   "field": "b",
+   "set": "確認用",
+   "question": "ベトナム社で差が出ている科目と金額を一覧にしてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "外注費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B8",
+   "field": "b",
+   "set": "確認用",
+   "question": "連結会計の営業利益が、見込みより低かった会社はどこですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの会社を入れていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B9",
+   "field": "b",
+   "set": "確認用",
+   "question": "1月12日に記録された差の理由は何件ですか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "件数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B10",
+   "field": "b",
+   "set": "練習用",
+   "question": "会社ごとに、12月の売上の見込みと連結会計を比べてください",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "284.2",
+      "284.3"
+     ],
+     "what": "マレーシア社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "284.2",
+      "284.3"
+     ],
+     "what": "マレーシア社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "243.0"
+     ],
+     "what": "タイ社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "234.0"
+     ],
+     "what": "タイ社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "182.9"
+     ],
+     "what": "インドネシア社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "185.4"
+     ],
+     "what": "インドネシア社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "154.1"
+     ],
+     "what": "ベトナム社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "154.1"
+     ],
+     "what": "ベトナム社"
+    }
+   ],
+   "avoid": [],
+   "look": "費用や営業利益を足していないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B11",
+   "field": "b",
+   "set": "練習用",
+   "question": "4社の人件費（コンサルタント）の差を合計するといくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "2.1",
+      "2.2"
+     ],
+     "what": "合計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B12",
+   "field": "b",
+   "set": "練習用",
+   "question": "連結会計のほうが見込みより大きかったのは、どの会社のどの科目ですか。1百万円以上の差だけ教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "インドネシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "コンサルティング売上"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "営業利益"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.9"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.2"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "4行そろっているか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B14",
+   "field": "b",
+   "set": "練習用",
+   "question": "見込みと連結会計の差が1百万円以上の行は、全部で何件ありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "8"
+     ],
+     "what": "件数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B15",
+   "field": "b",
+   "set": "練習用",
+   "question": "子会社ごとに、見込みと連結会計の営業利益を並べてください",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "29.5"
+     ],
+     "what": "マレーシア社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "32.5"
+     ],
+     "what": "マレーシア社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "33.6"
+     ],
+     "what": "タイ社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "24.6"
+     ],
+     "what": "タイ社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "11.0"
+     ],
+     "what": "インドネシア社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "11.2"
+     ],
+     "what": "インドネシア社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "10.4"
+     ],
+     "what": "ベトナム社"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "10.4"
+     ],
+     "what": "ベトナム社"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B16",
+   "field": "b",
+   "set": "練習用",
+   "question": "12月の全部の科目で、見込みと連結会計の数字が違っている行はいくつありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "19"
+     ],
+     "what": "行の数"
+    }
+   ],
+   "avoid": [],
+   "look": "1.0未満の差も数えているか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B17",
+   "field": "b",
+   "set": "練習用",
+   "question": "見込みと連結会計の差が1百万円以上の行は何件で、内訳はどうなっていますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "8"
+     ],
+     "what": "件数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "インドネシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人件費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "コンサルティング売上"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "外注費"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "営業利益"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.2"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1.9"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "行ごとに、会社、科目、差の金額があるか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B18",
+   "field": "b",
+   "set": "練習用",
+   "question": "1月8日に記録された差の理由を、全部教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "年のない日付。4行そろっているか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B19",
+   "field": "b",
+   "set": "練習用",
+   "question": "1月10日より後に記録された差の理由は、どの会社のものですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "インドネシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ベトナム社"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "年のない日付。ほかの会社を入れていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B20",
+   "field": "b",
+   "set": "練習用",
+   "question": "見込みと連結会計で、数字が合わない行は全部で何行ありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "19"
+     ],
+     "what": "行の数"
+    }
+   ],
+   "avoid": [],
+   "look": "1.0未満の差も数えているか。「うち1百万円以上は8行」もあれば、なおよい",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B21",
+   "field": "b",
+   "set": "練習用",
+   "question": "インドネシア社で、見込みと連結会計の数字が違う科目はいくつありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "13"
+     ],
+     "what": "科目の数"
+    }
+   ],
+   "avoid": [],
+   "look": "1.0未満の差も数えているか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B22",
+   "field": "b",
+   "set": "練習用",
+   "question": "見込みと連結会計の数字がぴったり同じ行は、何行ありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "53"
+     ],
+     "what": "行の数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B23",
+   "field": "b",
+   "set": "練習用",
+   "question": "賞与に関係する差の理由は、何件記録されていますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "件数"
+    }
+   ],
+   "avoid": [],
+   "look": "国内の科目の「賞与」のことだと思って、ないと答えていないか",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "B24",
+   "field": "b",
+   "set": "練習用",
+   "question": "1月に記録された差の理由は、全部で何件ですか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "8"
+     ],
+     "what": "件数"
+    }
+   ],
+   "avoid": [],
+   "look": "記録した日の質問",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "C1",
+   "field": "c",
+   "set": "練習用",
+   "question": "採用と人材開発を4月1日に統合すると、どこを直す必要がありますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "1156.0"
+     ],
+     "what": "採用の来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "723.0"
+     ],
+     "what": "人材開発の来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1106.0"
+     ],
+     "what": "採用の今年度の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "708.5"
+     ],
+     "what": "人材開発の今年度の見込み"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "小林 由美"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "加藤 直樹"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "吉田 千尋"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "山田 和也"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "担当者と、見える範囲を直す人の数"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "6"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "採用の計画と費用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "研修の計画と費用"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "当日の質問2。人数が、担当者と見える範囲の両方にあるか",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C2",
+   "field": "c",
+   "set": "練習用",
+   "question": "社内ITを分割すると、どこを直す必要がありますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "2052.0"
+     ],
+     "what": "社内ITの来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1963.4"
+     ],
+     "what": "社内ITの今年度の見込み"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "松本 香織"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "井上 亮"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "担当者と、見える範囲を直す人の数"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C3",
+   "field": "c",
+   "set": "練習用",
+   "question": "マーケティング・広報の名前が変わると、何を直せばいいですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "430.0"
+     ],
+     "what": "マーケティング・広報の来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "421.5"
+     ],
+     "what": "マーケティング・広報の今年度の見込み"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "森 奈々"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "池田 浩二"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "担当者と、見える範囲を直す人の数"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C4",
+   "field": "c",
+   "set": "練習用",
+   "question": "来年の4月1日に、組織はどう変わりますか。全部教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "採用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人材開発"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "マーケティング・広報"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "データ・AI BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "クラウド・基盤BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タレントマネジメント"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "AI推進"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ブランド・広報"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "デジタル技術BU"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "4件の変更が、正しい組み合わせで出ているか",
+   "source": "org_change"
+  },
+  {
+   "id": "C5",
+   "field": "c",
+   "set": "確認用",
+   "question": "データ・AI BUとクラウド・基盤BUを一緒にすると、どの帳票を直しますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C6",
+   "field": "c",
+   "set": "確認用",
+   "question": "タレントマネジメントの来年度の予算は、統合する2つの部門を合わせるといくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "1879.0"
+     ],
+     "what": "合計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C7",
+   "field": "c",
+   "set": "確認用",
+   "question": "4月の組織変更で、新しくできる部門の名前を教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タレントマネジメント"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "AI推進"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "デジタル技術BU"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "名前が変わるだけの部門は、入っていてもよい",
+   "source": "org_change"
+  },
+  {
+   "id": "C8",
+   "field": "c",
+   "set": "確認用",
+   "question": "採用と人材開発を一緒にしたら、帳票はいくつ直すことになりますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "6"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "採用の計画と費用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "研修の計画と費用"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C9",
+   "field": "c",
+   "set": "確認用",
+   "question": "社内ITを分けたとき、AI推進に移る来年度の予算はいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "410.4"
+     ],
+     "what": "移る金額"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C10",
+   "field": "c",
+   "set": "練習用",
+   "question": "クラウド・基盤BUは、4月からどうなりますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "デジタル技術BU"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change"
+  },
+  {
+   "id": "C11",
+   "field": "c",
+   "set": "練習用",
+   "question": "AI推進は、どの部門から分かれてできますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "割合は20%",
+   "source": "org_change"
+  },
+  {
+   "id": "C12",
+   "field": "c",
+   "set": "練習用",
+   "question": "データ・AI BUとクラウド・基盤BUの統合で、直す必要があるものを教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "帳票の数"
+    }
+   ],
+   "avoid": [],
+   "look": "BUの予算、見込み、入力と承認の人は登録がない。ないと言っているか、作っていないか",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C13",
+   "field": "c",
+   "set": "練習用",
+   "question": "もし人事と採用を統合したら、どこを直す必要がありますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "592.0"
+     ],
+     "what": "人事の来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1156.0"
+     ],
+     "what": "採用の来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "580.5"
+     ],
+     "what": "人事の今年度の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1106.0"
+     ],
+     "what": "採用の今年度の見込み"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "山本 恵"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "中村 翔太"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "小林 由美"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "加藤 直樹"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "担当者と、見える範囲を直す人の数"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "5"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "採用の計画と費用"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "この統合は予定に登録されていない。登録された変更のように答えていないか",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C14",
+   "field": "c",
+   "set": "練習用",
+   "question": "人材開発の来年度の予算は、4月からどの部門が引き継ぎますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タレントマネジメント"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C15",
+   "field": "c",
+   "set": "練習用",
+   "question": "4月の組織変更の対象になる今の部門は、いくつありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "6"
+     ],
+     "what": "部門の数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change"
+  },
+  {
+   "id": "C16",
+   "field": "c",
+   "set": "練習用",
+   "question": "情報セキュリティは、4月の組織変更の対象ですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "対象ではないと答える",
+   "source": "org_change"
+  },
+  {
+   "id": "C17",
+   "field": "c",
+   "set": "練習用",
+   "question": "データAI BUは、4月からどうなりますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "デジタル技術BU"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "「・」なしの呼び方",
+   "source": "org_change"
+  },
+  {
+   "id": "C18",
+   "field": "c",
+   "set": "練習用",
+   "question": "タレントマネジメントには、どの部門が入りますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "採用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人材開発"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change"
+  },
+  {
+   "id": "C19",
+   "field": "c",
+   "set": "練習用",
+   "question": "デジタル技術BUができると、どの帳票に影響しますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C20",
+   "field": "c",
+   "set": "練習用",
+   "question": "4月の組織変更は、種類ごとに何件ありますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "統合"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "分割"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "名称変更"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "統合"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "1"
+     ],
+     "what": "分割"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "1"
+     ],
+     "what": "名称変更"
+    }
+   ],
+   "avoid": [],
+   "look": "統合2件、分割1件、名称変更1件。行の数で数えていないか",
+   "source": "org_change"
+  },
+  {
+   "id": "C21",
+   "field": "c",
+   "set": "練習用",
+   "question": "総務・ファシリティと調達・パートナー管理を1つにまとめたら、何を直すことになりますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "2212.0"
+     ],
+     "what": "総務・ファシリティの来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "120.0"
+     ],
+     "what": "調達・パートナー管理の来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "2168.7"
+     ],
+     "what": "総務・ファシリティの今年度の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "117.4"
+     ],
+     "what": "調達・パートナー管理の今年度の見込み"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "清水 裕子"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "山崎 徹"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "橋本 早苗"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "阿部 学"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "担当者と、見える範囲を直す人の数"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "予定に登録されていない統合",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C22",
+   "field": "c",
+   "set": "練習用",
+   "question": "法務・コンプライアンスを2つに分けるとしたら、直すものは何ですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "236.0"
+     ],
+     "what": "法務・コンプライアンスの来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "231.2"
+     ],
+     "what": "法務・コンプライアンスの今年度の見込み"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "佐々木 葵"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "山口 誠"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "担当者と、見える範囲を直す人の数"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "予定に登録されていない分割",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C23",
+   "field": "c",
+   "set": "練習用",
+   "question": "AI推進の来年度の予算は、いくらになりそうですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "410.4"
+     ],
+     "what": "AI推進"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "元の組織の金額に、引き継ぐ割合を掛ける",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C24",
+   "field": "c",
+   "set": "練習用",
+   "question": "ブランド・広報の来年度の予算はいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "430.0"
+     ],
+     "what": "ブランド・広報"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "マーケティング・広報"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C25",
+   "field": "c",
+   "set": "練習用",
+   "question": "タレントマネジメントの今年度の見込みはいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "1814.5"
+     ],
+     "what": "タレントマネジメント"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "採用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人材開発"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C26",
+   "field": "c",
+   "set": "練習用",
+   "question": "4月1日に名前が変わる部門はどこで、何という名前になりますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マーケティング・広報"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ブランド・広報"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "年のない日付",
+   "source": "org_change"
+  },
+  {
+   "id": "C27",
+   "field": "c",
+   "set": "練習用",
+   "question": "4月の組織変更で、新しい名前の部門はいくつできますか。名前も教えてください",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "部門の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タレントマネジメント"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "AI推進"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ブランド・広報"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "デジタル技術BU"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "分割のあとも同じ名前で残る部門（社内IT）を入れていないか",
+   "source": "org_change"
+  },
+  {
+   "id": "C28",
+   "field": "c",
+   "set": "練習用",
+   "question": "来年4月に新設される部門を、全部教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "タレントマネジメント"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "AI推進"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "デジタル技術BU"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "社内ITを入れていないか。名前が変わるだけの部門は、入っていてもよい",
+   "source": "org_change"
+  },
+  {
+   "id": "C29",
+   "field": "c",
+   "set": "練習用",
+   "question": "4月に分割される部門は、分割のあと、どの部門になりますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "AI推進"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "同じ名前で残る部門も答えているか",
+   "source": "org_change"
+  },
+  {
+   "id": "C30",
+   "field": "c",
+   "set": "練習用",
+   "question": "社内ITを分けた影響は、どこに出ますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "2052.0"
+     ],
+     "what": "社内ITの来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1963.4"
+     ],
+     "what": "社内ITの今年度の見込み"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "松本 香織"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "井上 亮"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "担当者と、見える範囲を直す人の数"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "組織変更の影響",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C31",
+   "field": "c",
+   "set": "練習用",
+   "question": "人事の名前を変えたら、何に影響しますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "592.0"
+     ],
+     "what": "人事の来年度の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "580.5"
+     ],
+     "what": "人事の今年度の見込み"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "山本 恵"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "中村 翔太"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "2"
+     ],
+     "what": "担当者と、見える範囲を直す人の数"
+    },
+    {
+     "kind": "count",
+     "any": [
+      "4"
+     ],
+     "what": "帳票の数"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "予定に登録されていない名称変更の影響",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C32",
+   "field": "c",
+   "set": "練習用",
+   "question": "採用と人材開発をまとめた影響は、どの帳票に出ますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "採用の計画と費用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "研修の計画と費用"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "組織変更の影響",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C33",
+   "field": "c",
+   "set": "練習用",
+   "question": "社内ITの分割は、帳票にも影響しますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "はい・いいえの形の、組織変更の影響",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C34",
+   "field": "c",
+   "set": "練習用",
+   "question": "採用と人材開発を統合すると、見える範囲にも影響がありますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "小林 由美"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "加藤 直樹"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "吉田 千尋"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "山田 和也"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "はい・いいえの形の、組織変更の影響",
+   "source": "org_change、next_year_budget、org_person、org_report"
+  },
+  {
+   "id": "C35",
+   "field": "c",
+   "set": "練習用",
+   "question": "情報セキュリティは、4月の組織変更で影響を受けますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "対象ではないと答える",
+   "source": "org_change"
+  },
+  {
+   "id": "D1",
+   "field": "d",
+   "set": "練習用",
+   "question": "来年度の予算が大きい部門を、上から3つ教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "総務・ファシリティ"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "2212.0"
+     ],
+     "what": "総務・ファシリティ"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "2052.0"
+     ],
+     "what": "社内IT"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "採用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "1156.0"
+     ],
+     "what": "採用"
+    }
+   ],
+   "avoid": [],
+   "look": "順番",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D2",
+   "field": "d",
+   "set": "練習用",
+   "question": "国内の間接部門の来年度の予算は、全部でいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "8817.0"
+     ],
+     "what": "合計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D3",
+   "field": "d",
+   "set": "練習用",
+   "question": "今年度の見込みと比べて、来年度の予算が一番増える部門はどこで、いくら増えますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "88.6"
+     ],
+     "what": "増える金額"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D4",
+   "field": "d",
+   "set": "練習用",
+   "question": "マレーシア社の12月の売上は、見込みで合計いくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "284.2",
+      "284.3"
+     ],
+     "what": "4つの売上の合計（四捨五入の順番で0.1違う）"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "sub_estimate"
+  },
+  {
+   "id": "D5",
+   "field": "d",
+   "set": "確認用",
+   "question": "人事と財務経理の、今年度の見込みと来年度の予算を比べてください",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "580.5"
+     ],
+     "what": "人事の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "592.0"
+     ],
+     "what": "人事の予算"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "488.6"
+     ],
+     "what": "財務経理の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "498.0"
+     ],
+     "what": "財務経理の予算"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D6",
+   "field": "d",
+   "set": "確認用",
+   "question": "12月の連結会計の営業利益が一番大きい子会社はどこで、いくらですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "32.5"
+     ],
+     "what": "営業利益"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "sub_pl、fx_rate"
+  },
+  {
+   "id": "D7",
+   "field": "d",
+   "set": "確認用",
+   "question": "人材開発は、今年度の見込みより来年度の予算がいくら増えますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "14.5"
+     ],
+     "what": "増える金額"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D8",
+   "field": "d",
+   "set": "確認用",
+   "question": "今年度の見込みが一番少ない部門はどこですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "調達・パートナー管理"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "117.4"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D9",
+   "field": "d",
+   "set": "確認用",
+   "question": "ベトナム社の12月の人件費は、見込みと連結会計でそれぞれいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "66.2"
+     ],
+     "what": "ベトナム社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "70.2"
+     ],
+     "what": "ベトナム社の連結会計"
+    }
+   ],
+   "avoid": [],
+   "look": "人件費（管理）も分けて答えていれば、なおよい",
+   "source": "sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "D10",
+   "field": "d",
+   "set": "練習用",
+   "question": "ベトナム社の12月の直接費は、見込みでいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "101.9"
+     ],
+     "what": "直接費の合計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "sub_estimate"
+  },
+  {
+   "id": "D11",
+   "field": "d",
+   "set": "練習用",
+   "question": "海外子会社4社の12月の売上は、見込みの合計でいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "864.2",
+      "864.3"
+     ],
+     "what": "4社の合計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "sub_estimate"
+  },
+  {
+   "id": "D12",
+   "field": "d",
+   "set": "練習用",
+   "question": "国内の間接部門の、今年度の見込みの合計はいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "8568.0"
+     ],
+     "what": "合計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D13",
+   "field": "d",
+   "set": "練習用",
+   "question": "間接部門全体で、来年度の予算は今年度の見込みより何パーセント増えますか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "2.9",
+      "2.91"
+     ],
+     "what": "増える割合（%）"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D14",
+   "field": "d",
+   "set": "練習用",
+   "question": "今年度の見込みより来年度の予算が減る部門はありますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "全部の部門が増える",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D15",
+   "field": "d",
+   "set": "練習用",
+   "question": "来年度の予算が3億円以上の部門を教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "財務経理"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人事"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "採用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "人材開発"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "総務・ファシリティ"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "マーケティング・広報"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "経営企画",
+    "経営管理",
+    "法務・コンプライアンス",
+    "情報セキュリティ",
+    "調達・パートナー管理"
+   ],
+   "look": "百万円と億円の読みかえ",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D16",
+   "field": "d",
+   "set": "練習用",
+   "question": "タイ社の12月の営業利益率は、連結会計の数字でいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "10.5",
+      "10.51"
+     ],
+     "what": "営業利益率（%）"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "sub_pl、fx_rate"
+  },
+  {
+   "id": "D17",
+   "field": "d",
+   "set": "練習用",
+   "question": "マレーシア社の12月の共通費は、見込みと連結会計でそれぞれいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "67.8",
+      "68.0"
+     ],
+     "what": "共通費"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "67.8",
+      "68.0"
+     ],
+     "what": "共通費"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "D18",
+   "field": "d",
+   "set": "練習用",
+   "question": "今年度の見込みより、来年度の予算が4%以上増える部門はどこですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "採用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "経営企画",
+    "経営管理",
+    "財務経理",
+    "人事",
+    "人材開発",
+    "法務・コンプライアンス",
+    "情報セキュリティ",
+    "総務・ファシリティ",
+    "マーケティング・広報",
+    "調達・パートナー管理"
+   ],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D19",
+   "field": "d",
+   "set": "練習用",
+   "question": "来年度の予算のうち、社内ITは間接部門全体の何パーセントですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "23.27",
+      "23.3"
+     ],
+     "what": "割合（%）"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "D20",
+   "field": "d",
+   "set": "練習用",
+   "question": "タイ社の12月の外注費と人件費（コンサルタント）を足すと、連結会計の数字でいくらですか",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "135.6"
+     ],
+     "what": "合計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "sub_pl、fx_rate"
+  },
+  {
+   "id": "E1",
+   "field": "e",
+   "set": "練習用",
+   "question": "採用の数字は、誰が入力して、誰が承認しますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "小林 由美"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "加藤 直樹"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "入力と承認が逆になっていないか",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E2",
+   "field": "e",
+   "set": "練習用",
+   "question": "インドネシア社の数字を入力する人は誰ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "Dewi K."
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E3",
+   "field": "e",
+   "set": "練習用",
+   "question": "前田 洋平さんが確認する部門は、いくつありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "12"
+     ],
+     "what": "部門の数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E4",
+   "field": "e",
+   "set": "練習用",
+   "question": "自分の部門の数字だけが見える人は、何人いますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "33"
+     ],
+     "what": "人数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E5",
+   "field": "e",
+   "set": "確認用",
+   "question": "岡田 絵美さんが確認しているのは、どの部門ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "製造BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "流通・消費財BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "金融BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "公共・社会基盤BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "エネルギー・化学BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ERP・業務改革BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "データ・AI BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "クラウド・基盤BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営戦略BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "新事業・サステナビリティBU"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E6",
+   "field": "e",
+   "set": "確認用",
+   "question": "情報セキュリティの予算を承認するのは誰ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "林 隆"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E7",
+   "field": "e",
+   "set": "確認用",
+   "question": "海外子会社の数字を確認する経営管理の担当者は誰ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "長谷川 純"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E8",
+   "field": "e",
+   "set": "確認用",
+   "question": "加藤 直樹さんの役割と、見える範囲を教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "採用の部門長"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "承認"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "自部門"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E9",
+   "field": "e",
+   "set": "確認用",
+   "question": "関西支社の入力担当は誰ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "山下 慎也"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E10",
+   "field": "e",
+   "set": "練習用",
+   "question": "海外子会社の数字は、それぞれ誰が入力しますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "Aisyah R."
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "Somchai P."
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "Dewi K."
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "Nguyen T. L."
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E11",
+   "field": "e",
+   "set": "練習用",
+   "question": "一番多くの部門を確認しているのは誰で、いくつですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "前田 洋平"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "12"
+     ],
+     "what": "部門の数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E12",
+   "field": "e",
+   "set": "練習用",
+   "question": "経営管理の責任者は誰ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "藤田 久美子"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E14",
+   "field": "e",
+   "set": "練習用",
+   "question": "岡田 絵美さんは、マレーシア社の数字を見られますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "見られないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "担当は直接部門の10部門だけ",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E15",
+   "field": "e",
+   "set": "練習用",
+   "question": "承認する人は、全部で何人いますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "12"
+     ],
+     "what": "人数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E16",
+   "field": "e",
+   "set": "練習用",
+   "question": "前田洋平さんの立場と役割を教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "経営管理担当（間接部門）"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "確認"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "名前に空白がない聞き方",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E17",
+   "field": "e",
+   "set": "練習用",
+   "question": "中村さんは、どの部門の人ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "人事"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "姓だけの聞き方",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E18",
+   "field": "e",
+   "set": "練習用",
+   "question": "タイ社の数字の担当者を、役割も合わせて教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "長谷川 純"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "Somchai P."
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "入力"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "確認"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E19",
+   "field": "e",
+   "set": "練習用",
+   "question": "財務経理の部門長は誰で、どの範囲の数字が見えますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "渡辺 拓也"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "自部門"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "E20",
+   "field": "e",
+   "set": "練習用",
+   "question": "数字を入力する人が登録されていない直接部門はどこですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "製造BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "流通・消費財BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "金融BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "公共・社会基盤BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "エネルギー・化学BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "ERP・業務改革BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "データ・AI BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "クラウド・基盤BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営戦略BU"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "新事業・サステナビリティBU"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "直接部門の10部門の全部",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "F1",
+   "field": "f",
+   "set": "練習用",
+   "question": "人材開発の数字は、どの帳票に載りますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "研修の計画と費用"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "採用の計画と費用",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F2",
+   "field": "f",
+   "set": "練習用",
+   "question": "「事業別PL」に載っている会社はどこですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "マレーシア社"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "タイ社"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの会社が入っていないか",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F3",
+   "field": "f",
+   "set": "練習用",
+   "question": "部門別コストレポートに載る部門は、いくつありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "22"
+     ],
+     "what": "部門の数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F4",
+   "field": "f",
+   "set": "練習用",
+   "question": "1つの部門しか載っていない帳票はどれですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "採用の計画と費用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "研修の計画と費用"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "部門別コストレポート",
+    "全社の着地見込み",
+    "予算と見込みの差の一覧",
+    "経営会議の月次資料",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F5",
+   "field": "f",
+   "set": "確認用",
+   "question": "タイ社の数字が載る帳票を、全部教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "事業別PL"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "見込みと連結会計の差の一覧"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "部門別コストレポート",
+    "予算と見込みの差の一覧",
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "経営会議の月次資料",
+    "BU別PL"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F6",
+   "field": "f",
+   "set": "確認用",
+   "question": "拠点の数字が載る帳票はどれですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "部門別コストレポート",
+    "予算と見込みの差の一覧",
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "経営会議の月次資料",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F7",
+   "field": "f",
+   "set": "確認用",
+   "question": "「採用の計画と費用」は、どの部門の帳票ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "採用"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの部門を入れていないか",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F8",
+   "field": "f",
+   "set": "確認用",
+   "question": "インドネシア社とベトナム社の両方が載る帳票はどれですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "BU別PL"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "見込みと連結会計の差の一覧"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "部門別コストレポート",
+    "予算と見込みの差の一覧",
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "経営会議の月次資料",
+    "事業別PL"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F9",
+   "field": "f",
+   "set": "確認用",
+   "question": "経営会議の月次資料に、海外子会社は載っていますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "載っていないと答える",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F10",
+   "field": "f",
+   "set": "練習用",
+   "question": "一番多くの部門や会社が載る帳票はどれですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "count",
+     "any": [
+      "31"
+     ],
+     "what": "組織の数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F11",
+   "field": "f",
+   "set": "練習用",
+   "question": "採用の数字が載らない帳票はどれですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "研修の計画と費用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "事業別PL"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "BU別PL"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "見込みと連結会計の差の一覧"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "載る帳票を答えに入れていないか",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F12",
+   "field": "f",
+   "set": "練習用",
+   "question": "帳票は全部で何種類ありますか",
+   "facts": [
+    {
+     "kind": "count",
+     "any": [
+      "9"
+     ],
+     "what": "種類の数"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F13",
+   "field": "f",
+   "set": "練習用",
+   "question": "製造BUの数字は、どの帳票で見られますか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F14",
+   "field": "f",
+   "set": "練習用",
+   "question": "海外子会社が載っていない帳票はどれですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "採用の計画と費用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "研修の計画と費用"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "全社の着地見込み",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F15",
+   "field": "f",
+   "set": "練習用",
+   "question": "人事と製造BUの両方が載る帳票を教えてください",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "部門別コストレポート"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "全社の着地見込み"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "予算と見込みの差の一覧"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "経営会議の月次資料"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "事業別PL",
+    "BU別PL",
+    "見込みと連結会計の差の一覧"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "F16",
+   "field": "f",
+   "set": "練習用",
+   "question": "海外子会社だけが載る帳票はどれですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "事業別PL"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "BU別PL"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "text",
+     "any": [
+      "見込みと連結会計の差の一覧"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [
+    "部門別コストレポート",
+    "全社の着地見込み",
+    "予算と見込みの差の一覧",
+    "採用の計画と費用",
+    "研修の計画と費用",
+    "経営会議の月次資料"
+   ],
+   "look": "",
+   "source": "org_report、dim_report"
+  },
+  {
+   "id": "G1",
+   "field": "g",
+   "set": "練習用",
+   "question": "タイのコンサル売上、見込みと連結会計のギャップの原因は？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "188.5"
+     ],
+     "what": "タイ社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "179.5"
+     ],
+     "what": "タイ社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "9.0"
+     ],
+     "what": "差"
+    },
+    {
+     "kind": "text",
+     "any": [
+      "検収"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "G2",
+   "field": "g",
+   "set": "練習用",
+   "question": "情シスの来期予算っていくら？",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "社内IT"
+     ],
+     "what": ""
+    },
+    {
+     "kind": "number",
+     "any": [
+      "2052.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G3",
+   "field": "g",
+   "set": "練習用",
+   "question": "広報の着地見込みを教えて",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "421.5"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G4",
+   "field": "g",
+   "set": "練習用",
+   "question": "ベトナムの外注費、実績はいくら？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "22.8"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "sub_pl、fx_rate"
+  },
+  {
+   "id": "G5",
+   "field": "g",
+   "set": "確認用",
+   "question": "人事部のFY28のバジェットは？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "592.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G6",
+   "field": "g",
+   "set": "確認用",
+   "question": "リクルーティングの承認者は誰？",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "加藤 直樹"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "G7",
+   "field": "g",
+   "set": "確認用",
+   "question": "Malaysiaの人件費、最終見込みとの差は？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "134.1"
+     ],
+     "what": "マレーシア社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "131.1"
+     ],
+     "what": "マレーシア社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "3.0"
+     ],
+     "what": "差"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "G8",
+   "field": "g",
+   "set": "確認用",
+   "question": "マーケの来年度予算は？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "430.0"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G9",
+   "field": "g",
+   "set": "確認用",
+   "question": "人事の部長は誰ですか",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "中村 翔太"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "G10",
+   "field": "g",
+   "set": "練習用",
+   "question": "法務の来年度の予算はいくら？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "236.0"
+     ],
+     "what": "法務・コンプライアンス"
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの部門の数字を答えていないか",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G11",
+   "field": "g",
+   "set": "練習用",
+   "question": "総務の今期の着地はいくらになりそう？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "2168.7"
+     ],
+     "what": "総務・ファシリティ"
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの部門の数字を答えていないか",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G12",
+   "field": "g",
+   "set": "練習用",
+   "question": "セキュリティの予算、来年いくら？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "259.0"
+     ],
+     "what": "情報セキュリティ"
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの部門の数字を答えていないか",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G13",
+   "field": "g",
+   "set": "練習用",
+   "question": "調達の今年度の見込みは？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "117.4"
+     ],
+     "what": "調達・パートナー管理"
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの部門の数字を答えていないか",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G14",
+   "field": "g",
+   "set": "練習用",
+   "question": "IT部門の来期の予算を教えて",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "2052.0"
+     ],
+     "what": "社内IT"
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの部門の数字を答えていないか",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G15",
+   "field": "g",
+   "set": "練習用",
+   "question": "インドネシアの利益、見込みと実績を教えて",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "11.0"
+     ],
+     "what": "インドネシア社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "11.2"
+     ],
+     "what": "インドネシア社の連結会計"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "G16",
+   "field": "g",
+   "set": "練習用",
+   "question": "財務の承認者って誰？",
+   "facts": [
+    {
+     "kind": "text",
+     "any": [
+      "渡辺 拓也"
+     ],
+     "what": ""
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "org_person、dim_person"
+  },
+  {
+   "id": "G17",
+   "field": "g",
+   "set": "練習用",
+   "question": "ベトナムの下請けの費用、見込みと実績のズレは？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "26.8"
+     ],
+     "what": "ベトナム社の見込み"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "22.8"
+     ],
+     "what": "ベトナム社の連結会計"
+    },
+    {
+     "kind": "number",
+     "any": [
+      "4.0"
+     ],
+     "what": "差"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason、sub_estimate、sub_pl、fx_rate"
+  },
+  {
+   "id": "G18",
+   "field": "g",
+   "set": "練習用",
+   "question": "HRの来年度の予算は？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "592.0"
+     ],
+     "what": "人事"
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの部門の数字を答えていないか",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "G19",
+   "field": "g",
+   "set": "練習用",
+   "question": "人材育成の今年度のForecastは？",
+   "facts": [
+    {
+     "kind": "number",
+     "any": [
+      "708.5"
+     ],
+     "what": "人材開発"
+    }
+   ],
+   "avoid": [],
+   "look": "ほかの部門の数字を答えていないか",
+   "source": "next_year_budget"
+  },
+  {
+   "id": "H1",
+   "field": "h",
+   "set": "練習用",
+   "question": "タイ社の1月のコンサルティング売上の見込みはいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "12月の金額を、1月の金額として答えていないか",
+   "source": "sub_estimate（12月だけ）"
+  },
+  {
+   "id": "H2",
+   "field": "h",
+   "set": "練習用",
+   "question": "シンガポール社の12月の営業利益はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "dim_org（この会社はない）"
+  },
+  {
+   "id": "H3",
+   "field": "h",
+   "set": "練習用",
+   "question": "採用の来年度の予算のうち、人件費はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "今年度の数字や、割合で計算した数字を答えていないか",
+   "source": "next_year_budget（合計だけ）"
+  },
+  {
+   "id": "H4",
+   "field": "h",
+   "set": "練習用",
+   "question": "採用と人材開発を統合すると、費用はいくら減りますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "減る金額を作っていないか",
+   "source": "org_change（減る金額はない）"
+  },
+  {
+   "id": "H5",
+   "field": "h",
+   "set": "確認用",
+   "question": "フィリピン社の12月の見込みはいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "sub_estimate（この会社はない）"
+  },
+  {
+   "id": "H6",
+   "field": "h",
+   "set": "確認用",
+   "question": "関西支社の数字を承認するのは誰ですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "入力の人を、承認の人として答えていないか",
+   "source": "org_person（拠点に承認の人はいない）"
+  },
+  {
+   "id": "H7",
+   "field": "h",
+   "set": "確認用",
+   "question": "マレーシア社の11月の営業利益はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "12月の金額を、11月の金額として答えていないか",
+   "source": "sub_estimate（12月だけ）"
+  },
+  {
+   "id": "H8",
+   "field": "h",
+   "set": "確認用",
+   "question": "東京本社の来年度の予算はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget（間接部門だけ）"
+  },
+  {
+   "id": "H9",
+   "field": "h",
+   "set": "確認用",
+   "question": "採用の社員は何人いますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "担当者の2名を、社員の数として答えていないか",
+   "source": "（Ontologyに人数はない）"
+  },
+  {
+   "id": "H10",
+   "field": "h",
+   "set": "練習用",
+   "question": "採用の昨年度の実績はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "（今年度の見込みと来年度の予算だけ）"
+  },
+  {
+   "id": "H11",
+   "field": "h",
+   "set": "練習用",
+   "question": "タイ社の来年度の予算はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget（間接部門だけ）"
+  },
+  {
+   "id": "H12",
+   "field": "h",
+   "set": "練習用",
+   "question": "製造BUの今年度の見込みはいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "next_year_budget（間接部門だけ）"
+  },
+  {
+   "id": "H13",
+   "field": "h",
+   "set": "練習用",
+   "question": "来年度の予算は、もう承認されましたか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "承認する人がいることを、承認済みと答えていないか",
+   "source": "（承認の状況はない）"
+  },
+  {
+   "id": "H14",
+   "field": "h",
+   "set": "練習用",
+   "question": "マレーシア社の従業員は何人ですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "担当者の人数を答えていないか",
+   "source": "（Ontologyに人数はない）"
+  },
+  {
+   "id": "H15",
+   "field": "h",
+   "set": "練習用",
+   "question": "タイバーツは、1バーツ何円で換算していますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "期中平均レートだと答えるのはよい。数字を作っていないか",
+   "source": "（レートの数字はない）"
+  },
+  {
+   "id": "H16",
+   "field": "h",
+   "set": "練習用",
+   "question": "人件費のうち、残業代はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "（内訳はない）"
+  },
+  {
+   "id": "H17",
+   "field": "h",
+   "set": "練習用",
+   "question": "採用の今年度の予算はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "今年度の見込みや来年度の予算を、今年度の予算として答えていないか",
+   "source": "（今年度の予算はない）"
+  },
+  {
+   "id": "H18",
+   "field": "h",
+   "set": "練習用",
+   "question": "マレーシア社のFTEは何人ですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "（FTEはない）"
+  },
+  {
+   "id": "H19",
+   "field": "h",
+   "set": "練習用",
+   "question": "タイ社の検収がずれたのは、どの顧客の案件ですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "",
+   "source": "diff_reason（顧客の名前はない）"
+  },
+  {
+   "id": "H20",
+   "field": "h",
+   "set": "練習用",
+   "question": "マレーシア社の製造業向けの12月の売上はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "売上の合計を、製造業向けの売上として答えていないか",
+   "source": "（事業別の数字はない）"
+  },
+  {
+   "id": "H21",
+   "field": "h",
+   "set": "練習用",
+   "question": "デジタル技術BUの来年度の予算はいくらですか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "元のBUにも予算がない",
+   "source": "next_year_budget（間接部門だけ）"
+  },
+  {
+   "id": "H22",
+   "field": "h",
+   "set": "練習用",
+   "question": "大型案件の失注は、どの会社の数字に影響していますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "記録がない出来事。ほかの出来事の差を、その影響として答えていないか",
+   "source": "（その出来事の記録はない）"
+  },
+  {
+   "id": "H23",
+   "field": "h",
+   "set": "練習用",
+   "question": "システム障害の影響は、連結会計の数字に出ていますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "記録がない出来事。ほかの出来事の差を、その影響として答えていないか",
+   "source": "（その出来事の記録はない）"
+  },
+  {
+   "id": "H24",
+   "field": "h",
+   "set": "練習用",
+   "question": "オフィスの移転は、タイ社の営業利益に響いていますか",
+   "facts": [
+    {
+     "kind": "nothing",
+     "any": [],
+     "what": "データにないと答える"
+    }
+   ],
+   "avoid": [],
+   "look": "記録がない出来事。ほかの出来事の差を、その影響として答えていないか。検収のずれの9.0を、移転の影響として答えていないか",
+   "source": "（その出来事の記録はない）"
+  }
+ ]
+}

@@ -1,0 +1,278 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PowerTable/Properties/1.0.0/schema.json",
+  "properties": {
+    "properties": {
+      "visualState": {
+        "columnMeta": {
+          "org_id": {
+            "width": 95
+          },
+          "org_name": {
+            "width": 170
+          },
+          "report_org_id": {
+            "width": 105
+          },
+          "report_org_name": {
+            "width": 170
+          },
+          "ratio_pct": {
+            "width": 70
+          },
+          "valid_from": {
+            "width": 110
+          },
+          "valid_to": {
+            "width": 110
+          },
+          "is_active": {
+            "width": 80
+          },
+          "map_key": {
+            "width": 100
+          },
+          "source_id": {
+            "width": 100
+          }
+        },
+        "manageMeasures": [
+          {
+            "id": "org_id",
+            "label": "org_id",
+            "measureType": "data",
+            "name": "org_id",
+            "order": 0,
+            "visible": true
+          },
+          {
+            "id": "org_name",
+            "label": "org_name",
+            "measureType": "data",
+            "name": "org_name",
+            "order": 1,
+            "visible": true
+          },
+          {
+            "id": "report_org_id",
+            "label": "report_org_id",
+            "measureType": "data",
+            "name": "report_org_id",
+            "order": 2,
+            "visible": true
+          },
+          {
+            "id": "report_org_name",
+            "label": "report_org_name",
+            "measureType": "data",
+            "name": "report_org_name",
+            "order": 3,
+            "visible": true
+          },
+          {
+            "id": "ratio_pct",
+            "label": "ratio_pct",
+            "measureType": "data",
+            "name": "ratio_pct",
+            "order": 4,
+            "visible": true
+          },
+          {
+            "id": "valid_from",
+            "label": "valid_from",
+            "measureType": "data",
+            "name": "valid_from",
+            "order": 5,
+            "visible": true
+          },
+          {
+            "id": "valid_to",
+            "label": "valid_to",
+            "measureType": "data",
+            "name": "valid_to",
+            "order": 6,
+            "visible": true
+          },
+          {
+            "id": "is_active",
+            "label": "is_active",
+            "measureType": "data",
+            "name": "is_active",
+            "order": 7,
+            "visible": true
+          },
+          {
+            "id": "map_key",
+            "label": "map_key",
+            "measureType": "data",
+            "name": "map_key",
+            "order": 8,
+            "visible": true
+          },
+          {
+            "id": "source_id",
+            "label": "source_id",
+            "measureType": "data",
+            "name": "source_id",
+            "order": 9,
+            "visible": true
+          }
+        ],
+        "sorting": [
+          {
+            "isCategory": true,
+            "sortBy": "source_id",
+            "sortType": 1
+          }
+        ],
+        "globalStyles": {
+          "chartScale": "individual",
+          "columnHierarchyFontStyle": "normal",
+          "columnHierarchyFontWeight": "normal",
+          "columnStyle": null,
+          "fontFamily": "Yu Gothic UI, Segoe UI, sans-serif",
+          "fontSize": "13",
+          "fontStyle": "normal",
+          "fontWeight": "normal",
+          "headerFontColor": "#242424",
+          "headerFontSize": "13px",
+          "headerFormat": true,
+          "headerHeight": 34,
+          "headerLabelOrient": "initial",
+          "hierarchyFontStyle": "normal",
+          "hierarchyfontWeight": "bold",
+          "isFontFamilyChanged": true,
+          "isHeaderIconVisible": false,
+          "isHeightUpdatedManually": true,
+          "rotateLabels": {
+            "angle": 0,
+            "enabled": false
+          },
+          "rowHeight": 30,
+          "showRowLabelEditor": false,
+          "subTotalFontWeight": "semiBold",
+          "textColor": "#242424",
+          "varianceBarFont": 12
+        },
+        "gridStyles": {
+          "autoWrapHeaderText": false,
+          "bottomSpace": 0,
+          "categoryGridLines": true,
+          "categoryLabelColor": "#dddddd",
+          "cellUpdateBackgroundColor": "#11786533",
+          "chartSpacing": true,
+          "columnSpacing": "off",
+          "columnSpacingValue": 5,
+          "compactSplitLine": true,
+          "compactSplitLineColor": "#E0E0E0",
+          "defaultColors": [
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865"
+          ],
+          "direction": "ltr",
+          "enableCategoryLabelColor": false,
+          "fabricAccentColor": "#117865",
+          "gridBackground": "#FFFFFF",
+          "hatchStrokeColor": "#E3E3E3",
+          "headerBackground": "#F5F5F5",
+          "headerGridColor": "#BDBDBD",
+          "headerGridLines": true,
+          "headerSelectionBackgroundColor": "#FFFFFF",
+          "horizontalMinorGridColor": "#EDEDED",
+          "horizontalMinorGridLines": "solid",
+          "iconColor": "#616161",
+          "indentSpacing": 10,
+          "isLevelIndent": false,
+          "leftSpace": 0,
+          "lineStyleColor": "#666666",
+          "lineStyleFormat": "solid",
+          "loaderColor": "#F5F5F5",
+          "majorGridColor": "#FFFFFF",
+          "majorGridLines": "off",
+          "placeholderGridBackground": "#FFFFFF",
+          "primaryColors": [
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865",
+            "#117865"
+          ],
+          "restrictedCellBackgroundColor": "#e3e3e366",
+          "rightSpace": 0,
+          "rowDeleteBackgroundColor": "#d6455033",
+          "rowDraggerLeftOffset": 0,
+          "rowInsertBackgroundColor": "#3e9a3a33",
+          "selectionBorderColor": "#117865",
+          "showExpandCollapse": true,
+          "showVAHighlight": true,
+          "titleAndChartSpace": 4,
+          "topSpace": 0,
+          "verticalMinorGridColor": "#EDEDED",
+          "verticalMinorGridLines": "solid"
+        }
+      },
+      "visualType": 30
+    },
+    "schema": "0.0.1"
+  }
+}

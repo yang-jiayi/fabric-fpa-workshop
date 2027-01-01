@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PowerTable/Settings/1.0.0/schema.json",
+  "sourceSettings": [
+    {
+      "name": "SCD",
+      "recordGuid": "7f3ffd68-c446-52c8-8d0f-84bc274976ab",
+      "settings": {
+        "config": {
+          "businessKey": "source_id",
+          "identifierKeys": {
+            "activeFlag": "is_active",
+            "allowEditStartDate": true,
+            "effectiveDate": "",
+            "startDate": "valid_from",
+            "endDate": "valid_to",
+            "endDateDefaultValue": "9999-12-31"
+          },
+          "selectedColumns": [
+            "report_org_id",
+            "report_org_name",
+            "ratio_pct"
+          ]
+        },
+        "enabled": true,
+        "type": 2
+      },
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2"
+    },
+    {
+      "name": "COMMENT_SETTINGS",
+      "recordGuid": "009bde86-1467-5d1b-af91-b3cce99eb0ef",
+      "settings": {
+        "displayComment": true,
+        "notification": false,
+        "rowLevelComments": false,
+        "toggleAddonColumns": false
+      },
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2"
+    },
+    {
+      "name": "ROW_ADD",
+      "recordGuid": "9d0a1f7a-3e33-5690-a616-b6a4f1d1b009",
+      "settings": {
+        "enabled": true
+      },
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "filters": [
+        {
+          "filter": {},
+          "filterType": 1,
+          "name": "all_users",
+          "recordGuid": "c8beb2f8-b5c6-51b7-bd8f-2053482d5c2b"
+        }
+      ]
+    },
+    {
+      "name": "ROW_UPDATE",
+      "recordGuid": "0c350379-d481-5ee0-9ca8-cbe7bf34e1c3",
+      "settings": {
+        "enabled": true
+      },
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "filters": [
+        {
+          "filter": {},
+          "filterType": 1,
+          "name": "all_users",
+          "recordGuid": "16b9cabd-dac3-5e5e-b8bc-ba295527d203"
+        }
+      ]
+    },
+    {
+      "name": "ROW_DELETE",
+      "recordGuid": "1e5a5f41-8cf1-5751-b720-d94d6e9882b4",
+      "settings": {
+        "enabled": false
+      },
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2"
+    }
+  ]
+}

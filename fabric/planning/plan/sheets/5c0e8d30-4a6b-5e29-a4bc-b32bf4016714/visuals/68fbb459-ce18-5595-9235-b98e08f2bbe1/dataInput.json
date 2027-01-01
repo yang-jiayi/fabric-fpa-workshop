@@ -1,0 +1,444 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/DataInput/1.0.0/schema.json",
+ "columns": [
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "6861038584860322713",
+    "label": "現地_売上_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_売上_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "6861038584860322713",
+   "name": "現地_売上_実績",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "4341075067833021910",
+    "label": "現地_売上_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_売上_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "4341075067833021910",
+   "name": "現地_売上_前回",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "6987930403255670519",
+    "label": "現地_売上_今回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_売上_今回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "6987930403255670519",
+   "name": "現地_売上_今回",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "7109269707699450508",
+    "label": "現地_直接費_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_直接費_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "7109269707699450508",
+   "name": "現地_直接費_実績",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "7868103232144738288",
+    "label": "現地_直接費_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_直接費_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "7868103232144738288",
+   "name": "現地_直接費_前回",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "4788514117383281730",
+    "label": "現地_直接費_今回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_直接費_今回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "4788514117383281730",
+   "name": "現地_直接費_今回",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "10349087882055146742",
+    "label": "現地_共通費_実績",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_共通費_実績"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "10349087882055146742",
+   "name": "現地_共通費_実績",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "235526846573949367",
+    "label": "現地_共通費_前回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_共通費_前回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "235526846573949367",
+   "name": "現地_共通費_前回",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "9477078280683095563",
+    "label": "現地_共通費_今回",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "現地_共通費_今回"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "9477078280683095563",
+   "name": "現地_共通費_今回",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "10068823251718706948",
+    "label": "換算レート（円）",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "換算レート（円）"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "10068823251718706948",
+   "name": "換算レート（円）",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": null,
+    "id": "9005652966420494276",
+    "label": "金額の単位",
+    "measure_type": {
+     "Native": {
+      "measure_role": "ACMeasure"
+     }
+    },
+    "name": "金額の単位"
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "9005652966420494276",
+   "name": "金額の単位",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "10449390934374248959",
+    "label": "売上",
+    "measure_type": {
+     "Forecast": {
+      "auto_close_forecast_settings": null,
+      "bound_to_filter_context": true,
+      "closed_period_config": {
+       "method": {
+        "LinkToMeasure": "6861038584860322713"
+       }
+      },
+      "closed_period_till": "2026-11-30T00:00:00.000Z",
+      "disable_write_access": false,
+      "edit_config": {
+       "aggregate_total": null,
+       "allow_input": "ReadAndEdit",
+       "number_column_metadata": {
+        "default_value": null,
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       },
+       "on_change_formula": null
+      },
+      "forecast_allowed_user_permissions": true,
+      "forecast_period": {
+       "end": "2027-03-31T00:00:00.000Z",
+       "end_utc": 1806451200,
+       "start": "2026-04-01T00:00:00.000Z",
+       "start_utc": 1774969200
+      },
+      "forecast_value_display": "Actual",
+      "forecast_version": 1,
+      "open_period_config": {
+       "method": {
+        "DataInput": {
+         "Measure": "4341075067833021910"
+        }
+       }
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "10449390934374248959",
+   "name": "売上",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "3530290060881492668",
+    "label": "直接費",
+    "measure_type": {
+     "Forecast": {
+      "auto_close_forecast_settings": null,
+      "bound_to_filter_context": true,
+      "closed_period_config": {
+       "method": {
+        "LinkToMeasure": "7109269707699450508"
+       }
+      },
+      "closed_period_till": "2026-11-30T00:00:00.000Z",
+      "disable_write_access": false,
+      "edit_config": {
+       "aggregate_total": null,
+       "allow_input": "ReadAndEdit",
+       "number_column_metadata": {
+        "default_value": null,
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       },
+       "on_change_formula": null
+      },
+      "forecast_allowed_user_permissions": true,
+      "forecast_period": {
+       "end": "2027-03-31T00:00:00.000Z",
+       "end_utc": 1806451200,
+       "start": "2026-04-01T00:00:00.000Z",
+       "start_utc": 1774969200
+      },
+      "forecast_value_display": "Actual",
+      "forecast_version": 1,
+      "open_period_config": {
+       "method": {
+        "DataInput": {
+         "Measure": "7868103232144738288"
+        }
+       }
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "3530290060881492668",
+   "name": "直接費",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 10,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "8870518885459992431",
+    "label": "共通費",
+    "measure_type": {
+     "Forecast": {
+      "auto_close_forecast_settings": null,
+      "bound_to_filter_context": true,
+      "closed_period_config": {
+       "method": {
+        "LinkToMeasure": "10349087882055146742"
+       }
+      },
+      "closed_period_till": "2026-11-30T00:00:00.000Z",
+      "disable_write_access": false,
+      "edit_config": {
+       "aggregate_total": null,
+       "allow_input": "ReadAndEdit",
+       "number_column_metadata": {
+        "default_value": null,
+        "distribute_parent_value_to_children": true,
+        "max_value": null,
+        "min_value": null
+       },
+       "on_change_formula": null
+      },
+      "forecast_allowed_user_permissions": true,
+      "forecast_period": {
+       "end": "2027-03-31T00:00:00.000Z",
+       "end_utc": 1806451200,
+       "start": "2026-04-01T00:00:00.000Z",
+       "start_utc": 1774969200
+      },
+      "forecast_value_display": "Actual",
+      "forecast_version": 1,
+      "open_period_config": {
+       "method": {
+        "DataInput": {
+         "Measure": "235526846573949367"
+        }
+       }
+      }
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "8870518885459992431",
+   "name": "共通費",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "3074372513409895347",
+    "label": "利益",
+    "measure_type": {
+     "Formula": {
+      "formula": "M_10449390934374248959 - M_3530290060881492668 - M_8870518885459992431"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "3074372513409895347",
+   "name": "利益",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "1118226955544355753",
+    "label": "売上（百万円）",
+    "measure_type": {
+     "Formula": {
+      "formula": "M_10449390934374248959 * M_10068823251718706948 * M_9005652966420494276 / 1000000"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "1118226955544355753",
+   "name": "売上（百万円）",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  },
+  {
+   "boundToFilterContext": 20,
+   "columnMeta": {
+    "data_type": "Number",
+    "description": "",
+    "id": "13172480880998288625",
+    "label": "利益（百万円）",
+    "measure_type": {
+     "Formula": {
+      "formula": "M_3074372513409895347 * M_10068823251718706948 * M_9005652966420494276 / 1000000"
+     }
+    }
+   },
+   "dataInputType": 6,
+   "description": null,
+   "measureGuid": "13172480880998288625",
+   "name": "利益（百万円）",
+   "visualId": "68fbb459-ce18-5595-9235-b98e08f2bbe1"
+  }
+ ]
+}

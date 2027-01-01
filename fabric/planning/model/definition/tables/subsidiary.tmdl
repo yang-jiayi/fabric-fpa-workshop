@@ -1,0 +1,45 @@
+/// 子会社の実績、予算、見込み。現地通貨
+table '子会社の数字'
+	isHidden
+	lineageTag: a47b3202-8969-5690-b251-0fc40c73074c
+
+	column '版'
+		dataType: string
+		lineageTag: 184cbf4c-2eea-5622-b3ea-d212b3999af8
+		summarizeBy: none
+		sourceColumn: 版
+
+	column '月初日'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f006bb1b-85fb-5d7d-b509-d9f9c16a2891
+		summarizeBy: none
+		sourceColumn: 月初日
+
+	column '組織コード'
+		dataType: string
+		lineageTag: 4222370a-c7ac-5300-9a20-076671fe9141
+		summarizeBy: none
+		sourceColumn: 組織コード
+
+	column '科目コード'
+		dataType: string
+		lineageTag: 870a4d85-70a3-55a9-92d4-c2937716ab03
+		summarizeBy: none
+		sourceColumn: 科目コード
+
+	column '値'
+		dataType: double
+		lineageTag: 7677f069-0b45-5080-90ad-0ac633697d48
+		summarizeBy: none
+		sourceColumn: 値
+
+	partition '子会社の数字' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"版" = _t, #"月初日" = _t, #"組織コード" = _t, #"科目コード" = _t, #"値" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"版", type text}, {"月初日", type date}, {"組織コード", type text}, {"科目コード", type text}, {"値", type number}}, "en-US")
+				in
+				    Typed
+

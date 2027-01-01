@@ -1,0 +1,30 @@
+table '帳票と部門'
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column '載る部門'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: org_name
+
+	column 'report_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: report_id
+
+	column '帳票'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: report_name
+
+	partition '帳票と部門' = entity
+		mode: directLake
+		source
+			entityName: org_report
+			schemaName: onto
+			expressionSource: OneLake_lakehouse

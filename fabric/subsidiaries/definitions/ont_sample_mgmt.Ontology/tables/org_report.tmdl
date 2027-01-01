@@ -1,0 +1,28 @@
+table org_report
+
+	column org_report_id
+		dataType: string
+		sourceColumn: org_report_id
+
+	column org_id
+		dataType: string
+		sourceColumn: org_id
+
+	column org_name
+		dataType: string
+		sourceColumn: org_name
+
+	column report_id
+		dataType: string
+		sourceColumn: report_id
+
+	column report_name
+		dataType: string
+		sourceColumn: report_name
+
+	partition org_report = entity
+		mode: directLake
+		source
+			entityName: org_report
+			schemaName: onto
+			expressionSource: DatabaseQuery

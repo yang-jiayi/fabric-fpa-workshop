@@ -1,0 +1,75 @@
+/// 拠点の年次予算（FY28）。今年度の着地と、1st、2nd、Final。金額は百万円、単価と人件費は1人1か月
+table '来年度の予算'
+	isHidden
+	lineageTag: a4602e44-97d9-5790-932c-be1d6caa168d
+
+	column '版'
+		dataType: string
+		lineageTag: c8a52ce3-56e0-5fa3-bcf4-7a0da333512f
+		summarizeBy: none
+		sourceColumn: 版
+
+	column '月初日'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f08b90e8-f537-5df0-bca0-5ee731f4659c
+		summarizeBy: none
+		sourceColumn: 月初日
+
+	column '組織コード'
+		dataType: string
+		lineageTag: dfd21267-96b1-5fe5-a7da-b97b327c5a55
+		summarizeBy: none
+		sourceColumn: 組織コード
+
+	column '要員数'
+		dataType: double
+		lineageTag: 7b4c1e7f-dd4b-5ff9-8866-22fb3db5f79f
+		summarizeBy: none
+		sourceColumn: 要員数
+
+	column '稼働率'
+		dataType: double
+		lineageTag: af09c2cd-7286-5f2b-870d-5fd4b284f06a
+		summarizeBy: none
+		sourceColumn: 稼働率
+
+	column '単価'
+		dataType: double
+		lineageTag: ed1241e7-c2fd-514f-a196-3a470014bb7e
+		summarizeBy: none
+		sourceColumn: 単価
+
+	column '1人あたり人件費'
+		dataType: double
+		lineageTag: 083f6667-b0f2-54c3-9392-360169e198f9
+		summarizeBy: none
+		sourceColumn: 1人あたり人件費
+
+	column '外注の利益'
+		dataType: double
+		lineageTag: 3318e616-73f1-594a-a9df-1f8155d097e3
+		summarizeBy: none
+		sourceColumn: 外注の利益
+
+	column '利益'
+		dataType: double
+		lineageTag: 68746b3c-50d2-5697-9809-17646ed0d9a6
+		summarizeBy: none
+		sourceColumn: 利益
+
+	column '目標'
+		dataType: double
+		lineageTag: 8656eb54-a409-54a6-99e3-db356d23fc6c
+		summarizeBy: none
+		sourceColumn: 目標
+
+	partition '来年度の予算' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("pZMxTgMxEEXvsnVi2WOvPXMBLgBdlAKJBgmlgQNAyxmgTYkoaIDjQMQ18IxniVeypY1o7Gx29HbmfXuzGb4/Hw/vb4eP/dfDy8/z/eHpdVgNYCGtbVhblx/OL2Rz3o55syYhcYlxQR5phLwn5JfOYQyl1vlhu1qIZ4D3SelJ6DYo3iMDI5dCipFLrQ/L4Z7/c7bACQrcuwpO0noCfucwT7eYzS2S9p14d4aKJAKSofISkdcUTuAyI6rtiIXrooJFMNOD/Ay5kMHu9q6bHOn4ElJOTjrKLEajgB2MMsgxuTZPooqguCKTVGbpVFYgP9ZJtWESDUynSmlponFbJL1hmXmKpg2TEus1DCjS5KjyGUXpm3MAW6XRRol+Uv1BY0UliUIRLwd/0g+7q65+VF8yTUc/SV9H/W1e0R8V19Wfr+rsorRhRT/Oemvqly/86W/DZvqxrz/Ul6GNqvWnvn6ZdNJ/dr27vPlfAGkeQI+4OIKYDNYh9IDLY0Dj6yB6wMVRjIaqMHq4k+PY/gI=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"版" = _t, #"月初日" = _t, #"組織コード" = _t, #"要員数" = _t, #"稼働率" = _t, #"単価" = _t, #"1人あたり人件費" = _t, #"外注の利益" = _t, #"利益" = _t, #"目標" = _t]),
+				    Typed = Table.TransformColumnTypes(Source, {{"版", type text}, {"月初日", type date}, {"組織コード", type text}, {"要員数", type number}, {"稼働率", type number}, {"単価", type number}, {"1人あたり人件費", type number}, {"外注の利益", type number}, {"利益", type number}, {"目標", type number}}, "en-US")
+				in
+				    Typed
+

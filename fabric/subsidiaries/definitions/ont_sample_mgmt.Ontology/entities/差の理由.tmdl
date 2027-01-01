@@ -1,0 +1,126 @@
+/// 仕事の出来事（検収のずれ、賞与、雇用や契約の変更、科目の振り替え、換算など）の影響の記録。どの出来事が、どの子会社の、どの科目の、見込みと連結会計の数字を、いくら違わせたかを、担当者が「理由」に書いたもの。差が、プラスでもマイナスでも1百万円以上の行だけがある。1行が、1つの子会社、1つの科目。差は、見込みから連結会計の数字を引いた金額（百万円）で、マイナスは、連結会計のほうが大きいという意味。なぜ違うか、なぜ合わないかを聞かれたら、ここの行だけで答える。「○○を変えた影響は、どこに出ていますか」「○○のせいで、どの数字が変わりましたか」「○○を改めると、どの会社の数字が動きますか」「○○は、○○にも響いていますか」「○○は、○○に影響していますか」のような、仕事の出来事の影響の質問は、はい・いいえで答える形でも、どれも、データの質問である。聞かれた科目の行がここにないときは、見込みと連結会計の数字で、その科目の差を計算して答える。出来事は、「理由」の文の中にあり、言い方は、質問の言葉と違うことがあるので、検索は、条件を付けずに、次の形にする： SELECT org_name, account_name, estimate_mil_jpy, registered_mil_jpy, diff_mil_jpy, reason, recorded_by, recorded_on FROM onto.diff_reason （改行を入れず、1行で書く）。「理由」を全部読み、その出来事を書いた行を全部選んで、会社、科目、差の金額、理由を答える。1つの出来事が、いくつもの科目に出ることがあるので、1行だけで終わりにしない。ただし、組織の統合、分割、名称変更の影響は、ここではなく、「組織変更で直すもの」で答える。答えは、行ごとに次の形で書いて、○を全部埋める。見込み ○百万円、連結会計 ○百万円、差 ○百万円。理由：○。記録：○年○月○日、○（記録した人）。会社だけを聞かれたら、その会社の行を全部答える。差が1百万円より小さい行は、ここにはない。4社の差の合計、全部の科目の比較、小さい差、ここに行がない科目への影響、「数字が違う行」や「差がある行」の数を聞かれたときだけ、見込みと連結会計の数字を、組織コードと科目コードで結び付けて引く。数字が違う行の数は、1百万円より小さい差の行も入れて数え、「○行。うち1百万円以上は○行」と書く。差の一覧、順位、内訳は、文字の表で、1行ずつ、会社、科目、差の金額を書く。種類ごとの件数だけを、内訳にしない。件数を聞かれたときも、数を本文に書く。グラフは、「グラフで見せて」と頼まれたときだけ使う。
+entity '差の理由'
+	backingTable: diff_reason
+	keyProperty: '理由の番号'
+	synonym '差異の理由'
+	synonym '差異'
+	synonym 'ズレ'
+	synonym 'ギャップ'
+	synonym '原因'
+	synonym 'なぜ違うか'
+	synonym 'Variance reason'
+
+	/// 1行に1つの番号
+	property '理由の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.reason_id
+
+	/// 差が出た子会社
+	property '組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.org_id
+
+	/// 差が出た子会社の名前
+	property '組織名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.org_name
+
+	/// 2026-12（2026年12月）だけ
+	property '月'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.month
+
+	/// 差が出た科目
+	property '科目コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.account_id
+
+	/// 差が出た科目の名前
+	property '科目名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.account_name
+
+	/// 比べた見込み
+	property '見込みの番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.estimate_id
+
+	/// 比べた連結会計の数字
+	property '登録の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.registered_id
+
+	/// 百万円
+	property '見込みの金額'
+		dataType: double
+
+		backingConfiguration
+			valueColumn: diff_reason.estimate_mil_jpy
+
+	/// 百万円
+	property '連結会計の金額'
+		dataType: double
+
+		backingConfiguration
+			valueColumn: diff_reason.registered_mil_jpy
+
+	/// 見込みから連結会計の数字を引いた金額。百万円。プラスもマイナスもある。差の大きさで絞る、並べる、数えるときは、絶対値を使う
+	property '差の金額'
+		dataType: double
+		synonym '差'
+		synonym '差異'
+		synonym '差額'
+
+		backingConfiguration
+			valueColumn: diff_reason.diff_mil_jpy
+
+	/// 担当者が書いた理由。出来事が起きた月や、額が決まった月も、この文の中に書いてある（記録した日とは別）。探すときは、「1月」のような月の言葉ではなく、出来事の言葉（検収、賞与、確定、振り替え、換算など）を使う。月の言葉で探すと、違う出来事の行も混ざる
+	property '理由'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.reason
+
+	/// 検収の時期のずれ、賞与引当の見積もり違い、科目の違い、換算レートの種類の違い、その他
+	property '理由の種類'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.reason_type
+
+	/// 理由を記録した担当者
+	property '記録した人の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.person_id
+
+	/// 理由を記録した担当者の立場。名前は、記録した人の番号で、担当者から探す
+	property '記録した人'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: diff_reason.recorded_by
+
+	/// 理由を記録した日。すべて2027年1月の日付で、時刻はない。「1月5日」のように年がない日付は、2026年ではなく、2027年で探す。この日で絞るのは、「いつ記録したか」「○日に書いた理由」のように、記録のことを聞かれたときだけ。「1月に起きた○○」「1月に決まった○○」の1月は、出来事の月で、この日ではない。項目「理由」の文から、その出来事の言葉で探す
+	property '記録した日'
+		dataType: dateTime
+
+		backingConfiguration
+			valueColumn: diff_reason.recorded_on

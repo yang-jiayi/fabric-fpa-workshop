@@ -1,0 +1,135 @@
+table '連結会計のPL'
+
+	measure '金額の元' = SUM('連結会計のPL'[amount_mil]) + SUM('フィリピン社のPL'[amount_mil])
+		formatString: #,0.0;-#,0.0;0.0
+		isHidden
+
+	measure '共通費の配賦' = ```
+			VAR byrate =
+			    SUMX(
+			        '配賦率',
+			        VAR o = '配賦率'[org_id]
+			        VAR common = CALCULATE([金額の元], REMOVEFILTERS('事業・BU'), KEEPFILTERS('科目'[区分] = "共通費"), KEEPFILTERS(TREATAS({ o }, '子会社'[org_id])))
+			        RETURN common * '配賦率'[allocation_pct] / 100
+			    )
+			RETURN IF(ISFILTERED('事業・BU'), byrate, CALCULATE([金額の元], KEEPFILTERS('科目'[区分] = "共通費")))
+			```
+		formatString: #,0.0;-#,0.0;0.0
+		isHidden
+
+	measure '共通費の配賦（変更前）' = ```
+			VAR byrate =
+			    SUMX(
+			        '事業・BU',
+			        VAR o = '事業・BU'[org_id]
+			        VAR p = '事業・BU'[base_pct]
+			        VAR common = CALCULATE([金額の元], REMOVEFILTERS('事業・BU'), KEEPFILTERS('科目'[区分] = "共通費"), KEEPFILTERS(TREATAS({ o }, '子会社'[org_id])))
+			        RETURN common * p / 100
+			    )
+			RETURN IF(ISFILTERED('事業・BU'), byrate, CALCULATE([金額の元], KEEPFILTERS('科目'[区分] = "共通費")))
+			```
+		formatString: #,0.0;-#,0.0;0.0
+		isHidden
+
+	measure '対応表の空欄' = CALCULATE(COUNTROWS(FILTER('対応表', ISBLANK('対応表'[account_id]) || '対応表'[account_id] = "")), REMOVEFILTERS('科目')) + 0
+		formatString: 0
+
+	measure '売上' = ROUND(CALCULATE([金額の元], REMOVEFILTERS('科目'), '科目'[区分] = "売上"), 1)
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '直接費' = ROUND(CALCULATE([金額の元], REMOVEFILTERS('科目'), '科目'[区分] = "直接費"), 1)
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '共通費' = ROUND(CALCULATE([共通費の配賦], REMOVEFILTERS('科目'), '科目'[区分] = "共通費"), 1)
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '営業利益' = ```
+			// 事業ごとの利益は、画面に出ている金額（小数第1位）どうしの引き算。会社の合計は、丸める前の金額から計算して照合の一覧と合わせる
+			VAR shown = ROUND([売上] - [直接費] - [共通費], 1)
+			VAR raw = ROUND(CALCULATE([金額の元], REMOVEFILTERS('科目'), '科目'[区分] = "売上") - CALCULATE([金額の元], REMOVEFILTERS('科目'), '科目'[区分] = "直接費") - CALCULATE([共通費の配賦], REMOVEFILTERS('科目'), '科目'[区分] = "共通費"), 1)
+			VAR notyet = SELECTEDVALUE('子会社'[org_id]) = "SB05" && [対応表の空欄] > 0
+			RETURN IF(notyet, BLANK(), IF(ISFILTERED('事業・BU'), shown, raw))
+			```
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '営業利益（変更前）' = ```
+			VAR common = CALCULATE([共通費の配賦（変更前）], REMOVEFILTERS('科目'), '科目'[区分] = "共通費")
+			VAR shown = ROUND([売上] - [直接費] - ROUND(common, 1), 1)
+			RETURN IF(ISFILTERED('事業・BU'), shown, [営業利益])
+			```
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '営業利益の変化' = ROUND([営業利益] - [営業利益（変更前）], 1)
+		formatString: +#,0.0;-#,0.0;0.0
+
+	measure 'PLの金額' = ```
+			VAR g = SELECTEDVALUE('科目'[区分])
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(g), BLANK(),
+			        g = "営業利益", [営業利益],
+			        g = "共通費", ROUND([共通費の配賦], 1),
+			        ROUND([金額の元], 1)
+			    )
+			```
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '今の配賦率' = DIVIDE(SUM('配賦率'[allocation_pct]), 100)
+		formatString: 0.0%
+
+	measure '変更前の配賦率' = DIVIDE(CALCULATE(SUM('事業・BU'[base_pct]), TREATAS(VALUES('子会社'[org_id]), '事業・BU'[org_id])), 100)
+		formatString: 0.0%
+
+	measure '配賦率の確認' = ```
+			VAR t = ROUND(CALCULATE(SUM('配賦率'[allocation_pct]), REMOVEFILTERS('事業・BU')), 1)
+			RETURN IF(HASONEVALUE('子会社'[子会社]), IF(t = 100, "配賦率の合計は100%です。", "配賦率の合計が" & FORMAT(t, "0.0") & "%です。100%になるように直してください。"))
+			```
+
+	measure '登録していない科目' = IF([対応表の空欄] = 0, "対応表は、すべて登録されています。", "対応表に、空欄が" & [対応表の空欄] & "つあります。登録すると、フィリピン社の営業利益が出ます。")
+
+	measure '現地の金額' = CALCULATE(SUM('フィリピン社のPL'[amount_mil]))
+		formatString: #,0.0;-#,0.0;0.0
+
+	measure '対応する共通の科目' = ```
+			VAR a = SELECTEDVALUE('対応表'[account_id])
+			VAR n = LOOKUPVALUE('科目'[科目], '科目'[account_id], a)
+			RETURN IF(NOT ISBLANK(SELECTEDVALUE('対応表'[map_id])), IF(ISBLANK(a) || a = "", "（未登録）", n))
+			```
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column 'month'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: month
+
+	column 'account_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: account_id
+
+	column 'segment_key'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: segment_key
+
+	column 'amount_mil'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: amount_mil
+
+	partition '連結会計のPL' = entity
+		mode: directLake
+		source
+			entityName: registered_pl
+			schemaName: mart
+			expressionSource: OneLake_lakehouse

@@ -1,0 +1,16 @@
+table report
+
+	column report_id
+		dataType: string
+		sourceColumn: report_id
+
+	column report_name
+		dataType: string
+		sourceColumn: report_name
+
+	partition report = entity
+		mode: directLake
+		source
+			entityName: report
+			schemaName: onto
+			expressionSource: DatabaseQuery

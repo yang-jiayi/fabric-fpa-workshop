@@ -1,0 +1,314 @@
+{
+  "id": "make-plan-forecast",
+  "chapter": "make-plan",
+  "order": 40,
+  "title": "見込みの列を作る",
+  "role": "作る人",
+  "questions": [
+    "①",
+    "④"
+  ],
+  "edition": "both",
+  "goal": "締めた月は実績、これからの月は入力、という「見込み」の列を作ります。",
+  "before": "[年度と部門で絞った](#make-plan-filter)",
+  "steps": [
+    {
+      "short": "Forecastを開く",
+      "do": "上の「Model」を押し、「Forecast」を押します。",
+      "note": "右の「Filter」「Fields」「Data」は、見出しの右の「»」を押すと閉じます。閉じると表が広くなり、この後の写真と同じ見え方になります。",
+      "shot": {
+        "file": "make-plan/forecast-open.jpg",
+        "alt": "Modelの中の、Forecast",
+        "box": [
+          [
+            150,
+            12,
+            41,
+            24
+          ],
+          [
+            20,
+            47,
+            82,
+            27
+          ]
+        ]
+      }
+    },
+    {
+      "short": "先に保存する",
+      "do": "「Save changes to proceed」と出たら、「Save and continue」を押します。",
+      "shot": {
+        "file": "make-plan/forecast-save.jpg",
+        "alt": "Save and continueのボタン",
+        "box": [
+          [
+            644,
+            372,
+            138,
+            32
+          ]
+        ],
+        "crop": [
+          400,
+          220,
+          600,
+          240
+        ]
+      }
+    },
+    {
+      "short": "期間を決める",
+      "do": "「Measure Name」に「見込み」と入れます。「Forecast Period」を押し、「Apr」を押します。",
+      "copy": [
+        "見込み"
+      ],
+      "shot": {
+        "file": "make-plan/forecast-start.jpg",
+        "alt": "名前に見込みと入れ、期間の始めを選ぶところ",
+        "box": [
+          [
+            401,
+            248,
+            279,
+            31
+          ],
+          [
+            401,
+            320,
+            279,
+            31
+          ],
+          [
+            447,
+            410,
+            59,
+            19
+          ]
+        ],
+        "crop": [
+          146,
+          90,
+          1060,
+          550
+        ]
+      }
+    },
+    {
+      "short": "終わりの月",
+      "do": "右の「›」で「2027」にして「Mar」を押し、「Next」を押します。",
+      "check": "「Forecast Period」が「Apr 2026 - Mar 2027」になります。",
+      "shot": {
+        "file": "make-plan/forecast-end.jpg",
+        "alt": "期間が、Apr 2026 - Mar 2027になったところ",
+        "box": [
+          [
+            621,
+            363,
+            16,
+            17
+          ],
+          [
+            574,
+            385,
+            60,
+            20
+          ],
+          [
+            1100,
+            595,
+            95,
+            31
+          ]
+        ],
+        "crop": [
+          146,
+          90,
+          1060,
+          550
+        ]
+      }
+    },
+    {
+      "short": "締めた月の値",
+      "do": "「Closed Periods」で、「Link to Measure」と「間接費用_実績」が選ばれていることを見て、「Next」を押します。",
+      "note": "締めた月には実績が出て、誰も変えられなくなります。",
+      "shot": {
+        "file": "make-plan/forecast-closed.jpg",
+        "alt": "締めた月に、間接費用_実績を使う設定",
+        "box": [
+          [
+            401,
+            297,
+            367,
+            17
+          ],
+          [
+            401,
+            388,
+            279,
+            31
+          ],
+          [
+            1098,
+            593,
+            99,
+            35
+          ]
+        ],
+        "crop": [
+          146,
+          90,
+          1060,
+          550
+        ]
+      }
+    },
+    {
+      "short": "これからの月",
+      "do": "「Open Periods」で「Data Input」のまま、「Default Value」の「None」を押し、「Measure」を選びます。",
+      "shot": {
+        "file": "make-plan/forecast-default.jpg",
+        "alt": "Default Valueの一覧の、Measure",
+        "box": [
+          [
+            401,
+            418,
+            341,
+            32
+          ],
+          [
+            405,
+            491,
+            333,
+            22
+          ]
+        ],
+        "crop": [
+          146,
+          90,
+          1060,
+          550
+        ]
+      }
+    },
+    {
+      "short": "始めの値を選ぶ",
+      "do": "右の「Measure」で「間接費用_前回」を選び、「Save」を押します。",
+      "check": "表の右に「見込み」の列が増えます。",
+      "note": "前回の見込みが入った状態から、変わった所だけを直せます。",
+      "shot": {
+        "file": "make-plan/forecast-start-value.jpg",
+        "alt": "始めの値に、間接費用_前回を選んだところ",
+        "box": [
+          [
+            769,
+            418,
+            279,
+            31
+          ],
+          [
+            1100,
+            595,
+            95,
+            31
+          ]
+        ],
+        "crop": [
+          146,
+          90,
+          1060,
+          550
+        ]
+      }
+    },
+    {
+      "short": "列を選ぶ画面",
+      "do": "上の「Planning」を押し、「Show Columns」を押します。",
+      "shot": {
+        "file": "make-plan/forecast-columns.jpg",
+        "alt": "Planningの中の、Show Columns",
+        "box": [
+          [
+            74,
+            12,
+            56,
+            24
+          ],
+          [
+            677,
+            47,
+            120,
+            27
+          ],
+          [
+            955,
+            288,
+            22,
+            130
+          ]
+        ],
+        "crop": [
+          60,
+          0,
+          1000,
+          440
+        ]
+      }
+    },
+    {
+      "short": "元の列を隠す",
+      "do": "値に入れた4つの印を外します。",
+      "check": "表の列が「見込み」だけになります。",
+      "note": "隠しても、計算には使えます。",
+      "shot": {
+        "file": "make-plan/forecast-hide.jpg",
+        "alt": "4つの印を外し、見込みだけが出ているところ",
+        "box": [
+          [
+            955,
+            251,
+            22,
+            128
+          ]
+        ],
+        "crop": [
+          40,
+          84,
+          980,
+          440
+        ]
+      }
+    },
+    {
+      "short": "月を開く",
+      "do": "「2026」と「2027」の左の「>」を押します。",
+      "check": "4月から3月まで、12か月が並びます。",
+      "shot": {
+        "file": "make-plan/forecast-months.jpg",
+        "alt": "2026を開いて、4月から12月が出たところ。2027はこれから開く",
+        "box": [
+          [
+            176,
+            134,
+            52,
+            24
+          ],
+          [
+            889,
+            134,
+            56,
+            24
+          ]
+        ],
+        "crop": [
+          40,
+          84,
+          1000,
+          480
+        ]
+      }
+    }
+  ],
+  "result": "12か月の「見込み」が並びました。"
+}

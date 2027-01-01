@@ -1,0 +1,301 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PowerTable/ColumnConfigs/1.0.0/schema.json",
+  "columnConfigs": [
+    {
+      "allowEdit": 0,
+      "columnGuid": "org_id",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "org_id",
+      "columnType": 1,
+      "description": "",
+      "displayName": "元のコード",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "d14d9fb3-94fa-5022-9e3c-dfb762384f02",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "org_name",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "org_name",
+      "columnType": 1,
+      "description": "",
+      "displayName": "元の部門",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "5b32f1bf-4381-561c-950d-a60e9043a312",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 1,
+      "columnGuid": "report_org_id",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "report_org_id",
+      "columnType": 1,
+      "description": "",
+      "displayName": "集計するコード",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "ba57f88a-9bfd-5e94-9946-792bdcbb731d",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 1,
+      "columnGuid": "report_org_name",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "report_org_name",
+      "columnType": 1,
+      "description": "",
+      "displayName": "集計する部門",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "cc414527-d10a-5cb5-97c4-fbcae8028884",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 1,
+      "columnGuid": "ratio_pct",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "decimal"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "allowNegative": false,
+        "negativeValueFormat": "-0",
+        "largeNumberAbbrevation": "",
+        "thousandSeparator": "",
+        "prefix": "",
+        "suffix": "%",
+        "min": "0",
+        "max": "100",
+        "noOfDecimals": "1"
+      },
+      "columnName": "ratio_pct",
+      "columnType": 13,
+      "description": "",
+      "displayName": "割合",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "49a0efdd-fb49-5b3a-aff3-2864321e3c5c",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 1,
+      "columnGuid": "valid_from",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "date"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "format": "DEFAULT_LOCALE",
+        "min": "",
+        "max": ""
+      },
+      "columnName": "valid_from",
+      "columnType": 4,
+      "description": "",
+      "displayName": "期間の始め",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "9253a4bc-8f76-5191-8399-8a935591b550",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "valid_to",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "date"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "format": "DEFAULT_LOCALE",
+        "min": "",
+        "max": ""
+      },
+      "columnName": "valid_to",
+      "columnType": 4,
+      "description": "",
+      "displayName": "期間の終わり",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "a8599998-dd22-5521-badb-e86dc353dded",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "is_active",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "bit"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": 0,
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "checkboxFormatType": "Checkbox",
+        "checkedValue": 1,
+        "unCheckedValue": 0
+      },
+      "columnName": "is_active",
+      "columnType": 11,
+      "description": "",
+      "displayName": "今使う行",
+      "hideColumn": 0,
+      "mandatory": 1,
+      "recordGuid": "4777bc86-7ee3-567d-b5f6-506ca8eb9a6b",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "map_key",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": true,
+          "isNullable": false,
+          "isPrimaryKey": true,
+          "type": "int"
+        },
+        "isPrimaryKey": true,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "allowNegative": true,
+        "negativeValueFormat": "-0",
+        "largeNumberAbbrevation": "",
+        "thousandSeparator": "",
+        "prefix": "",
+        "suffix": "",
+        "min": "",
+        "max": ""
+      },
+      "columnName": "map_key",
+      "columnType": 6,
+      "description": "",
+      "displayName": "通し番号",
+      "hideColumn": 1,
+      "mandatory": 1,
+      "recordGuid": "cb0f95a6-ecb0-5979-b713-860b4a4e9f31",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    },
+    {
+      "allowEdit": 0,
+      "columnGuid": "source_id",
+      "columnMeta": {
+        "dbMeta": {
+          "isIdentity": false,
+          "isNullable": false,
+          "isPrimaryKey": false,
+          "type": "nvarchar"
+        },
+        "isPrimaryKey": false,
+        "defaultValue": "",
+        "defaultValueType": "NONE",
+        "resetToDefaultOnRowModify": false,
+        "updateValueOnRowModify": false,
+        "textFieldColumnType": "Any Value",
+        "maximumAllowedLength": ""
+      },
+      "columnName": "source_id",
+      "columnType": 1,
+      "description": "",
+      "displayName": "変わらない番号",
+      "hideColumn": 1,
+      "mandatory": 1,
+      "recordGuid": "6d6a4ee8-977a-5664-a3f8-1d79f4b535a2",
+      "sourceId": "0af7302b-9bed-5c90-b0ef-b6bda176e2a2",
+      "visualColumnType": 1
+    }
+  ]
+}

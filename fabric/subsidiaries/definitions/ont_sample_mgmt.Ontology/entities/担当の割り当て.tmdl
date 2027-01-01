@@ -1,0 +1,67 @@
+/// どの組織の数字を、だれが入力、承認、確認するか。その人に見える範囲も持つ。1行が、1つの組織と1人の組み合わせ。1人が多くの組織を確認することがあるので、人数は、同じ人を重ねずに数える。その役割の行がない組織には、その役割の人はいない。
+entity '担当の割り当て'
+	backingTable: assignment
+	keyProperty: '割り当ての番号'
+	synonym '役割'
+	synonym '入力する人'
+	synonym '承認する人'
+	synonym '確認する人'
+	synonym '見える範囲'
+
+	/// 1行に1つの番号
+	property '割り当ての番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: assignment.assignment_id
+
+	/// 担当する組織
+	property '組織コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: assignment.org_id
+
+	/// 担当する組織の名前
+	property '組織名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: assignment.org_name
+
+	/// 担当する人
+	property '担当者の番号'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: assignment.person_id
+
+	/// 担当する人の名前。姓と名の間に空白がある。空白なしや、姓だけで聞かれても、同じ人を探す
+	property '名前'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: assignment.person_name
+
+	/// 例 採用の部門長
+	property '立場'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: assignment.person_title
+
+	/// 入力、承認、確認のどれか。承認は部門長、確認は経営管理の担当者
+	property '役割'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: assignment.role
+
+	/// 自部門だけ、または、担当する全部門（その人に割り当てられた組織だけ）
+	property '見える範囲'
+		dataType: string
+		synonym '閲覧範囲'
+		synonym 'アクセス権'
+
+		backingConfiguration
+			valueColumn: assignment.view_scope

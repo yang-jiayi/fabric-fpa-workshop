@@ -1,0 +1,369 @@
+{
+  "id": "make-load-notebook",
+  "chapter": "make-load",
+  "order": 20,
+  "title": "読み込んで、表に入れる処理を作る",
+  "role": "作る人",
+  "questions": [
+    "②"
+  ],
+  "edition": "both",
+  "goal": "月のフォルダーにあるファイルを全部読み、確かめてから表に入れる処理を、ノートブックで作ります。",
+  "before": "[ファイルを置いた](#make-load-files)",
+  "steps": [
+    {
+      "do": "フォルダー `02_データと処理` で「New item」を押し、「Notebook」を探して押します。",
+      "short": "Notebookを選ぶ",
+      "shot": {
+        "file": "make-load/ml-find2.jpg",
+        "alt": "New itemで、Notebookを探したところ",
+        "box": [
+          [
+            1045,
+            61,
+            181,
+            32
+          ],
+          [
+            446,
+            114,
+            280,
+            146
+          ]
+        ],
+        "crop": [
+          422,
+          10,
+          938,
+          262
+        ]
+      }
+    },
+    {
+      "do": "名前を入れて、「Create」を押します。",
+      "copy": [
+        "練習_取り込み"
+      ],
+      "short": "名前を付ける",
+      "shot": {
+        "file": "make-load/ml-nbname2.jpg",
+        "alt": "New Notebookの画面。名前とCreate",
+        "box": [
+          [
+            384,
+            285,
+            528,
+            31
+          ],
+          [
+            771,
+            401,
+            65,
+            32
+          ]
+        ],
+        "crop": [
+          332,
+          172,
+          640,
+          300
+        ]
+      }
+    },
+    {
+      "do": "上の「PySpark (Python)」を押し、「Python」に変えます。",
+      "short": "言語を選ぶ",
+      "note": "1か月分のファイルは小さいので、「Python」で足ります。",
+      "shot": {
+        "file": "make-load/ml-lang.jpg",
+        "alt": "言語の一覧の、Python",
+        "box": [
+          [
+            382,
+            43,
+            158,
+            28
+          ],
+          [
+            378,
+            283,
+            146,
+            30
+          ]
+        ],
+        "crop": [
+          372,
+          0,
+          620,
+          400
+        ]
+      }
+    },
+    {
+      "do": "左の「Add data items」を押し、「From OneLake catalog」を押します。",
+      "short": "データをつなぐ",
+      "shot": {
+        "file": "make-load/ml-add.jpg",
+        "alt": "Add data itemsのメニューの、From OneLake catalog",
+        "box": [
+          [
+            124,
+            604,
+            139,
+            32
+          ],
+          [
+            128,
+            644,
+            184,
+            28
+          ]
+        ],
+        "crop": [
+          8,
+          392,
+          560,
+          380
+        ]
+      }
+    },
+    {
+      "do": "右上の検索の欄に `lh_sample` と入れ、上のほうの `lh_sample_workshop` に印を付けます。",
+      "short": "レイクハウスを選ぶ",
+      "note": "同じ名前が2つ並びます。上がレイクハウス、下は「SQL analytics endpoint」です。",
+      "shot": {
+        "file": "make-load/ml-cat2.jpg",
+        "alt": "一覧で、上のlh_sample_workshopに印を付けたところ",
+        "box": [
+          [
+            46,
+            218,
+            232,
+            40
+          ]
+        ],
+        "crop": [
+          0,
+          32,
+          920,
+          300
+        ]
+      }
+    },
+    {
+      "do": "右下の「Add」を押します。",
+      "short": "つなぐ",
+      "check": "左の「Explorer」に、`lh_sample_workshop` が出ます。",
+      "shot": {
+        "file": "make-load/ml-cat2.jpg",
+        "alt": "右下のAdd",
+        "box": [
+          [
+            1108,
+            774,
+            52,
+            34
+          ]
+        ],
+        "crop": [
+          772,
+          692,
+          500,
+          150
+        ]
+      }
+    },
+    {
+      "do": "始めから入っている文を消し、下の文を貼り付けます。",
+      "copy": [
+        "month = \"2026-12\"      # 取り込む月"
+      ],
+      "short": "月を書く",
+      "note": "どの月のフォルダーを読むかを、ここで決めます。",
+      "shot": {
+        "file": "make-load/ml-cell1.jpg",
+        "alt": "1つ目のマスに、取り込む月を入れたところ",
+        "box": [
+          [
+            457,
+            208,
+            822,
+            58
+          ]
+        ],
+        "crop": [
+          384,
+          82,
+          908,
+          200
+        ]
+      }
+    },
+    {
+      "do": "そのマスの右上の「…」を押し、「Toggle parameter cell」を押します。",
+      "short": "渡せる値にする",
+      "check": "マスの右下に「Parameters」と出ます。",
+      "note": "この印を付けると、後で作るパイプラインから、月を渡せます。",
+      "shot": {
+        "file": "make-load/ml-param.jpg",
+        "alt": "マスの右上の点3つと、メニューのToggle parameter cell",
+        "box": [
+          [
+            1210,
+            180,
+            28,
+            26
+          ],
+          [
+            1102,
+            496,
+            190,
+            30
+          ]
+        ],
+        "crop": [
+          832,
+          142,
+          472,
+          520
+        ]
+      }
+    },
+    {
+      "do": "上の「Edit」を押し、「Add code cell below」を押します。",
+      "short": "マスを足す",
+      "shot": {
+        "file": "make-load/ml-addcell.jpg",
+        "alt": "Editの中の、Add code cell below",
+        "box": [
+          [
+            79,
+            4,
+            44,
+            28
+          ],
+          [
+            438,
+            43,
+            168,
+            28
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          1000,
+          280
+        ]
+      }
+    },
+    {
+      "do": "2つ目のマスに、下の文を貼り付けます。",
+      "copy": [
+        "import glob\nimport pandas as pd\nfrom deltalake import write_deltalake\n\n# 1. 月のフォルダーに置かれたファイルを、全部読む\nfiles = sorted(glob.glob(f\"/lakehouse/default/Files/practice_inbox/{month}/*.csv\"))\nif not files:\n    raise ValueError(f\"{month} のフォルダーに、ファイルがありません\")\ndata = pd.concat([pd.read_csv(f, encoding=\"utf-8\") for f in files], ignore_index=True)\n\n# 2. ほかの月の行や、会社と科目が空の行がないかを確かめる\nif set(data[\"month\"]) != {month} or data[[\"org_id\", \"account_id\"]].isna().any().any():\n    raise ValueError(\"ほかの月の行か、会社や科目が空の行があります\")\n\n# 3. レイクハウスの表に入れる。毎回作り直すので、もう一度動かしても増えない\nlake = notebookutils.lakehouse.get(\"lh_sample_workshop\").properties[\"abfsPath\"]\ntoken = notebookutils.credentials.getToken(\"storage\")\nwrite_deltalake(f\"{lake}/Tables/dbo/practice_ledger\", data, mode=\"overwrite\", schema_mode=\"overwrite\",\n                storage_options={\"bearer_token\": token, \"use_fabric_endpoint\": \"true\"})\nprint(f\"{len(files)}つのファイル、{len(data)}行を取り込みました\")"
+      ],
+      "short": "処理を書く",
+      "note": "していることは、下の表のとおりです。",
+      "shot": {
+        "file": "make-load/mn-code.jpg",
+        "alt": "2つ目のマスに、読み込む処理を入れたところ",
+        "box": [
+          [
+            125,
+            198,
+            796,
+            376
+          ]
+        ],
+        "crop": [
+          50,
+          157,
+          880,
+          484
+        ]
+      }
+    },
+    {
+      "do": "上の「Home」を押し、「Run all」を押します。",
+      "short": "動かす",
+      "note": "始めは、つながるまで2分ほどかかることがあります。",
+      "shot": {
+        "file": "make-load/ml-done.jpg",
+        "alt": "Homeの中の、Run all",
+        "box": [
+          [
+            16,
+            4,
+            50,
+            28
+          ],
+          [
+            128,
+            43,
+            84,
+            28
+          ]
+        ],
+        "crop": [
+          0,
+          0,
+          900,
+          90
+        ]
+      }
+    },
+    {
+      "do": "2つ目のマスの下に出た、ファイルと行の数を確かめます。",
+      "short": "結果を確かめる",
+      "check": "「4つのファイル、124行を取り込みました」と出ます。",
+      "note": "ノートブックは、自動で保存されます。",
+      "shot": {
+        "file": "make-load/mn-code.jpg",
+        "alt": "4つのファイル、124行を取り込みました、と出たところ",
+        "box": [
+          [
+            130,
+            612,
+            264,
+            24
+          ]
+        ],
+        "crop": [
+          50,
+          452,
+          880,
+          189
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "title": "このノートブックがしていること",
+      "head": [
+        "順番",
+        "していること",
+        "うまくいかないとき"
+      ],
+      "rows": [
+        [
+          "1",
+          "月のフォルダーにあるファイルを、全部読む",
+          "ファイルが1つもないときは、止まって知らせる"
+        ],
+        [
+          "2",
+          "ほかの月の行や、会社と科目が空の行がないかを確かめる",
+          "あれば、止まって知らせる。表は、前のまま残る"
+        ],
+        [
+          "3",
+          "表 `practice_ledger` に入れる",
+          "毎回作り直すので、もう一度動かしても、行は増えない"
+        ]
+      ],
+      "note": "当日に使う取り込みは、この後に、円に直す、見込みと比べる、の2つも行います。"
+    }
+  ],
+  "result": "フォルダーの4つのファイルが、レイクハウスの表 `practice_ledger` に入りました。"
+}

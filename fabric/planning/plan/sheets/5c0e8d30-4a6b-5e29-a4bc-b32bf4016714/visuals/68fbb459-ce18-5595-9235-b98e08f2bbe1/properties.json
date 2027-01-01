@@ -1,0 +1,1409 @@
+{
+ "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/Properties/1.0.0/schema.json",
+ "eventTriggers": [],
+ "properties": {
+  "advanceLookup": [],
+  "dimension": {
+   "height": 0.49,
+   "width": 0.99
+  },
+  "layerProperties": {
+   "layerProperties": {
+    "groupIds": [],
+    "isHidden": false,
+    "name": "Planning"
+   },
+   "order": 0
+  },
+  "pivotAssignments": [
+   {
+    "bucketId": "rows",
+    "columnName": "利益の区分",
+    "columnType": "Column",
+    "contents": "",
+    "dataRoleType": "Grouping",
+    "dataType": "String",
+    "formatString": "",
+    "id": "組織[利益の区分]",
+    "isFlatHierarchy": false,
+    "name": "利益の区分",
+    "order": 0,
+    "sourceId": "組織[利益の区分]",
+    "sourceType": "PowerBI",
+    "tableName": "組織"
+   },
+   {
+    "bucketId": "rows",
+    "columnName": "組織",
+    "columnType": "Column",
+    "contents": "",
+    "dataRoleType": "Grouping",
+    "dataType": "String",
+    "formatString": "",
+    "id": "組織[組織]",
+    "isFlatHierarchy": false,
+    "name": "組織",
+    "order": 1,
+    "sourceId": "組織[組織]",
+    "sourceType": "PowerBI",
+    "tableName": "組織"
+   },
+   {
+    "bucketId": "columns",
+    "columnName": "年",
+    "columnType": "Column",
+    "contents": "",
+    "dataRoleType": "Grouping",
+    "dataType": "String",
+    "formatString": "",
+    "id": "日付[年]",
+    "isFlatHierarchy": false,
+    "name": "年",
+    "order": 0,
+    "sourceId": "日付[年]",
+    "sourceType": "PowerBI",
+    "tableName": "日付"
+   },
+   {
+    "bucketId": "columns",
+    "columnName": "月",
+    "columnType": "Column",
+    "contents": "",
+    "dataRoleType": "Grouping",
+    "dataType": "String",
+    "formatString": "",
+    "id": "日付[月]",
+    "isFlatHierarchy": false,
+    "name": "月",
+    "order": 1,
+    "sourceId": "日付[月]",
+    "sourceType": "PowerBI",
+    "tableName": "日付"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_売上_実績",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_売上_実績",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_売上_実績]",
+    "isFlatHierarchy": false,
+    "measureGuid": "6861038584860322713",
+    "name": "現地_売上_実績",
+    "order": 0,
+    "sourceId": "数字[現地_売上_実績]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_売上_前回",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_売上_前回",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_売上_前回]",
+    "isFlatHierarchy": false,
+    "measureGuid": "4341075067833021910",
+    "name": "現地_売上_前回",
+    "order": 1,
+    "sourceId": "数字[現地_売上_前回]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_売上_今回",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_売上_今回",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_売上_今回]",
+    "isFlatHierarchy": false,
+    "measureGuid": "6987930403255670519",
+    "name": "現地_売上_今回",
+    "order": 2,
+    "sourceId": "数字[現地_売上_今回]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_直接費_実績",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_直接費_実績",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_直接費_実績]",
+    "isFlatHierarchy": false,
+    "measureGuid": "7109269707699450508",
+    "name": "現地_直接費_実績",
+    "order": 3,
+    "sourceId": "数字[現地_直接費_実績]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_直接費_前回",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_直接費_前回",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_直接費_前回]",
+    "isFlatHierarchy": false,
+    "measureGuid": "7868103232144738288",
+    "name": "現地_直接費_前回",
+    "order": 4,
+    "sourceId": "数字[現地_直接費_前回]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_直接費_今回",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_直接費_今回",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_直接費_今回]",
+    "isFlatHierarchy": false,
+    "measureGuid": "4788514117383281730",
+    "name": "現地_直接費_今回",
+    "order": 5,
+    "sourceId": "数字[現地_直接費_今回]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_共通費_実績",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_共通費_実績",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_共通費_実績]",
+    "isFlatHierarchy": false,
+    "measureGuid": "10349087882055146742",
+    "name": "現地_共通費_実績",
+    "order": 6,
+    "sourceId": "数字[現地_共通費_実績]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_共通費_前回",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_共通費_前回",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_共通費_前回]",
+    "isFlatHierarchy": false,
+    "measureGuid": "235526846573949367",
+    "name": "現地_共通費_前回",
+    "order": 7,
+    "sourceId": "数字[現地_共通費_前回]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "現地_共通費_今回",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "現地_共通費_今回",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[現地_共通費_今回]",
+    "isFlatHierarchy": false,
+    "measureGuid": "9477078280683095563",
+    "name": "現地_共通費_今回",
+    "order": 8,
+    "sourceId": "数字[現地_共通費_今回]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "換算レート（期中平均）",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "換算レート（円）",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[換算レート（期中平均）]",
+    "isFlatHierarchy": false,
+    "measureGuid": "10068823251718706948",
+    "name": "換算レート（期中平均）",
+    "order": 9,
+    "sourceId": "数字[換算レート（期中平均）]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   },
+   {
+    "bucketId": "ameasure",
+    "columnName": "金額の単位",
+    "columnType": "Measure",
+    "contents": "",
+    "customName": "金額の単位",
+    "customSource": true,
+    "dataRoleType": "Measure",
+    "dataType": "Double",
+    "distinctValueCount": 1,
+    "formatString": "#,0.0",
+    "id": "数字[金額の単位]",
+    "isFlatHierarchy": false,
+    "measureGuid": "9005652966420494276",
+    "name": "金額の単位",
+    "order": 10,
+    "sourceId": "数字[金額の単位]",
+    "sourceType": "PowerBI",
+    "tableName": "数字"
+   }
+  ],
+  "position": {
+   "x": 0.005,
+   "y": 0.005
+  },
+  "splitByCategory": {
+   "pivotValueAssignments": [],
+   "splitByCategoryAssignments": [],
+   "splitByCategoryItems": [],
+   "splitByDelimiter": "-"
+  },
+  "superFilterAssignments": [
+   {
+    "bucketId": "Category",
+    "configuration": {
+     "filterMode": "basic",
+     "filterOperator": "is",
+     "hide": false,
+     "isExpanded": false,
+     "isSliderAndChartsEnabled": true,
+     "locked": false,
+     "measureFilter": {
+      "maxValue": null,
+      "minValue": null
+     },
+     "measureSearch": true,
+     "name": "年度",
+     "paneWidth": 200,
+     "selectAll": true,
+     "selectAllState": "UNSELECTED",
+     "sheetDataItemAggregationType": "sum",
+     "singleSelect": false,
+     "sort": [
+      {
+       "columnId": "日付[年度]",
+       "columnName": "年度",
+       "columnType": "Column",
+       "direction": "ASC",
+       "id": "日付[年度]"
+      }
+     ],
+     "toolBarTrigger": false,
+     "topN": {
+      "displayOthers": true,
+      "otherLabel": "Others",
+      "rankMeasure": "",
+      "rankMeasureLabel": "",
+      "rankMode": "TOP",
+      "rankType": "value",
+      "rankValue": 5
+     },
+     "visualType": "FACET"
+    },
+    "filter": [
+     {
+      "columnDataType": [
+       "String"
+      ],
+      "columnIds": [
+       "日付[年度]"
+      ],
+      "columnNames": [
+       "年度"
+      ],
+      "columnType": [
+       "Column"
+      ],
+      "dataType": [
+       "string"
+      ],
+      "filterType": "VALUES",
+      "sourceType": [
+       "PowerBI"
+      ],
+      "tableNames": [
+       "日付"
+      ],
+      "valuesFilter": [
+       {
+        "id": [
+         "FY27"
+        ],
+        "label": [
+         "FY27"
+        ]
+       }
+      ],
+      "valuesFilterApplicationType": "include"
+     }
+    ],
+    "filterLevel": "visual",
+    "id": "filter_1531034622907",
+    "pivotAssignments": [
+     {
+      "bucketId": "Category",
+      "columnName": "年度",
+      "columnType": "Column",
+      "contents": "",
+      "dataRoleType": "Grouping",
+      "dataType": "String",
+      "formatString": "",
+      "id": "日付[年度]",
+      "isFlatHierarchy": false,
+      "name": "年度",
+      "order": 0,
+      "sourceId": "日付[年度]",
+      "sourceType": "PowerBI",
+      "tableName": "日付",
+      "isHierarchyItemInMeasure": false
+     }
+    ],
+    "position": "RIGHT"
+   },
+   {
+    "bucketId": "Category",
+    "configuration": {
+     "filterMode": "basic",
+     "filterOperator": "is",
+     "hide": false,
+     "isExpanded": false,
+     "isSliderAndChartsEnabled": true,
+     "locked": false,
+     "measureFilter": {
+      "maxValue": null,
+      "minValue": null
+     },
+     "measureSearch": true,
+     "name": "区分",
+     "paneWidth": 200,
+     "selectAll": true,
+     "selectAllState": "UNSELECTED",
+     "sheetDataItemAggregationType": "sum",
+     "singleSelect": false,
+     "sort": [
+      {
+       "columnId": "組織[区分]",
+       "columnName": "区分",
+       "columnType": "Column",
+       "direction": "ASC",
+       "id": "組織[区分]"
+      }
+     ],
+     "toolBarTrigger": false,
+     "topN": {
+      "displayOthers": true,
+      "otherLabel": "Others",
+      "rankMeasure": "",
+      "rankMeasureLabel": "",
+      "rankMode": "TOP",
+      "rankType": "value",
+      "rankValue": 5
+     },
+     "visualType": "FACET"
+    },
+    "filter": [
+     {
+      "columnDataType": [
+       "String"
+      ],
+      "columnIds": [
+       "組織[区分]"
+      ],
+      "columnNames": [
+       "区分"
+      ],
+      "columnType": [
+       "Column"
+      ],
+      "dataType": [
+       "string"
+      ],
+      "filterType": "VALUES",
+      "sourceType": [
+       "PowerBI"
+      ],
+      "tableNames": [
+       "組織"
+      ],
+      "valuesFilter": [
+       {
+        "id": [
+         "子会社"
+        ],
+        "label": [
+         "子会社"
+        ]
+       }
+      ],
+      "valuesFilterApplicationType": "include"
+     }
+    ],
+    "filterLevel": "visual",
+    "id": "filter_1838808846786",
+    "pivotAssignments": [
+     {
+      "bucketId": "Category",
+      "columnName": "区分",
+      "columnType": "Column",
+      "contents": "",
+      "dataRoleType": "Grouping",
+      "dataType": "String",
+      "formatString": "",
+      "id": "組織[区分]",
+      "isFlatHierarchy": false,
+      "name": "区分",
+      "order": 0,
+      "sourceId": "組織[区分]",
+      "sourceType": "PowerBI",
+      "tableName": "組織",
+      "isHierarchyItemInMeasure": false
+     }
+    ],
+    "position": "RIGHT"
+   }
+  ],
+  "visualState": {
+   "aggregation_config": {
+    "forecast_measure_aggregation": {},
+    "measure_aggregation": {
+     "10449390934374248959": {
+      "column": "Sum",
+      "row": "None"
+     },
+     "3530290060881492668": {
+      "column": "Sum",
+      "row": "None"
+     },
+     "8870518885459992431": {
+      "column": "Sum",
+      "row": "None"
+     },
+     "3074372513409895347": {
+      "column": "Sum",
+      "row": "None"
+     },
+     "1118226955544355753": {
+      "column": "Sum",
+      "row": "Sum"
+     },
+     "13172480880998288625": {
+      "column": "Sum",
+      "row": "Sum"
+     }
+    },
+    "row_dimension_aggregation": {},
+    "row_measure_aggregation": {},
+    "row_member_measure_aggregation": {}
+   },
+   "annotationBox": {
+    "border": {
+     "color": "#D1D1D1",
+     "isEnabled": true,
+     "side": "all",
+     "width": 1
+    },
+    "color": "#242424",
+    "cornerRadius": {
+     "isCustomCornerRadius": false,
+     "isEnabled": true,
+     "radiusBottomLeft": 0,
+     "radiusBottomRight": 0,
+     "radiusTopLeft": 0,
+     "radiusTopRight": 0
+    },
+    "enabled": false,
+    "fontFamily": "\"Segoe UI\", wf_segoe-ui_normal, helvetica, arial, sans-serif",
+    "fontSize": 12,
+    "itemGap": 5,
+    "migrationVersion": 1,
+    "padding": {
+     "bottomPadding": 5,
+     "isCustomPaddingSize": false,
+     "isEnabled": true,
+     "leftPadding": 5,
+     "rightPadding": 5,
+     "topPadding": 5
+    },
+    "placement": "RIGHT",
+    "shadow": {
+     "angle": 135,
+     "blur": 8,
+     "color": "#E0E0E0",
+     "distance": 10,
+     "isEnabled": false,
+     "opacity": 70,
+     "placement": "outer",
+     "side": "left",
+     "width": 0
+    },
+    "size": 200,
+    "title": {
+     "color": "#242424",
+     "enabled": true,
+     "fontFamily": "\"Segoe UI\", wf_segoe-ui_normal, helvetica, arial, sans-serif",
+     "fontSize": 12,
+     "showTitle": true,
+     "showValue": true,
+     "showVariance": true,
+     "valueRenderRole": "Responsive",
+     "varianceIconType": "triangle",
+     "varianceRenderRole": "Responsive",
+     "varianceType": "both"
+    }
+   },
+   "chartCustomTitle": {
+    "customTitle": {
+     "containerMeta": {
+      "height": 45,
+      "width": 1351
+     },
+     "containerPosition": "top",
+     "elements": [
+      {
+       "align": "left",
+       "background": null,
+       "border": [],
+       "borderColor": "",
+       "borderRadius": "0px",
+       "borderWidth": "1px",
+       "containerBackground": null,
+       "content": "<p><span style=\"font-size: 16px;\"><strong>子会社見込み</strong></span><span style=\"font-size: 12px;\">　売上、直接費、共通費は現地通貨（MYRとTHBは千、IDRとVNDは百万）で入力します。期中平均レートで円に換算します。</span></p>",
+       "dimension": {
+        "height": "30",
+        "width": "150"
+       },
+       "id": "left-col",
+       "layout": {
+        "h": 3,
+        "i": "left-col",
+        "static": false,
+        "w": 32,
+        "x": 0,
+        "y": 0
+       },
+       "marginBottom": "0px",
+       "marginLeft": "0px",
+       "marginRight": "0px",
+       "marginTop": "0px",
+       "position": {
+        "left": 0,
+        "top": 0
+       },
+       "shadowColor": "",
+       "shadowPosition": "",
+       "type": "DEFAULT_TITLE",
+       "verticalAlign": "MIDDLE"
+      }
+     ],
+     "layout": "left-col",
+     "layoutType": "CUSTOM"
+    },
+    "measureTitle": "",
+    "primaryTitle": "",
+    "secondaryTitle": ""
+   },
+   "columnDimensions": [
+    {
+     "externalKey": "日付[年]",
+     "id": "15577305454807069708",
+     "isTimeDimension": true,
+     "label": "年",
+     "timeIntervalUnit": "Year"
+    },
+    {
+     "externalKey": "日付[月]",
+     "id": "15368431828939311893",
+     "isTimeDimension": true,
+     "label": "月",
+     "timeIntervalUnit": "Month"
+    }
+   ],
+   "columnExpandCollapse": {
+    "columnExpandCollapse": {
+     "4512897010560567990": {
+      "expanded": true
+     },
+     "9395905095711012841": {
+      "expanded": true
+     }
+    },
+    "expandColumnToLastLevel": false
+   },
+   "embeddedSuperFilter": {
+    "superFilterAssignments": [
+     {
+      "bucketId": "Category",
+      "configuration": {
+       "filterMode": "basic",
+       "filterOperator": "is",
+       "hide": false,
+       "isExpanded": false,
+       "isSliderAndChartsEnabled": true,
+       "locked": false,
+       "measureFilter": {
+        "maxValue": null,
+        "minValue": null
+       },
+       "measureSearch": true,
+       "name": "年度",
+       "paneWidth": 200,
+       "selectAll": true,
+       "selectAllState": "UNSELECTED",
+       "sheetDataItemAggregationType": "sum",
+       "singleSelect": false,
+       "sort": [
+        {
+         "columnId": "日付[年度]",
+         "columnName": "年度",
+         "columnType": "Column",
+         "direction": "ASC",
+         "id": "日付[年度]"
+        }
+       ],
+       "toolBarTrigger": false,
+       "topN": {
+        "displayOthers": true,
+        "otherLabel": "Others",
+        "rankMeasure": "",
+        "rankMeasureLabel": "",
+        "rankMode": "TOP",
+        "rankType": "value",
+        "rankValue": 5
+       },
+       "visualType": "FACET"
+      },
+      "filter": [
+       {
+        "columnDataType": [
+         "String"
+        ],
+        "columnIds": [
+         "日付[年度]"
+        ],
+        "columnNames": [
+         "年度"
+        ],
+        "columnType": [
+         "Column"
+        ],
+        "dataType": [
+         "string"
+        ],
+        "filterType": "VALUES",
+        "sourceType": [
+         "PowerBI"
+        ],
+        "tableNames": [
+         "日付"
+        ],
+        "valuesFilter": [
+         {
+          "id": [
+           "FY27"
+          ],
+          "label": [
+           "FY27"
+          ]
+         }
+        ],
+        "valuesFilterApplicationType": "include"
+       }
+      ],
+      "filterLevel": "visual",
+      "id": "filter_1531034622907",
+      "pivotAssignments": [
+       {
+        "bucketId": "Category",
+        "columnName": "年度",
+        "columnType": "Column",
+        "contents": "",
+        "dataRoleType": "Grouping",
+        "dataType": "String",
+        "formatString": "",
+        "id": "日付[年度]",
+        "isFlatHierarchy": false,
+        "name": "年度",
+        "order": 0,
+        "sourceId": "日付[年度]",
+        "sourceType": "PowerBI",
+        "tableName": "日付",
+        "isHierarchyItemInMeasure": false
+       }
+      ],
+      "position": "RIGHT"
+     },
+     {
+      "bucketId": "Category",
+      "configuration": {
+       "filterMode": "basic",
+       "filterOperator": "is",
+       "hide": false,
+       "isExpanded": false,
+       "isSliderAndChartsEnabled": true,
+       "locked": false,
+       "measureFilter": {
+        "maxValue": null,
+        "minValue": null
+       },
+       "measureSearch": true,
+       "name": "区分",
+       "paneWidth": 200,
+       "selectAll": true,
+       "selectAllState": "UNSELECTED",
+       "sheetDataItemAggregationType": "sum",
+       "singleSelect": false,
+       "sort": [
+        {
+         "columnId": "組織[区分]",
+         "columnName": "区分",
+         "columnType": "Column",
+         "direction": "ASC",
+         "id": "組織[区分]"
+        }
+       ],
+       "toolBarTrigger": false,
+       "topN": {
+        "displayOthers": true,
+        "otherLabel": "Others",
+        "rankMeasure": "",
+        "rankMeasureLabel": "",
+        "rankMode": "TOP",
+        "rankType": "value",
+        "rankValue": 5
+       },
+       "visualType": "FACET"
+      },
+      "filter": [
+       {
+        "columnDataType": [
+         "String"
+        ],
+        "columnIds": [
+         "組織[区分]"
+        ],
+        "columnNames": [
+         "区分"
+        ],
+        "columnType": [
+         "Column"
+        ],
+        "dataType": [
+         "string"
+        ],
+        "filterType": "VALUES",
+        "sourceType": [
+         "PowerBI"
+        ],
+        "tableNames": [
+         "組織"
+        ],
+        "valuesFilter": [
+         {
+          "id": [
+           "子会社"
+          ],
+          "label": [
+           "子会社"
+          ]
+         }
+        ],
+        "valuesFilterApplicationType": "include"
+       }
+      ],
+      "filterLevel": "visual",
+      "id": "filter_1838808846786",
+      "pivotAssignments": [
+       {
+        "bucketId": "Category",
+        "columnName": "区分",
+        "columnType": "Column",
+        "contents": "",
+        "dataRoleType": "Grouping",
+        "dataType": "String",
+        "formatString": "",
+        "id": "組織[区分]",
+        "isFlatHierarchy": false,
+        "name": "区分",
+        "order": 0,
+        "sourceId": "組織[区分]",
+        "sourceType": "PowerBI",
+        "tableName": "組織",
+        "isHierarchyItemInMeasure": false
+       }
+      ],
+      "position": "RIGHT"
+     }
+    ]
+   },
+   "fiscal_config": {
+    "month": "January",
+    "year_convention": "Prior"
+   },
+   "formula_pattern": [],
+   "globalStyles": {
+    "blankColumnLabel": "(Blank)",
+    "blankRowLabel": "(Blank)",
+    "chartScale": "universal",
+    "columnHierarchyFontStyle": "normal",
+    "columnHierarchyFontWeight": "normal",
+    "fontFamily": "'Yu Gothic UI', 'Segoe UI', sans-serif",
+    "fontSize": "14",
+    "fontStyle": "normal",
+    "fontWeight": "normal",
+    "headerFontColor": "#242424",
+    "headerFontSize": "14px",
+    "headerFormat": false,
+    "headerHeight": 30,
+    "headerLabelOrient": "initial",
+    "hierarchyFontStyle": "normal",
+    "hierarchyfontWeight": "bold",
+    "isHeightUpdatedManually": false,
+    "kpiFontSize": 45,
+    "migrationVersion": 1,
+    "rowHeight": 26,
+    "showRowLabelEditor": false,
+    "subTotalFontWeight": "semiBold",
+    "textColor": "#242424",
+    "variableColor": "#0078D4",
+    "varianceBarFont": 12
+   },
+   "gridStyles": {
+    "bottomSpace": 0,
+    "categoryLabelColor": "#DDDDDD",
+    "chartSpacing": true,
+    "columnSpacing": "off",
+    "columnSpacingValue": 5,
+    "compactSplitLine": true,
+    "compactSplitLineColor": "#BDBDBD",
+    "direction": "ltr",
+    "enableCategoryLabelColor": false,
+    "gridBackground": "#FFFFFF",
+    "gridBorderLineColor": "#A6A6A6",
+    "gridBorderLinePosition": null,
+    "gridBorderLineStyle": "solid",
+    "gridBorderLineWidth": 0,
+    "headerGridLines": true,
+    "horizontalMinorGridColor": "#EDEDED",
+    "horizontalMinorGridLines": "off",
+    "indentSpacing": 10,
+    "isLevelIndent": false,
+    "leftSpace": 0,
+    "lineStyleColor": "#666666",
+    "lineStyleFormat": "solid",
+    "majorGridColor": "#BDBDBD",
+    "majorGridLines": "off",
+    "migrationVersion": 1,
+    "rightSpace": 0,
+    "showColumnExpandCollapse": false,
+    "showExpandCollapse": true,
+    "showVAHighlight": true,
+    "titleAndChartSpace": 4,
+    "topSpace": 0,
+    "verticalMinorGridColor": "#EDEDED",
+    "verticalMinorGridLines": "solid"
+   },
+   "layoutSizes": {
+    "bulletWidth": 300,
+    "chartWidth": 150,
+    "isMaximumChartWidthAllowed": false,
+    "isResponsive": false,
+    "labelWidth": 170,
+    "maximumChartWidth": 200,
+    "preferedWidthSelection": "measure",
+    "tableWidth": 64
+   },
+   "manage_measures": [
+    {
+     "id": "6861038584860322713",
+     "label": "現地_売上_実績",
+     "order": 0,
+     "visible": false
+    },
+    {
+     "id": "4341075067833021910",
+     "label": "現地_売上_前回",
+     "order": 1,
+     "visible": false
+    },
+    {
+     "id": "6987930403255670519",
+     "label": "現地_売上_今回",
+     "order": 2,
+     "visible": false
+    },
+    {
+     "id": "7109269707699450508",
+     "label": "現地_直接費_実績",
+     "order": 3,
+     "visible": false
+    },
+    {
+     "id": "7868103232144738288",
+     "label": "現地_直接費_前回",
+     "order": 4,
+     "visible": false
+    },
+    {
+     "id": "4788514117383281730",
+     "label": "現地_直接費_今回",
+     "order": 5,
+     "visible": false
+    },
+    {
+     "id": "10349087882055146742",
+     "label": "現地_共通費_実績",
+     "order": 6,
+     "visible": false
+    },
+    {
+     "id": "235526846573949367",
+     "label": "現地_共通費_前回",
+     "order": 7,
+     "visible": false
+    },
+    {
+     "id": "9477078280683095563",
+     "label": "現地_共通費_今回",
+     "order": 8,
+     "visible": false
+    },
+    {
+     "id": "10449390934374248959",
+     "label": "売上",
+     "order": 9,
+     "visible": true
+    },
+    {
+     "id": "3530290060881492668",
+     "label": "直接費",
+     "order": 10,
+     "visible": true
+    },
+    {
+     "id": "8870518885459992431",
+     "label": "共通費",
+     "order": 11,
+     "visible": true
+    },
+    {
+     "id": "3074372513409895347",
+     "label": "利益",
+     "order": 12,
+     "visible": true
+    },
+    {
+     "id": "10068823251718706948",
+     "label": "換算レート（円）",
+     "order": 13,
+     "visible": true
+    },
+    {
+     "id": "9005652966420494276",
+     "label": "金額の単位",
+     "order": 14,
+     "visible": false
+    },
+    {
+     "id": "1118226955544355753",
+     "label": "売上（百万円）",
+     "order": 15,
+     "visible": true
+    },
+    {
+     "id": "13172480880998288625",
+     "label": "利益（百万円）",
+     "order": 16,
+     "visible": true
+    }
+   ],
+   "node_dimensions": {
+    "node_dimensions": {
+     "global": null,
+     "level": null
+    },
+    "scope": "Global"
+   },
+   "numberFormatting": {
+    "autoLocaleNumberFormat": true,
+    "billions": "b",
+    "billionsFullText": "in Billions",
+    "billionsMediumText": "in b",
+    "customNullText": "",
+    "customZeroText": "",
+    "customizeScalingLabel": false,
+    "decimalSeperator": ".",
+    "dlCustomScalingFactor": "none",
+    "dlFlexibleScalingFactor": "auto",
+    "dlIBCSNoOfDecimal": 0,
+    "enableDataLabelFormatting": true,
+    "enablePrefixAsUnit": true,
+    "enableSuffixAsUnit": false,
+    "enabled": true,
+    "formatType": "default",
+    "ibcsformat": true,
+    "migrationVersion": 1,
+    "millions": "m",
+    "millionsFullText": "in Millions",
+    "millionsMediumText": "in m",
+    "negativeValueColor": "#D64550",
+    "negativeValueFormat": "-x",
+    "neutralValueColor": "#8A8A8A",
+    "noOfDecimal": 1,
+    "noOfDecimalPercent": 2,
+    "positiveValueColor": "#3E9A3A",
+    "positiveValueFormat": "x",
+    "prefix": "",
+    "scalingFactor": "none",
+    "scalingTextType": "Full",
+    "semanticFormatting": false,
+    "showDataLabel": true,
+    "showNegativeSign": false,
+    "showNullAs": "blank",
+    "showPercentageSymbol": false,
+    "showScalingUnit": false,
+    "showTooltipAsUnit": false,
+    "showTooltipDecimal": false,
+    "showZeroAs": "zero",
+    "suffix": "",
+    "thousandSeperator": ",",
+    "thousands": "k",
+    "thousandsFullText": "in Thousands",
+    "thousandsMediumText": "in k",
+    "tooltipDecimal": "1",
+    "trillion": "t",
+    "trillionFullText": "in Trillions",
+    "trillionMediumText": "in t"
+   },
+   "persistConfigs": {
+    "resetPlanningThemes": true
+   },
+   "ranking_config": {
+    "exemptions": {},
+    "others_title": "Others",
+    "rank_rules": [],
+    "show_category_suffix": false,
+    "show_others": true
+   },
+   "rowDimensions": [
+    {
+     "externalKey": "組織[利益の区分]",
+     "id": "9327416862376956474",
+     "isNative": true,
+     "label": "利益の区分"
+    },
+    {
+     "externalKey": "組織[組織]",
+     "id": "4162130570684029787",
+     "isNative": true,
+     "label": "組織"
+    }
+   ],
+   "row_expand_state_config": {
+    "expand_till_descendant": {},
+    "grid_state": {
+     "Grid": "Expanded"
+    },
+    "max_level": null,
+    "rows": {}
+   },
+   "ruler": {
+    "activeSummaryGroup": null,
+    "disabled": {
+     "prevEnabledState": null,
+     "state": false
+    },
+    "enabled": false,
+    "rulerMeta": {
+     "loading": false,
+     "showNumbers": false,
+     "width": 20
+    }
+   },
+   "signDisplayOptions": {
+    "hide_result_sign": false,
+    "show_category_sign": false,
+    "show_positive_sign": false
+   },
+   "themeColors": {
+    "chartTheme": "trafficlights",
+    "enableRowHover": "rowAlternate",
+    "enableVarianceColor": false,
+    "invertVarianceColor": false,
+    "lineStyleRecentColor": "",
+    "measureOnlyHighlight": false,
+    "migrationVersion": 1,
+    "negativeColor": "#D64550",
+    "positiveColor": "#3E9A3A",
+    "previousThemeType": "trafficlights",
+    "rowEvenColor": "#FFFFFF",
+    "rowHoverColor": "#fafafa",
+    "rowHoverTextColor": "#212121",
+    "rowOddColor": "#F5F5F5",
+    "tableThemeType": false,
+    "themeType": "trafficlights",
+    "valueColor": ""
+   },
+   "totalDisplayConfig": {
+    "grandTotalHeight": 10,
+    "subTotalHeight": 1,
+    "totalCustomTitle": {
+     "columnGrandTotalTitle": "年度",
+     "columnSubTotalTitle": "none",
+     "grandTotalTitle": "合計",
+     "splitTotalRowSuffix": "Total",
+     "steppedSubTotalText": "Total ",
+     "steppedSubTotalTitle": "none",
+     "totalColumnSuffix": "Total"
+    },
+    "totalsDisplay": {
+     "advancedSteppedLayout": false,
+     "removeSingleChildren": true,
+     "showColumnGTAsTable": true,
+     "showSubTotalsAsTable": false,
+     "showTotalAsTable": true,
+     "showVarSubTotalsAsTable": false,
+     "showVarTotalAsTable": false
+    }
+   },
+   "uiSettings": {
+    "aggregateOption": {
+     "avg": true,
+     "count": true,
+     "max": false,
+     "min": false,
+     "sum": true
+    },
+    "customScroll": false,
+    "dynamicRowIcon": true,
+    "enable": true,
+    "hideExpandLevel": {},
+    "scrollThickness": false,
+    "selectionBorder": true,
+    "showChildCount": false,
+    "showInfoRiverLogo": true,
+    "showRowDescendants": false,
+    "storedColumnTooltip": true
+   },
+   "measureAttributes": {
+    "10068823251718706948": {
+     "width": 64
+    },
+    "10449390934374248959": {
+     "width": 64
+    },
+    "3530290060881492668": {
+     "width": 64
+    },
+    "8870518885459992431": {
+     "width": 64
+    },
+    "3074372513409895347": {
+     "width": 64
+    },
+    "1118226955544355753": {
+     "width": 64
+    },
+    "13172480880998288625": {
+     "width": 64
+    }
+   },
+   "layout": {
+    "layout_type": "Hierarchy",
+    "measure_layout": "Rows"
+   },
+   "page_config": {
+    "column_break": null,
+    "pagination_type": null,
+    "view": "Browser"
+   },
+   "formatConfig": {
+    "__lastHouseKeepedSize": 0,
+    "formatSize": 7,
+    "measure": {
+     "10068823251718706948": [
+      {
+       "format": {
+        "11": 4
+       },
+       "order": 0
+      }
+     ],
+     "10449390934374248959": [
+      {
+       "format": {
+        "11": 0
+       },
+       "order": 1
+      }
+     ],
+     "3530290060881492668": [
+      {
+       "format": {
+        "11": 0
+       },
+       "order": 2
+      }
+     ],
+     "8870518885459992431": [
+      {
+       "format": {
+        "11": 0
+       },
+       "order": 3
+      }
+     ],
+     "3074372513409895347": [
+      {
+       "format": {
+        "11": 0
+       },
+       "order": 4
+      }
+     ],
+     "1118226955544355753": [
+      {
+       "format": {
+        "11": 1
+       },
+       "order": 5
+      }
+     ],
+     "13172480880998288625": [
+      {
+       "format": {
+        "11": 1
+       },
+       "order": 6
+      }
+     ]
+    },
+    "cell": {},
+    "column": {},
+    "columnDimension": {},
+    "columnHierarchy": {},
+    "labelCellGroup": {},
+    "row": {},
+    "rowDimension": {},
+    "rowGroup": {},
+    "rowMemberInDimension": {}
+   },
+   "totals_config": {
+    "column_grand_total": null,
+    "column_sub_total": null,
+    "freeze_total": false,
+    "row_grand_total": null,
+    "row_sub_total": "Top"
+   }
+  },
+  "visualStyles": {
+   "background": {
+    "backgroundColor": "#FFFFFF",
+    "isEnabled": false
+   },
+   "border": {
+    "color": "#ddd",
+    "isEnabled": true,
+    "side": "all",
+    "width": 1
+   },
+   "cornerRadius": {
+    "isCustomCornerRadius": false,
+    "isEnabled": true,
+    "radiusBottomLeft": 8,
+    "radiusBottomRight": 8,
+    "radiusTopLeft": 8,
+    "radiusTopRight": 8
+   },
+   "isTooltipEnabled": true,
+   "padding": {
+    "bottomPadding": 16,
+    "isCustomPaddingSize": false,
+    "isEnabled": true,
+    "leftPadding": 16,
+    "rightPadding": 16,
+    "topPadding": 16
+   },
+   "rotation": {
+    "isEnabled": false,
+    "transform": 0
+   },
+   "shadow": {
+    "angle": 135,
+    "blur": 12,
+    "color": "#000000",
+    "distance": 10,
+    "isEnabled": false,
+    "opacity": 16,
+    "placement": "outer",
+    "side": "bottom",
+    "width": 3
+   },
+   "tooltipPageId": "auto",
+   "tooltipStyle": {
+    "backgroundColor": "#FFFFFF",
+    "bold": false,
+    "fontFamily": "Segoe UI",
+    "fontSize": 12,
+    "italic": false,
+    "labelColor": "#252423",
+    "underline": false,
+    "valueColor": "#252423"
+   },
+   "tooltipType": "default"
+  },
+  "visualType": 80
+ }
+}

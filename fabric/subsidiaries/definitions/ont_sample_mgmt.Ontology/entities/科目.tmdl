@@ -1,0 +1,36 @@
+/// 海外子会社のPLの科目と、国内の費用の科目の一覧。1行が1つの科目。海外子会社の科目は、「科目の区分」で分かれる。売上は、コンサルティング売上、保守運用売上、ライセンス売上、グループ内売上。直接費は、人件費（コンサルタント）、外注費、プロジェクト旅費、ライセンス原価、その他直接費。共通費は、人件費（管理）、事務所賃料、IT・通信費、採用・研修費、旅費・会議費、支払報酬、減価償却費、その他経費。ほかに、営業利益がある。金額は、見込みと連結会計の数字にある。国内の費用の科目は、給与手当、賞与、法定福利費、福利厚生費、業務委託費、派遣費、採用費、研修費、ソフトウェア利用料、通信費、機器・保守費、地代家賃、水道光熱費、修繕費、旅費交通費、会議費・交際費、広告宣伝費、消耗品・図書費、支払報酬、減価償却費、その他経費。国内の科目は名前だけで、科目別の金額は、どこにもない。科目より細かい内訳も、どこにもない。ただし、見込みと連結会計の差の原因や理由を聞かれたときは、賞与や旅費のように、科目の名前にもある言葉でも、科目のことだと思わず、先に、差の理由の「理由」か「理由の種類」に、その言葉を含む行を検索する。
+entity '科目'
+	backingTable: account
+	keyProperty: '科目コード'
+	synonym '勘定科目'
+	synonym '費目'
+	synonym 'Account'
+
+	/// 例 S01、OP
+	property '科目コード'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: account.account_id
+
+	/// 例 コンサルティング売上、営業利益
+	property '科目名'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: account.account_name
+
+	/// 海外子会社の科目では、売上、直接費、共通費、営業利益のどれか。金額を合計するときは、この区分で絞る
+	property '科目の区分'
+		dataType: string
+		synonym '区分'
+
+		backingConfiguration
+			valueColumn: account.account_group
+
+	/// 海外子会社か国内
+	property '使う場所'
+		dataType: string
+
+		backingConfiguration
+			valueColumn: account.used_by

@@ -1,0 +1,30 @@
+table '今年度の見込み'
+
+	column 'org_id'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: org_id
+
+	column '見込みの部門'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: org_name
+
+	column '期間'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: period
+
+	column 'forecast_mil'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: amount_mil_jpy
+
+	partition '今年度の見込み' = entity
+		mode: directLake
+		source
+			entityName: estimate
+			schemaName: onto
+			expressionSource: OneLake_lakehouse

@@ -1,0 +1,215 @@
+{
+  "id": "make-load-run",
+  "chapter": "make-load",
+  "order": 40,
+  "title": "動かして、結果を確かめる",
+  "role": "作る人",
+  "questions": [
+    "②"
+  ],
+  "edition": "both",
+  "goal": "パイプラインを動かし、4つのファイルの内容が表に入ったことを確かめます。",
+  "before": "[パイプラインを保存した](#make-load-pipeline)",
+  "steps": [
+    {
+      "do": "上の「Run」を押します。",
+      "short": "Runを押す",
+      "note": "画面の幅が狭いと、名前が消えて、三角の絵だけになります。",
+      "shot": {
+        "file": "make-load/mw-pipeline.jpg",
+        "alt": "パイプラインの画面の上にあるRun",
+        "box": [
+          [
+            414,
+            42,
+            62,
+            29
+          ]
+        ]
+      }
+    },
+    {
+      "do": "「Value」が、取り込む月であることを確かめます。",
+      "short": "月を確かめる",
+      "note": "ほかの月を取り込むときは、ここを直します。パイプラインは、直さなくて済みます。",
+      "shot": {
+        "file": "make-load/mn-run.jpg",
+        "alt": "Pipeline runの画面。monthの値",
+        "box": [
+          [
+            650,
+            144,
+            200,
+            26
+          ]
+        ],
+        "crop": [
+          329,
+          0,
+          632,
+          260
+        ]
+      }
+    },
+    {
+      "do": "下の「OK」を押します。",
+      "short": "OKを押す",
+      "shot": {
+        "file": "make-load/mn-run.jpg",
+        "alt": "Pipeline runの画面の下。OKのボタン",
+        "box": [
+          [
+            353,
+            634,
+            80,
+            25
+          ]
+        ],
+        "crop": [
+          329,
+          512,
+          632,
+          161
+        ]
+      }
+    },
+    {
+      "do": "下の「Output」で、「Pipeline status」が「Succeeded」に変わるまで待ちます。",
+      "short": "終わりを確かめる",
+      "check": "「Activity status」も「Succeeded」です。",
+      "note": "1分以内に終わります。",
+      "shot": {
+        "file": "make-load/mn-done.jpg",
+        "alt": "Pipeline statusがSucceededになったところ",
+        "box": [
+          [
+            20,
+            502,
+            194,
+            24
+          ]
+        ],
+        "crop": [
+          0,
+          392,
+          961,
+          281
+        ]
+      }
+    },
+    {
+      "do": "レイクハウス `lh_sample_workshop` を開き、「Explorer」の「Tables」「dbo」で `practice_ledger` を押します。",
+      "short": "表を開く",
+      "shot": {
+        "file": "make-load/mn-table.jpg",
+        "alt": "Explorerで、practice_ledgerを選んだところ",
+        "box": [
+          [
+            9,
+            431,
+            235,
+            32
+          ]
+        ],
+        "crop": [
+          0,
+          157,
+          961,
+          516
+        ]
+      },
+      "note": "一覧に出ないときは、「dbo」にマウスを置いて、右の「…」から「Refresh」を押します。"
+    },
+    {
+      "do": "行の数と、中身を確かめます。",
+      "short": "中身を確かめる",
+      "check": "「Showing 124 rows」と出て、4社の12月の数字が並びます。",
+      "shot": {
+        "file": "make-load/mn-table.jpg",
+        "alt": "practice_ledgerの中身。Showing 124 rows",
+        "box": [
+          [
+            810,
+            260,
+            122,
+            22
+          ]
+        ],
+        "crop": [
+          266,
+          157,
+          695,
+          516
+        ]
+      }
+    },
+    {
+      "do": "止まったときの見方も確かめます。ファイルのない月で動かすと、「Failed」になります。「Failed」の右の吹き出しの絵を押します。",
+      "short": "止まったとき",
+      "note": "写真は、手順2で、`month` を、ファイルを置いていない月に直して、動かしたところです。",
+      "shot": {
+        "file": "make-load/mn-fail.jpg",
+        "alt": "Activity statusがFailedになったところ。右に吹き出しの絵",
+        "box": [
+          [
+            250,
+            625,
+            82,
+            23
+          ]
+        ],
+        "crop": [
+          0,
+          392,
+          961,
+          281
+        ]
+      }
+    },
+    {
+      "do": "「Error details」で、止まった理由を読みます。",
+      "short": "理由を読む",
+      "check": "「2026-11 のフォルダーに、ファイルがありません」と出ます。表は、前の124行のまま残ります。",
+      "note": "ノートブックに書いた文が、そのまま出ます。担当の方が読んでわかる文にしておきます。",
+      "shot": {
+        "file": "make-load/mn-reason.jpg",
+        "alt": "Error detailsの画面。2026-11のフォルダーに、ファイルがありません、と出ている",
+        "box": [
+          [
+            184,
+            428,
+            338,
+            36
+          ]
+        ],
+        "crop": [
+          76,
+          198,
+          476,
+          410
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "title": "毎月、自動で動かすとき",
+      "head": [
+        "上のボタン",
+        "使うとき"
+      ],
+      "rows": [
+        [
+          "「Schedule」",
+          "決まった日と時刻に動かす"
+        ],
+        [
+          "「Trigger」",
+          "ファイルが置かれたら動かす"
+        ]
+      ],
+      "note": "このWorkshopでは、動くところを見せるために、「Run」で動かします。"
+    }
+  ],
+  "result": "ファイルを置いて「Run」を押すだけで、表が新しくなる仕組みができました。[当日の取り込み](#s4-import)も、同じ作りです。"
+}
